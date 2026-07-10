@@ -1,0 +1,318 @@
+{
+  "id": "glycolysis",
+  "name": "Glycolysis",
+  "subtitle": "Glucose → 2 Pyruvate",
+  "color": "#0D6E63",
+  "active": true,
+  "steps": [
+    {
+      "id": 1,
+      "name": "Glucose to pyruvate, at a glance",
+      "enzyme": "",
+      "atp_change": 0,
+      "nadh_change": 0,
+      "fadh2_change": 0,
+      "specialContent": "glycolysisOverview",
+      "description": "Before working through each reaction in detail, here's the whole pathway on one page: all ten steps, their enzymes, and where the energy moves. Glycolysis splits into two phases. The **investment phase** (steps 1-5) spends 2 ATP to phosphorylate glucose and split it into two three-carbon halves. The **payoff phase** (steps 6-10) then runs twice — once for each half — producing 4 ATP and 2 NADH. Three of the ten steps are **irreversible**: hexokinase, PFK-1, and pyruvate kinase. These are also the pathway's three regulated control points, and PFK-1 is the committed, rate-limiting step of the whole process.",
+      "substrates": [],
+      "products": [],
+      "name_es": "De la glucosa al piruvato, de un vistazo",
+      "enzyme_es": "",
+      "description_es": "Antes de recorrer cada reacción en detalle, aquí está toda la vía en una sola página: los diez pasos, sus enzimas, y hacia dónde se mueve la energía. La glucólisis se divide en dos fases. La **fase de inversión** (pasos 1-5) gasta 2 ATP para fosforilar la glucosa y dividirla en dos mitades de tres carbonos. La **fase de beneficio** (pasos 6-10) se ejecuta entonces dos veces — una por cada mitad — produciendo 4 ATP y 2 NADH. Tres de los diez pasos son **irreversibles**: la hexoquinasa, la PFK-1 y la piruvato quinasa. Estos son también los tres puntos de control regulados de la vía, y la PFK-1 es el paso comprometido y limitante de la velocidad de todo el proceso."
+    },
+    {
+      "id": 2,
+      "name": "Hexokinase reaction",
+      "enzyme": "Hexokinase",
+      "atp_change": -1,
+      "nadh_change": 0,
+      "fadh2_change": 0,
+      "description": "Glucose is phosphorylated using ATP, trapping it inside the cell and priming it for further breakdown.",
+      "substrates": [
+        {
+          "name": "Glucose",
+          "smiles": "OC1C(O)C(O)C(O)C(CO)O1",
+          "carbons": 6,
+          "name_es": "Glucosa"
+        }
+      ],
+      "products": [
+        {
+          "name": "Glucose-6-phosphate",
+          "smiles": "OC1C(O)C(O)C(O)C(COP(=O)(O)O)O1",
+          "carbons": 6,
+          "name_es": "Glucosa-6-fosfato"
+        }
+      ],
+      "name_es": "Reacción de la hexoquinasa",
+      "enzyme_es": "Hexoquinasa",
+      "description_es": "La glucosa se fosforila usando ATP, quedando atrapada dentro de la célula y preparándose para su degradación posterior."
+    },
+    {
+      "id": 3,
+      "name": "Phosphoglucose isomerase",
+      "enzyme": "Phosphoglucose isomerase",
+      "atp_change": 0,
+      "nadh_change": 0,
+      "fadh2_change": 0,
+      "description": "An aldose is isomerized to a ketose, positioning the molecule for a second phosphorylation.",
+      "substrates": [
+        {
+          "name": "Glucose-6-phosphate",
+          "smiles": "OC1C(O)C(O)C(O)C(COP(=O)(O)O)O1",
+          "carbons": 6,
+          "name_es": "Glucosa-6-fosfato"
+        }
+      ],
+      "products": [
+        {
+          "name": "Fructose-6-phosphate",
+          "smiles": "OCC1(O)C(O)C(O)C(COP(=O)(O)O)O1",
+          "carbons": 6,
+          "name_es": "Fructosa-6-fosfato"
+        }
+      ],
+      "name_es": "Fosfoglucosa isomerasa",
+      "enzyme_es": "Fosfoglucosa isomerasa",
+      "description_es": "Una aldosa se isomeriza a una cetosa, colocando la molécula en posición para una segunda fosforilación."
+    },
+    {
+      "id": 4,
+      "name": "Phosphofructokinase-1",
+      "enzyme": "Phosphofructokinase-1 (PFK-1)",
+      "atp_change": -1,
+      "nadh_change": 0,
+      "fadh2_change": 0,
+      "description": "The committed, rate-limiting step. A second ATP is invested; PFK-1 is the pathway's main regulatory point.",
+      "substrates": [
+        {
+          "name": "Fructose-6-phosphate",
+          "smiles": "OCC1(O)C(O)C(O)C(COP(=O)(O)O)O1",
+          "carbons": 6,
+          "name_es": "Fructosa-6-fosfato"
+        }
+      ],
+      "products": [
+        {
+          "name": "Fructose-1,6-bisphosphate",
+          "smiles": "O=P(O)(O)OCC1(O)C(O)C(O)C(COP(=O)(O)O)O1",
+          "carbons": 6,
+          "name_es": "Fructosa-1,6-bisfosfato"
+        }
+      ],
+      "name_es": "Fosfofructoquinasa-1",
+      "enzyme_es": "Fosfofructoquinasa-1 (PFK-1)",
+      "description_es": "El paso comprometido y limitante de la velocidad. Se invierte un segundo ATP; la PFK-1 es el principal punto de regulación de la vía."
+    },
+    {
+      "id": 5,
+      "name": "Aldolase cleavage",
+      "enzyme": "Aldolase",
+      "atp_change": 0,
+      "nadh_change": 0,
+      "fadh2_change": 0,
+      "description": "The six-carbon sugar is split into two three-carbon molecules: DHAP and G3P.",
+      "substrates": [
+        {
+          "name": "Fructose-1,6-bisphosphate",
+          "smiles": "O=P(O)(O)OCC1(O)C(O)C(O)C(COP(=O)(O)O)O1",
+          "carbons": 6,
+          "name_es": "Fructosa-1,6-bisfosfato"
+        }
+      ],
+      "products": [
+        {
+          "name": "Dihydroxyacetone phosphate",
+          "smiles": "O=P(O)(O)OCC(=O)CO",
+          "carbons": 3,
+          "name_es": "Fosfato de dihidroxiacetona"
+        },
+        {
+          "name": "Glyceraldehyde-3-phosphate",
+          "smiles": "O=CC(O)COP(=O)(O)O",
+          "carbons": 3,
+          "name_es": "Gliceraldehído-3-fosfato"
+        }
+      ],
+      "name_es": "Escisión de la aldolasa",
+      "enzyme_es": "Aldolasa",
+      "description_es": "El azúcar de seis carbonos se divide en dos moléculas de tres carbonos: DHAP y G3P."
+    },
+    {
+      "id": 6,
+      "name": "Triose phosphate isomerase",
+      "enzyme": "Triose phosphate isomerase",
+      "atp_change": 0,
+      "nadh_change": 0,
+      "fadh2_change": 0,
+      "description": "DHAP is converted to G3P, so both three-carbon fragments now continue down the same path — doubling every step from here on.",
+      "substrates": [
+        {
+          "name": "Dihydroxyacetone phosphate",
+          "smiles": "O=P(O)(O)OCC(=O)CO",
+          "carbons": 3,
+          "name_es": "Fosfato de dihidroxiacetona"
+        }
+      ],
+      "products": [
+        {
+          "name": "Glyceraldehyde-3-phosphate",
+          "smiles": "O=CC(O)COP(=O)(O)O",
+          "carbons": 3,
+          "name_es": "Gliceraldehído-3-fosfato"
+        }
+      ],
+      "name_es": "Triosa fosfato isomerasa",
+      "enzyme_es": "Triosa fosfato isomerasa",
+      "description_es": "La DHAP se convierte en G3P, de modo que ambos fragmentos de tres carbonos continúan ahora por la misma vía, duplicando cada paso a partir de aquí."
+    },
+    {
+      "id": 7,
+      "name": "G3P dehydrogenase",
+      "enzyme": "Glyceraldehyde-3-phosphate dehydrogenase",
+      "atp_change": 0,
+      "nadh_change": 2,
+      "fadh2_change": 0,
+      "description": "Oxidation and phosphorylation in one step. NAD+ is reduced to NADH — the pathway's first energy payoff, doubled for both trioses.",
+      "substrates": [
+        {
+          "name": "Glyceraldehyde-3-phosphate",
+          "smiles": "O=CC(O)COP(=O)(O)O",
+          "multiplier": 2,
+          "carbons": 3,
+          "name_es": "Gliceraldehído-3-fosfato"
+        }
+      ],
+      "products": [
+        {
+          "name": "1,3-Bisphosphoglycerate",
+          "smiles": "O=P(O)(O)OC(=O)C(O)COP(=O)(O)O",
+          "multiplier": 2,
+          "carbons": 3,
+          "name_es": "1,3-Bisfosfoglicerato"
+        }
+      ],
+      "name_es": "G3P deshidrogenasa",
+      "enzyme_es": "Gliceraldehído-3-fosfato deshidrogenasa",
+      "description_es": "Oxidación y fosforilación en un solo paso. El NAD+ se reduce a NADH — el primer beneficio energético de la vía, duplicado para ambas triosas."
+    },
+    {
+      "id": 8,
+      "name": "Phosphoglycerate kinase",
+      "enzyme": "Phosphoglycerate kinase",
+      "atp_change": 2,
+      "nadh_change": 0,
+      "fadh2_change": 0,
+      "description": "The first substrate-level phosphorylation. A high-energy phosphate transfers directly to ADP, producing ATP.",
+      "substrates": [
+        {
+          "name": "1,3-Bisphosphoglycerate",
+          "smiles": "O=P(O)(O)OC(=O)C(O)COP(=O)(O)O",
+          "multiplier": 2,
+          "carbons": 3,
+          "name_es": "1,3-Bisfosfoglicerato"
+        }
+      ],
+      "products": [
+        {
+          "name": "3-Phosphoglycerate",
+          "smiles": "OC(=O)C(O)COP(=O)(O)O",
+          "multiplier": 2,
+          "carbons": 3,
+          "name_es": "3-Fosfoglicerato"
+        }
+      ],
+      "name_es": "Fosfoglicerato quinasa",
+      "enzyme_es": "Fosfoglicerato quinasa",
+      "description_es": "La primera fosforilación a nivel de sustrato. Un fosfato de alta energía se transfiere directamente al ADP, produciendo ATP."
+    },
+    {
+      "id": 9,
+      "name": "Phosphoglycerate mutase",
+      "enzyme": "Phosphoglycerate mutase",
+      "atp_change": 0,
+      "nadh_change": 0,
+      "fadh2_change": 0,
+      "description": "The phosphate group is relocated within the molecule, setting up the final high-energy intermediate.",
+      "substrates": [
+        {
+          "name": "3-Phosphoglycerate",
+          "smiles": "OC(=O)C(O)COP(=O)(O)O",
+          "carbons": 3,
+          "name_es": "3-Fosfoglicerato"
+        }
+      ],
+      "products": [
+        {
+          "name": "2-Phosphoglycerate",
+          "smiles": "OC(=O)C(OP(=O)(O)O)CO",
+          "carbons": 3,
+          "name_es": "2-Fosfoglicerato"
+        }
+      ],
+      "name_es": "Fosfoglicerato mutasa",
+      "enzyme_es": "Fosfoglicerato mutasa",
+      "description_es": "El grupo fosfato se reubica dentro de la molécula, preparando el intermediario final de alta energía."
+    },
+    {
+      "id": 10,
+      "name": "Enolase",
+      "enzyme": "Enolase",
+      "atp_change": 0,
+      "nadh_change": 0,
+      "fadh2_change": 0,
+      "description": "Dehydration creates PEP, a molecule with a very high phosphate-transfer potential.",
+      "substrates": [
+        {
+          "name": "2-Phosphoglycerate",
+          "smiles": "OC(=O)C(OP(=O)(O)O)CO",
+          "carbons": 3,
+          "name_es": "2-Fosfoglicerato"
+        }
+      ],
+      "products": [
+        {
+          "name": "Phosphoenolpyruvate",
+          "smiles": "OC(=O)C(=C)OP(=O)(O)O",
+          "carbons": 3,
+          "name_es": "Fosfoenolpiruvato"
+        }
+      ],
+      "name_es": "Enolasa",
+      "enzyme_es": "Enolasa",
+      "description_es": "La deshidratación crea el PEP, una molécula con un potencial de transferencia de fosfato muy alto."
+    },
+    {
+      "id": 11,
+      "name": "Pyruvate kinase",
+      "enzyme": "Pyruvate kinase",
+      "atp_change": 2,
+      "nadh_change": 0,
+      "fadh2_change": 0,
+      "description": "The second substrate-level phosphorylation. This irreversible step commits the carbons to pyruvate and yields the pathway's final ATP.",
+      "substrates": [
+        {
+          "name": "Phosphoenolpyruvate",
+          "smiles": "OC(=O)C(=C)OP(=O)(O)O",
+          "multiplier": 2,
+          "carbons": 3,
+          "name_es": "Fosfoenolpiruvato"
+        }
+      ],
+      "products": [
+        {
+          "name": "Pyruvate",
+          "smiles": "CC(=O)C(=O)O",
+          "multiplier": 2,
+          "carbons": 3,
+          "name_es": "Piruvato"
+        }
+      ],
+      "name_es": "Piruvato quinasa",
+      "enzyme_es": "Piruvato quinasa",
+      "description_es": "La segunda fosforilación a nivel de sustrato. Este paso irreversible compromete los carbonos hacia el piruvato y produce el ATP final de la vía."
+    }
+  ],
+  "name_es": "Glucólisis",
+  "subtitle_es": "Glucosa → 2 Piruvato"
+}

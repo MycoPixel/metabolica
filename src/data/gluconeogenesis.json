@@ -1,0 +1,359 @@
+{
+  "id": "gluconeogenesis",
+  "name": "Gluconeogenesis",
+  "name_es": "Gluconeogénesis",
+  "subtitle": "2 Pyruvate → Glucose",
+  "subtitle_es": "2 Piruvato → Glucosa",
+  "color": "#15803D",
+  "active": true,
+  "steps": [
+    {
+      "id": 1,
+      "name": "Pyruvate to glucose, at a glance",
+      "name_es": "Del piruvato a la glucosa, de un vistazo",
+      "enzyme": "",
+      "enzyme_es": "",
+      "atp_change": 0,
+      "nadh_change": 0,
+      "fadh2_change": 0,
+      "specialContent": "gluconeogenesisOverview",
+      "description": "Before working through each reaction in detail, here's the whole pathway on one page: all eleven steps, their enzymes, and where the energy goes. Gluconeogenesis is essentially glycolysis run backward, but it can't just reverse glycolysis's three irreversible steps — instead it routes around them with **three bypass reactions**, carried out by four enzymes: pyruvate carboxylase and PEP carboxykinase together bypass pyruvate kinase, fructose-1,6-bisphosphatase bypasses PFK-1, and glucose-6-phosphatase bypasses hexokinase. Unlike glycolysis, there's no payoff phase here — every step either costs energy or is free, for a total investment of **6 ATP-equivalents and 2 NADH** per glucose rebuilt.",
+      "description_es": "Antes de recorrer cada reacción en detalle, aquí está toda la vía en una sola página: los once pasos, sus enzimas, y hacia dónde va la energía. La gluconeogénesis es esencialmente la glucólisis ejecutada en reversa, pero no puede simplemente invertir los tres pasos irreversibles de la glucólisis — en su lugar, los evade con **tres reacciones de bypass**, realizadas por cuatro enzimas: la piruvato carboxilasa y la PEP carboxiquinasa juntas evitan la piruvato quinasa, la fructosa-1,6-bisfosfatasa evita la PFK-1, y la glucosa-6-fosfatasa evita la hexoquinasa. A diferencia de la glucólisis, aquí no hay fase de beneficio — cada paso o cuesta energía o es gratuito, para una inversión total de **6 equivalentes de ATP y 2 NADH** por cada glucosa reconstruida.",
+      "substrates": [],
+      "products": []
+    },
+    {
+      "id": 2,
+      "name": "Pyruvate carboxylase reaction",
+      "name_es": "Reacción de la piruvato carboxilasa",
+      "enzyme": "Pyruvate carboxylase",
+      "enzyme_es": "Piruvato carboxilasa",
+      "atp_change": -2,
+      "nadh_change": 0,
+      "fadh2_change": 0,
+      "description": "Gluconeogenesis begins inside the mitochondrion. This biotin-dependent enzyme carboxylates pyruvate to oxaloacetate — the first of three bypass reactions that route around glycolysis's irreversible steps. Each carboxylation costs one ATP, so **two** are spent making enough oxaloacetate for one glucose.",
+      "description_es": "La gluconeogénesis comienza dentro de la mitocondria. Esta enzima dependiente de biotina carboxila el piruvato a oxaloacetato — la primera de tres reacciones de bypass que evitan los pasos irreversibles de la glucólisis. Cada carboxilación cuesta un ATP, así que se gastan **dos** para producir suficiente oxaloacetato para una glucosa.",
+      "substrates": [
+        {
+          "name": "Pyruvate",
+          "name_es": "Piruvato",
+          "smiles": "CC(=O)C(=O)O",
+          "carbons": 3,
+          "multiplier": 2
+        },
+        {
+          "name": "CO₂",
+          "name_es": "CO₂",
+          "smiles": "O=C=O",
+          "carbons": 1,
+          "multiplier": 2
+        }
+      ],
+      "products": [
+        {
+          "name": "Oxaloacetate",
+          "name_es": "Oxaloacetato",
+          "smiles": "OC(=O)CC(=O)C(=O)O",
+          "carbons": 4,
+          "multiplier": 2
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "PEP carboxykinase reaction",
+      "name_es": "Reacción de la PEP carboxiquinasa",
+      "enzyme": "Phosphoenolpyruvate carboxykinase (PEPCK)",
+      "enzyme_es": "Fosfoenolpiruvato carboxiquinasa (PEPCK)",
+      "atp_change": -2,
+      "nadh_change": 0,
+      "fadh2_change": 0,
+      "description": "PEPCK immediately decarboxylates oxaloacetate again — releasing the very CO₂ that pyruvate carboxylase just added — while phosphorylating it with GTP to form phosphoenolpyruvate. That decarboxylation is what makes an otherwise costly reaction thermodynamically favorable. Counting the GTP as an ATP equivalent, this step spends **two** more.",
+      "description_es": "La PEPCK descarboxila de inmediato el oxaloacetato — liberando el mismo CO₂ que la piruvato carboxilasa acababa de añadir — mientras lo fosforila con GTP para formar fosfoenolpiruvato. Esa descarboxilación es lo que hace que una reacción, de otro modo costosa, sea termodinámicamente favorable. Contando el GTP como un equivalente de ATP, este paso gasta **dos** más.",
+      "substrates": [
+        {
+          "name": "Oxaloacetate",
+          "name_es": "Oxaloacetato",
+          "smiles": "OC(=O)CC(=O)C(=O)O",
+          "carbons": 4,
+          "multiplier": 2
+        }
+      ],
+      "products": [
+        {
+          "name": "Phosphoenolpyruvate",
+          "name_es": "Fosfoenolpiruvato",
+          "smiles": "OC(=O)C(=C)OP(=O)(O)O",
+          "carbons": 3,
+          "multiplier": 2
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "name": "Enolase (reversed)",
+      "name_es": "Enolasa (en reversa)",
+      "enzyme": "Enolase",
+      "enzyme_es": "Enolasa",
+      "atp_change": 0,
+      "nadh_change": 0,
+      "fadh2_change": 0,
+      "description": "From here through fructose-1,6-bisphosphate, gluconeogenesis simply runs glycolysis's own near-equilibrium steps backward — same enzymes, same intermediates, just the opposite direction. Hydration of PEP's double bond regenerates 2-phosphoglycerate.",
+      "description_es": "Desde aquí hasta la fructosa-1,6-bisfosfato, la gluconeogénesis recorre en reversa los propios pasos de la glucólisis, cercanos al equilibrio — las mismas enzimas, los mismos intermediarios, solo en sentido contrario. La hidratación del doble enlace del PEP regenera el 2-fosfoglicerato.",
+      "substrates": [
+        {
+          "name": "Phosphoenolpyruvate",
+          "name_es": "Fosfoenolpiruvato",
+          "smiles": "OC(=O)C(=C)OP(=O)(O)O",
+          "carbons": 3,
+          "multiplier": 2
+        }
+      ],
+      "products": [
+        {
+          "name": "2-Phosphoglycerate",
+          "name_es": "2-Fosfoglicerato",
+          "smiles": "OC(=O)C(OP(=O)(O)O)CO",
+          "carbons": 3,
+          "multiplier": 2
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "name": "Phosphoglycerate mutase (reversed)",
+      "name_es": "Fosfoglicerato mutasa (en reversa)",
+      "enzyme": "Phosphoglycerate mutase",
+      "enzyme_es": "Fosfoglicerato mutasa",
+      "atp_change": 0,
+      "nadh_change": 0,
+      "fadh2_change": 0,
+      "description": "The phosphate group is shuttled back to the 3-position, freely reversible just as it was in glycolysis.",
+      "description_es": "El grupo fosfato se traslada de nuevo a la posición 3, un paso libremente reversible tal como lo era en la glucólisis.",
+      "substrates": [
+        {
+          "name": "2-Phosphoglycerate",
+          "name_es": "2-Fosfoglicerato",
+          "smiles": "OC(=O)C(OP(=O)(O)O)CO",
+          "carbons": 3,
+          "multiplier": 2
+        }
+      ],
+      "products": [
+        {
+          "name": "3-Phosphoglycerate",
+          "name_es": "3-Fosfoglicerato",
+          "smiles": "OC(=O)C(O)COP(=O)(O)O",
+          "carbons": 3,
+          "multiplier": 2
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "name": "Phosphoglycerate kinase (reversed)",
+      "name_es": "Fosfoglicerato quinasa (en reversa)",
+      "enzyme": "Phosphoglycerate kinase",
+      "enzyme_es": "Fosfoglicerato quinasa",
+      "atp_change": -2,
+      "nadh_change": 0,
+      "fadh2_change": 0,
+      "description": "Unlike the mutase and enolase steps, this one isn't free running backward: it costs a phosphate transfer from ATP to re-form 1,3-bisphosphoglycerate's high-energy acyl-phosphate bond. One ATP per triose, **two** in total.",
+      "description_es": "A diferencia de los pasos de la mutasa y la enolasa, este no corre gratis en reversa: cuesta una transferencia de fosfato desde el ATP para reformar el enlace acil-fosfato de alta energía del 1,3-bisfosfoglicerato. Un ATP por triosa, **dos** en total.",
+      "substrates": [
+        {
+          "name": "3-Phosphoglycerate",
+          "name_es": "3-Fosfoglicerato",
+          "smiles": "OC(=O)C(O)COP(=O)(O)O",
+          "carbons": 3,
+          "multiplier": 2
+        }
+      ],
+      "products": [
+        {
+          "name": "1,3-Bisphosphoglycerate",
+          "name_es": "1,3-Bisfosfoglicerato",
+          "smiles": "O=P(O)(O)OC(=O)C(O)COP(=O)(O)O",
+          "carbons": 3,
+          "multiplier": 2
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "name": "GAPDH reaction (reversed)",
+      "name_es": "Reacción de la GAPDH (en reversa)",
+      "enzyme": "Glyceraldehyde-3-phosphate dehydrogenase",
+      "enzyme_es": "Gliceraldehído-3-fosfato deshidrogenasa",
+      "atp_change": 0,
+      "nadh_change": -2,
+      "fadh2_change": 0,
+      "description": "The pathway's other costly reversal: NADH reduces 1,3-bisphosphoglycerate back down to glyceraldehyde-3-phosphate, spending **two** NADH to undo glycolysis's first energy payoff.",
+      "description_es": "La otra reversión costosa de la vía: el NADH reduce el 1,3-bisfosfoglicerato de vuelta a gliceraldehído-3-fosfato, gastando **dos** NADH para deshacer el primer beneficio energético de la glucólisis.",
+      "substrates": [
+        {
+          "name": "1,3-Bisphosphoglycerate",
+          "name_es": "1,3-Bisfosfoglicerato",
+          "smiles": "O=P(O)(O)OC(=O)C(O)COP(=O)(O)O",
+          "carbons": 3,
+          "multiplier": 2
+        }
+      ],
+      "products": [
+        {
+          "name": "Glyceraldehyde-3-phosphate",
+          "name_es": "Gliceraldehído-3-fosfato",
+          "smiles": "O=CC(O)COP(=O)(O)O",
+          "carbons": 3,
+          "multiplier": 2
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "name": "Triose phosphate isomerase (reversed)",
+      "name_es": "Triosa fosfato isomerasa (en reversa)",
+      "enzyme": "Triose phosphate isomerase",
+      "enzyme_es": "Triosa fosfato isomerasa",
+      "atp_change": 0,
+      "nadh_change": 0,
+      "fadh2_change": 0,
+      "description": "Before the two trioses can be joined back into one six-carbon sugar, one of the two glyceraldehyde-3-phosphates is isomerized to dihydroxyacetone phosphate, giving aldolase the mismatched pair it needs.",
+      "description_es": "Antes de que las dos triosas puedan unirse de nuevo en un azúcar de seis carbonos, uno de los dos gliceraldehído-3-fosfato se isomeriza a fosfato de dihidroxiacetona, dándole a la aldolasa el par distinto que necesita.",
+      "substrates": [
+        {
+          "name": "Glyceraldehyde-3-phosphate",
+          "name_es": "Gliceraldehído-3-fosfato",
+          "smiles": "O=CC(O)COP(=O)(O)O",
+          "carbons": 3
+        }
+      ],
+      "products": [
+        {
+          "name": "Dihydroxyacetone phosphate",
+          "name_es": "Fosfato de dihidroxiacetona",
+          "smiles": "O=P(O)(O)OCC(=O)CO",
+          "carbons": 3
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "name": "Aldolase condensation",
+      "name_es": "Condensación de la aldolasa",
+      "enzyme": "Aldolase",
+      "enzyme_es": "Aldolasa",
+      "atp_change": 0,
+      "nadh_change": 0,
+      "fadh2_change": 0,
+      "description": "Aldolase runs its glycolytic cleavage in reverse, condensing dihydroxyacetone phosphate and glyceraldehyde-3-phosphate into a single six-carbon fructose-1,6-bisphosphate.",
+      "description_es": "La aldolasa ejecuta en reversa su escisión glucolítica, condensando el fosfato de dihidroxiacetona y el gliceraldehído-3-fosfato en una única fructosa-1,6-bisfosfato de seis carbonos.",
+      "substrates": [
+        {
+          "name": "Dihydroxyacetone phosphate",
+          "name_es": "Fosfato de dihidroxiacetona",
+          "smiles": "O=P(O)(O)OCC(=O)CO",
+          "carbons": 3
+        },
+        {
+          "name": "Glyceraldehyde-3-phosphate",
+          "name_es": "Gliceraldehído-3-fosfato",
+          "smiles": "O=CC(O)COP(=O)(O)O",
+          "carbons": 3
+        }
+      ],
+      "products": [
+        {
+          "name": "Fructose-1,6-bisphosphate",
+          "name_es": "Fructosa-1,6-bisfosfato",
+          "smiles": "O=P(O)(O)OCC1(O)C(O)C(O)C(COP(=O)(O)O)O1",
+          "carbons": 6
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "name": "Fructose-1,6-bisphosphatase reaction",
+      "name_es": "Reacción de la fructosa-1,6-bisfosfatasa",
+      "enzyme": "Fructose-1,6-bisphosphatase",
+      "enzyme_es": "Fructosa-1,6-bisfosfatasa",
+      "atp_change": 0,
+      "nadh_change": 0,
+      "fadh2_change": 0,
+      "description": "The second bypass reaction: a simple hydrolysis snips off the 1-phosphate, releasing Pi directly rather than transferring it to ADP. This is what gets around PFK-1's irreversible commitment step in glycolysis — and it's a major control point, regulated oppositely to PFK-1.",
+      "description_es": "La segunda reacción de bypass: una simple hidrólisis corta el fosfato en posición 1, liberando Pi directamente en lugar de transferirlo al ADP. Esto es lo que permite evadir el paso de compromiso irreversible de la PFK-1 en la glucólisis — y es un punto de control importante, regulado de forma opuesta a la PFK-1.",
+      "substrates": [
+        {
+          "name": "Fructose-1,6-bisphosphate",
+          "name_es": "Fructosa-1,6-bisfosfato",
+          "smiles": "O=P(O)(O)OCC1(O)C(O)C(O)C(COP(=O)(O)O)O1",
+          "carbons": 6
+        }
+      ],
+      "products": [
+        {
+          "name": "Fructose-6-phosphate",
+          "name_es": "Fructosa-6-fosfato",
+          "smiles": "OCC1(O)C(O)C(O)C(COP(=O)(O)O)O1",
+          "carbons": 6
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "name": "Phosphoglucose isomerase (reversed)",
+      "name_es": "Fosfoglucosa isomerasa (en reversa)",
+      "enzyme": "Phosphoglucose isomerase",
+      "enzyme_es": "Fosfoglucosa isomerasa",
+      "atp_change": 0,
+      "nadh_change": 0,
+      "fadh2_change": 0,
+      "description": "The same freely-reversible isomerization from glycolysis, just running the other way: a ketose becomes an aldose again, setting up the final phosphate for removal.",
+      "description_es": "La misma isomerización, libremente reversible, de la glucólisis, simplemente funcionando en sentido contrario: una cetosa vuelve a convertirse en aldosa, preparando el fosfato final para su eliminación.",
+      "substrates": [
+        {
+          "name": "Fructose-6-phosphate",
+          "name_es": "Fructosa-6-fosfato",
+          "smiles": "OCC1(O)C(O)C(O)C(COP(=O)(O)O)O1",
+          "carbons": 6
+        }
+      ],
+      "products": [
+        {
+          "name": "Glucose-6-phosphate",
+          "name_es": "Glucosa-6-fosfato",
+          "smiles": "OC1C(O)C(O)C(O)C(COP(=O)(O)O)O1",
+          "carbons": 6
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "name": "Glucose-6-phosphatase reaction",
+      "name_es": "Reacción de la glucosa-6-fosfatasa",
+      "enzyme": "Glucose-6-phosphatase",
+      "enzyme_es": "Glucosa-6-fosfatasa",
+      "atp_change": 0,
+      "nadh_change": 0,
+      "fadh2_change": 0,
+      "description": "The third and final bypass reaction, hydrolyzing off the last phosphate to release free glucose. This enzyme lives in the liver and kidney but not in muscle, which is why those two organs — not muscle — can feed glucose back into the blood. All told, rebuilding one glucose from two pyruvate costs the equivalent of **six** ATP: a steep price for keeping blood sugar stable between meals.",
+      "description_es": "La tercera y última reacción de bypass, hidrolizando el último fosfato para liberar glucosa libre. Esta enzima existe en el hígado y el riñón, pero no en el músculo, razón por la cual son esos dos órganos — y no el músculo — los que pueden liberar glucosa de vuelta a la sangre. En total, reconstruir una glucosa a partir de dos piruvatos cuesta el equivalente de **seis** ATP: un precio alto por mantener estable la glucemia entre comidas.",
+      "substrates": [
+        {
+          "name": "Glucose-6-phosphate",
+          "name_es": "Glucosa-6-fosfato",
+          "smiles": "OC1C(O)C(O)C(O)C(COP(=O)(O)O)O1",
+          "carbons": 6
+        }
+      ],
+      "products": [
+        {
+          "name": "Glucose",
+          "name_es": "Glucosa",
+          "smiles": "OC1C(O)C(O)C(O)C(CO)O1",
+          "carbons": 6
+        }
+      ]
+    }
+  ]
+}

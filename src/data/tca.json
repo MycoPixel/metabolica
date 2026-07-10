@@ -1,0 +1,262 @@
+{
+  "id": "tca",
+  "name": "TCA Cycle",
+  "subtitle": "Acetyl-CoA → 2 CO₂",
+  "color": "#B45309",
+  "active": true,
+  "steps": [
+    {
+      "id": 1,
+      "name": "One turn, start to finish",
+      "enzyme": "",
+      "atp_change": 0,
+      "nadh_change": 0,
+      "fadh2_change": 0,
+      "specialContent": "tcaOverview",
+      "description": "Before stepping through each reaction, here's the whole cycle on one page: all eight steps, their enzymes, and the energy each one releases. Three steps are **irreversible** and tightly regulated — citrate synthase, isocitrate dehydrogenase, and α-ketoglutarate dehydrogenase — the TCA cycle's equivalents of glycolysis's hexokinase, PFK-1, and pyruvate kinase. One turn of the cycle nets **3 NADH, 1 FADH₂, 1 ATP (via GTP), and 2 CO₂**, and regenerates the oxaloacetate it started with. Since one glucose yields two acetyl-CoA, the cycle turns **twice** per glucose — doubling all of those numbers.",
+      "substrates": [],
+      "products": [],
+      "name_es": "Una vuelta, de principio a fin",
+      "enzyme_es": "",
+      "description_es": "Antes de recorrer cada reacción, aquí está todo el ciclo en una sola página: los ocho pasos, sus enzimas, y la energía que libera cada uno. Tres pasos son **irreversibles** y están estrictamente regulados — la citrato sintasa, la isocitrato deshidrogenasa y la α-cetoglutarato deshidrogenasa — los equivalentes del ciclo de Krebs a la hexoquinasa, la PFK-1 y la piruvato quinasa de la glucólisis. Una vuelta del ciclo produce en total **3 NADH, 1 FADH₂, 1 ATP (vía GTP) y 2 CO₂**, y regenera el oxaloacetato con el que comenzó. Como una glucosa produce dos acetil-CoA, el ciclo da **dos** vueltas por glucosa — duplicando todas esas cifras."
+    },
+    {
+      "id": 2,
+      "name": "Citrate synthase reaction",
+      "enzyme": "Citrate synthase",
+      "atp_change": 0,
+      "nadh_change": 0,
+      "fadh2_change": 0,
+      "description": "Acetyl-CoA's two-carbon acetyl group condenses with oxaloacetate, releasing CoA-SH and committing the carbons to the cycle.",
+      "substrates": [
+        {
+          "name": "Oxaloacetate",
+          "smiles": "OC(=O)CC(=O)C(=O)O",
+          "carbons": 4,
+          "name_es": "Oxaloacetato"
+        },
+        {
+          "name": "Acetyl-CoA",
+          "smiles": "CC(=O)S*",
+          "groupLabel": "CoA",
+          "carbons": 2,
+          "approximateCarbons": true,
+          "name_es": "Acetil-CoA"
+        }
+      ],
+      "products": [
+        {
+          "name": "Citrate",
+          "smiles": "OC(=O)CC(O)(C(=O)O)CC(=O)O",
+          "carbons": 6,
+          "name_es": "Citrato"
+        }
+      ],
+      "name_es": "Reacción de la citrato sintasa",
+      "enzyme_es": "Citrato sintasa",
+      "description_es": "El grupo acetilo de dos carbonos de la acetil-CoA se condensa con el oxaloacetato, liberando CoA-SH e incorporando los carbonos al ciclo."
+    },
+    {
+      "id": 3,
+      "name": "Aconitase reaction",
+      "enzyme": "Aconitase",
+      "atp_change": 0,
+      "nadh_change": 0,
+      "fadh2_change": 0,
+      "description": "Citrate is isomerized to isocitrate via a cis-aconitate intermediate, moving the hydroxyl group to a position where it can be oxidized.",
+      "substrates": [
+        {
+          "name": "Citrate",
+          "smiles": "OC(=O)CC(O)(C(=O)O)CC(=O)O",
+          "carbons": 6,
+          "name_es": "Citrato"
+        }
+      ],
+      "products": [
+        {
+          "name": "Isocitrate",
+          "smiles": "OC(=O)C(O)C(C(=O)O)CC(=O)O",
+          "carbons": 6,
+          "name_es": "Isocitrato"
+        }
+      ],
+      "name_es": "Reacción de la aconitasa",
+      "enzyme_es": "Aconitasa",
+      "description_es": "El citrato se isomeriza a isocitrato a través de un intermediario, el cis-aconitato, desplazando el grupo hidroxilo a una posición donde puede oxidarse."
+    },
+    {
+      "id": 4,
+      "name": "Isocitrate dehydrogenase reaction",
+      "enzyme": "Isocitrate dehydrogenase",
+      "atp_change": 0,
+      "nadh_change": 1,
+      "fadh2_change": 0,
+      "description": "The cycle's first oxidative decarboxylation. Isocitrate is oxidized and loses a carbon as CO₂, reducing NAD+ to NADH.",
+      "substrates": [
+        {
+          "name": "Isocitrate",
+          "smiles": "OC(=O)C(O)C(C(=O)O)CC(=O)O",
+          "carbons": 6,
+          "name_es": "Isocitrato"
+        }
+      ],
+      "products": [
+        {
+          "name": "α-Ketoglutarate",
+          "smiles": "OC(=O)CCC(=O)C(=O)O",
+          "carbons": 5,
+          "name_es": "α-Cetoglutarato"
+        }
+      ],
+      "name_es": "Reacción de la isocitrato deshidrogenasa",
+      "enzyme_es": "Isocitrato deshidrogenasa",
+      "description_es": "La primera descarboxilación oxidativa del ciclo. El isocitrato se oxida y pierde un carbono como CO₂, reduciendo el NAD+ a NADH."
+    },
+    {
+      "id": 5,
+      "name": "α-Ketoglutarate dehydrogenase reaction",
+      "enzyme": "α-Ketoglutarate dehydrogenase",
+      "atp_change": 0,
+      "nadh_change": 1,
+      "fadh2_change": 0,
+      "description": "A second oxidative decarboxylation, chemically similar to the pyruvate dehydrogenase reaction, releases the last CO₂ of this turn and attaches CoA.",
+      "substrates": [
+        {
+          "name": "α-Ketoglutarate",
+          "smiles": "OC(=O)CCC(=O)C(=O)O",
+          "carbons": 5,
+          "name_es": "α-Cetoglutarato"
+        }
+      ],
+      "products": [
+        {
+          "name": "Succinyl-CoA",
+          "smiles": "OC(=O)CCC(=O)S*",
+          "groupLabel": "CoA",
+          "carbons": 4,
+          "approximateCarbons": true,
+          "name_es": "Succinil-CoA"
+        }
+      ],
+      "name_es": "Reacción de la α-cetoglutarato deshidrogenasa",
+      "enzyme_es": "α-Cetoglutarato deshidrogenasa",
+      "description_es": "Una segunda descarboxilación oxidativa, químicamente similar a la reacción de la piruvato deshidrogenasa, libera el último CO₂ de esta vuelta y añade CoA."
+    },
+    {
+      "id": 6,
+      "name": "Succinyl-CoA synthetase reaction",
+      "enzyme": "Succinyl-CoA synthetase",
+      "atp_change": 1,
+      "nadh_change": 0,
+      "fadh2_change": 0,
+      "description": "The cycle's only substrate-level phosphorylation. The high-energy thioester bond drives GDP → GTP, which is energetically equivalent to ATP.",
+      "substrates": [
+        {
+          "name": "Succinyl-CoA",
+          "smiles": "OC(=O)CCC(=O)S*",
+          "groupLabel": "CoA",
+          "carbons": 4,
+          "approximateCarbons": true,
+          "name_es": "Succinil-CoA"
+        }
+      ],
+      "products": [
+        {
+          "name": "Succinate",
+          "smiles": "OC(=O)CCC(=O)O",
+          "carbons": 4,
+          "name_es": "Succinato"
+        }
+      ],
+      "name_es": "Reacción de la succinil-CoA sintetasa",
+      "enzyme_es": "Succinil-CoA sintetasa",
+      "description_es": "La única fosforilación a nivel de sustrato del ciclo. El enlace tioéster de alta energía impulsa la conversión de GDP a GTP, energéticamente equivalente al ATP."
+    },
+    {
+      "id": 7,
+      "name": "Succinate dehydrogenase reaction",
+      "enzyme": "Succinate dehydrogenase",
+      "atp_change": 0,
+      "nadh_change": 0,
+      "fadh2_change": 1,
+      "description": "Succinate is oxidized to fumarate. This enzyme is embedded in the inner mitochondrial membrane and feeds electrons to FAD, forming FADH₂, then directly into the electron transport chain.",
+      "substrates": [
+        {
+          "name": "Succinate",
+          "smiles": "OC(=O)CCC(=O)O",
+          "carbons": 4,
+          "name_es": "Succinato"
+        }
+      ],
+      "products": [
+        {
+          "name": "Fumarate",
+          "smiles": "OC(=O)/C=C/C(=O)O",
+          "carbons": 4,
+          "name_es": "Fumarato"
+        }
+      ],
+      "name_es": "Reacción de la succinato deshidrogenasa",
+      "enzyme_es": "Succinato deshidrogenasa",
+      "description_es": "El succinato se oxida a fumarato. Esta enzima está incrustada en la membrana mitocondrial interna y transfiere electrones al FAD, formando FADH₂, que pasa directamente a la cadena de transporte de electrones."
+    },
+    {
+      "id": 8,
+      "name": "Fumarase reaction",
+      "enzyme": "Fumarase",
+      "atp_change": 0,
+      "nadh_change": 0,
+      "fadh2_change": 0,
+      "description": "Water is added across fumarate's double bond, setting up the final oxidation of the cycle.",
+      "substrates": [
+        {
+          "name": "Fumarate",
+          "smiles": "OC(=O)/C=C/C(=O)O",
+          "carbons": 4,
+          "name_es": "Fumarato"
+        }
+      ],
+      "products": [
+        {
+          "name": "Malate",
+          "smiles": "OC(=O)C(O)CC(=O)O",
+          "carbons": 4,
+          "name_es": "Malato"
+        }
+      ],
+      "name_es": "Reacción de la fumarasa",
+      "enzyme_es": "Fumarasa",
+      "description_es": "Se añade agua al doble enlace del fumarato, preparando la oxidación final del ciclo."
+    },
+    {
+      "id": 9,
+      "name": "Malate dehydrogenase reaction",
+      "enzyme": "Malate dehydrogenase",
+      "atp_change": 0,
+      "nadh_change": 1,
+      "fadh2_change": 0,
+      "description": "Malate is oxidized back to oxaloacetate, reducing a final NAD+ to NADH and regenerating the starting molecule to accept the next acetyl-CoA.",
+      "substrates": [
+        {
+          "name": "Malate",
+          "smiles": "OC(=O)C(O)CC(=O)O",
+          "carbons": 4,
+          "name_es": "Malato"
+        }
+      ],
+      "products": [
+        {
+          "name": "Oxaloacetate",
+          "smiles": "OC(=O)CC(=O)C(=O)O",
+          "carbons": 4,
+          "name_es": "Oxaloacetato"
+        }
+      ],
+      "name_es": "Reacción de la malato deshidrogenasa",
+      "enzyme_es": "Malato deshidrogenasa",
+      "description_es": "El malato se oxida de nuevo a oxaloacetato, reduciendo un último NAD+ a NADH y regenerando la molécula inicial para aceptar la siguiente acetil-CoA."
+    }
+  ],
+  "name_es": "Ciclo de Krebs",
+  "subtitle_es": "Acetil-CoA → 2 CO₂"
+}

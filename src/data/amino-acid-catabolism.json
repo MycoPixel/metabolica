@@ -1,0 +1,154 @@
+{
+  "id": "amino-acid-catabolism",
+  "name": "Amino Acid Catabolism",
+  "subtitle": "Amino acids → TCA cycle intermediates",
+  "color": "#334155",
+  "active": true,
+  "steps": [
+    {
+      "id": 1,
+      "name": "Amino acids to TCA intermediates, at a glance",
+      "enzyme": "",
+      "atp_change": 0,
+      "nadh_change": 0,
+      "fadh2_change": 0,
+      "specialContent": "aminoAcidOverview",
+      "description": "When amino acids are broken down for fuel — from a high-protein meal, from fasting, or from ordinary protein turnover — their nitrogen and their carbon skeleton go two separate ways. Nearly every amino acid first hands its amino group to **glutamate** through transamination; glutamate then releases that nitrogen as ammonia, which feeds directly into the urea cycle for disposal. What's left of each amino acid — its carbon skeleton — enters central metabolism at one of just **seven** points, mostly ones the TCA cycle already recognizes. This pathway walks through the two shared opening reactions before mapping out where all twenty amino acids actually land.",
+      "substrates": [],
+      "products": [],
+      "name_es": "De los aminoácidos a los intermediarios del ciclo de Krebs, de un vistazo",
+      "enzyme_es": "",
+      "description_es": "Cuando los aminoácidos se degradan para obtener energía — por una comida rica en proteínas, por ayuno, o por el recambio proteico normal — su nitrógeno y su esqueleto de carbono siguen dos caminos separados. Casi todos los aminoácidos ceden primero su grupo amino al **glutamato** mediante transaminación; el glutamato libera después ese nitrógeno como amoniaco, que alimenta directamente al ciclo de la urea para su eliminación. Lo que queda de cada aminoácido — su esqueleto de carbono — entra al metabolismo central en solo **siete** puntos, la mayoría ya reconocidos por el ciclo de Krebs. Esta vía recorre las dos reacciones iniciales compartidas antes de mapear dónde terminan en realidad los veinte aminoácidos."
+    },
+    {
+      "id": 2,
+      "name": "Alanine transaminase reaction",
+      "enzyme": "Alanine transaminase (ALT)",
+      "atp_change": 0,
+      "nadh_change": 0,
+      "fadh2_change": 0,
+      "description": "Transamination is how almost every amino acid starts its breakdown: a PLP (vitamin B6)-dependent transaminase swaps the amino group of the amino acid onto α-ketoglutarate, producing glutamate and leaving behind the original amino acid's carbon skeleton as its corresponding α-keto acid. Here, ALT converts alanine into pyruvate — a reaction so reversible and so active in liver and muscle that ALT blood levels are a standard clinical marker of liver damage.",
+      "substrates": [
+        {
+          "name": "Alanine",
+          "smiles": "CC(N)C(=O)O",
+          "carbons": 3,
+          "name_es": "Alanina"
+        },
+        {
+          "name": "α-Ketoglutarate",
+          "smiles": "OC(=O)CCC(=O)C(=O)O",
+          "carbons": 5,
+          "name_es": "α-Cetoglutarato"
+        }
+      ],
+      "products": [
+        {
+          "name": "Pyruvate",
+          "smiles": "CC(=O)C(=O)O",
+          "carbons": 3,
+          "name_es": "Piruvato"
+        },
+        {
+          "name": "Glutamate",
+          "smiles": "NC(CCC(=O)O)C(=O)O",
+          "carbons": 5,
+          "name_es": "Glutamato"
+        }
+      ],
+      "name_es": "Reacción de la alanina transaminasa",
+      "enzyme_es": "Alanina transaminasa (ALT)",
+      "description_es": "La transaminación es cómo casi todos los aminoácidos comienzan su degradación: una transaminasa dependiente de PLP (vitamina B6) intercambia el grupo amino del aminoácido hacia el α-cetoglutarato, produciendo glutamato y dejando el esqueleto de carbono del aminoácido original como su α-cetoácido correspondiente. Aquí, la ALT convierte la alanina en piruvato — una reacción tan reversible y tan activa en el hígado y el músculo que los niveles sanguíneos de ALT son un marcador clínico estándar de daño hepático."
+    },
+    {
+      "id": 3,
+      "name": "Aspartate transaminase reaction",
+      "enzyme": "Aspartate transaminase (AST)",
+      "atp_change": 0,
+      "nadh_change": 0,
+      "fadh2_change": 0,
+      "description": "A second transaminase, same idea: AST hands aspartate's amino group to α-ketoglutarate, producing more glutamate and leaving oxaloacetate — a TCA cycle intermediate — as the carbon skeleton. Between them, ALT and AST (plus over a dozen other transaminases for the remaining amino acids) funnel nitrogen from nearly all twenty amino acids into this one shared pool of glutamate, which is what makes glutamate the pathway's central hub.",
+      "substrates": [
+        {
+          "name": "Aspartate",
+          "smiles": "NC(CC(=O)O)C(=O)O",
+          "carbons": 4,
+          "name_es": "Aspartato"
+        },
+        {
+          "name": "α-Ketoglutarate",
+          "smiles": "OC(=O)CCC(=O)C(=O)O",
+          "carbons": 5,
+          "name_es": "α-Cetoglutarato"
+        }
+      ],
+      "products": [
+        {
+          "name": "Oxaloacetate",
+          "smiles": "OC(=O)CC(=O)C(=O)O",
+          "carbons": 4,
+          "name_es": "Oxalacetato"
+        },
+        {
+          "name": "Glutamate",
+          "smiles": "NC(CCC(=O)O)C(=O)O",
+          "carbons": 5,
+          "name_es": "Glutamato"
+        }
+      ],
+      "name_es": "Reacción de la aspartato transaminasa",
+      "enzyme_es": "Aspartato transaminasa (AST)",
+      "description_es": "Una segunda transaminasa, la misma idea: la AST cede el grupo amino del aspartato al α-cetoglutarato, produciendo más glutamato y dejando oxalacetato — un intermediario del ciclo de Krebs — como esqueleto de carbono. Entre ambas, la ALT y la AST (más más de una docena de otras transaminasas para el resto de los aminoácidos) canalizan el nitrógeno de casi los veinte aminoácidos hacia este único fondo compartido de glutamato, lo que convierte al glutamato en el eje central de la vía."
+    },
+    {
+      "id": 4,
+      "name": "Glutamate dehydrogenase reaction",
+      "enzyme": "Glutamate dehydrogenase (GDH)",
+      "atp_change": 0,
+      "nadh_change": 1,
+      "fadh2_change": 0,
+      "description": "Unlike transamination, this step actually removes nitrogen from the amino acid pool rather than just passing it around. In the mitochondrial matrix, glutamate dehydrogenase oxidatively deaminates glutamate back to α-ketoglutarate, releasing free ammonia (NH₄⁺) and reducing NAD⁺ to NADH. That ammonia feeds straight into carbamoyl phosphate synthetase I, the first step of the urea cycle — and the α-ketoglutarate regenerated here is the same carrier that steps 2 and 3 used to accept nitrogen in the first place, so it can go right back to work.",
+      "substrates": [
+        {
+          "name": "Glutamate",
+          "smiles": "NC(CCC(=O)O)C(=O)O",
+          "carbons": 5,
+          "name_es": "Glutamato"
+        }
+      ],
+      "products": [
+        {
+          "name": "α-Ketoglutarate",
+          "smiles": "OC(=O)CCC(=O)C(=O)O",
+          "carbons": 5,
+          "name_es": "α-Cetoglutarato"
+        },
+        {
+          "name": "Ammonia (NH₃)",
+          "smiles": "N",
+          "name_es": "Amoniaco (NH₃)"
+        }
+      ],
+      "name_es": "Reacción de la glutamato deshidrogenasa",
+      "enzyme_es": "Glutamato deshidrogenasa (GDH)",
+      "description_es": "A diferencia de la transaminación, este paso realmente elimina nitrógeno del fondo de aminoácidos en lugar de solo transferirlo. En la matriz mitocondrial, la glutamato deshidrogenasa desamina oxidativamente al glutamato de vuelta a α-cetoglutarato, liberando amoniaco libre (NH₄⁺) y reduciendo NAD⁺ a NADH. Ese amoniaco alimenta directamente a la carbamoil fosfato sintetasa I, el primer paso del ciclo de la urea — y el α-cetoglutarato regenerado aquí es el mismo transportador que los pasos 2 y 3 usaron para aceptar nitrógeno en primer lugar, así que puede volver directamente al trabajo."
+    },
+    {
+      "id": 5,
+      "name": "Twenty amino acids, seven entry points",
+      "enzyme": "",
+      "atp_change": 0,
+      "nadh_change": 0,
+      "fadh2_change": 0,
+      "specialContent": "note",
+      "description": "Every amino acid's carbon skeleton eventually reaches central metabolism through one of seven molecules: pyruvate, oxaloacetate, α-ketoglutarate, succinyl-CoA, fumarate, acetyl-CoA, or acetoacetate. Amino acids that enter as pyruvate or a TCA cycle intermediate are **glucogenic** — the liver can run them through gluconeogenesis to make new glucose. Amino acids that enter as acetyl-CoA or acetoacetate are **ketogenic** — they can only become fatty acids or ketone bodies, never glucose, since animals can't run the TCA cycle's net carbon flow backward from acetyl-CoA to a sugar. Leucine and lysine are the only two amino acids that are exclusively ketogenic; five others (isoleucine, phenylalanine, threonine, tryptophan, and tyrosine) are both.",
+      "substrates": [],
+      "products": [],
+      "name_es": "Veinte aminoácidos, siete puntos de entrada",
+      "enzyme_es": "",
+      "description_es": "El esqueleto de carbono de cada aminoácido termina llegando al metabolismo central a través de una de siete moléculas: piruvato, oxalacetato, α-cetoglutarato, succinil-CoA, fumarato, acetil-CoA o acetoacetato. Los aminoácidos que entran como piruvato o como un intermediario del ciclo de Krebs son **glucogénicos** — el hígado puede hacerlos pasar por la gluconeogénesis para producir glucosa nueva. Los aminoácidos que entran como acetil-CoA o acetoacetato son **cetogénicos** — solo pueden convertirse en ácidos grasos o cuerpos cetónicos, nunca en glucosa, ya que los animales no pueden hacer correr en reversa el flujo neto de carbono del ciclo de Krebs desde el acetil-CoA hasta un azúcar. La leucina y la lisina son los únicos dos aminoácidos exclusivamente cetogénicos; otros cinco (isoleucina, fenilalanina, treonina, triptófano y tirosina) son ambas cosas."
+    }
+  ],
+  "name_es": "Catabolismo de Aminoácidos",
+  "subtitle_es": "Aminoácidos → Intermediarios del ciclo de Krebs"
+}

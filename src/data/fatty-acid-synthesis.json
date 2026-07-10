@@ -1,0 +1,315 @@
+{
+  "id": "fatty-acid-synthesis",
+  "name": "Fatty Acid Synthesis",
+  "name_es": "Síntesis de Ácidos Grasos",
+  "subtitle": "Acetyl-CoA + 7 Malonyl-CoA → Palmitate",
+  "subtitle_es": "Acetil-CoA + 7 Malonil-CoA → Palmitato",
+  "color": "#0E7490",
+  "active": true,
+  "hideEnergyTracker": true,
+  "steps": [
+    {
+      "id": 1,
+      "name": "Acetyl-CoA to palmitate, at a glance",
+      "name_es": "Del acetil-CoA al palmitato, de un vistazo",
+      "enzyme": "",
+      "enzyme_es": "",
+      "atp_change": 0,
+      "nadh_change": 0,
+      "fadh2_change": 0,
+      "specialContent": "fattyAcidSynthesisOverview",
+      "description": "Before working through each reaction, here's the whole pathway on one page: the committed step, the elongation cycle, and termination. Acetyl-CoA carboxylase spends the pathway's only ATP to make malonyl-CoA; the six-reaction elongation cycle that follows then repeats **seven** times, spending two **NADPH** per round, until the chain reaches palmitate's 16 carbons and a thioesterase cuts it free. Note that this pathway runs on NADPH rather than NADH, so the app's usual energy tracker is hidden here — the numbers below tell the real story instead.",
+      "description_es": "Antes de recorrer cada reacción, aquí está toda la vía en una sola página: el paso comprometido, el ciclo de elongación, y la terminación. La acetil-CoA carboxilasa gasta el único ATP de la vía para producir malonil-CoA; el ciclo de elongación de seis reacciones que sigue se repite entonces **siete** veces, gastando dos **NADPH** por vuelta, hasta que la cadena alcanza los 16 carbonos del palmitato y una tioesterasa la libera. Nótese que esta vía funciona con NADPH en lugar de NADH, así que el rastreador de energía habitual de la aplicación está oculto aquí — las cifras de abajo cuentan la historia real.",
+      "substrates": [],
+      "products": []
+    },
+    {
+      "id": 2,
+      "name": "Acetyl-CoA carboxylase reaction",
+      "name_es": "Reacción de la acetil-CoA carboxilasa",
+      "enzyme": "Acetyl-CoA carboxylase (ACC)",
+      "enzyme_es": "Acetil-CoA carboxilasa (ACC)",
+      "atp_change": -1,
+      "nadh_change": 0,
+      "fadh2_change": 0,
+      "description": "The committed, rate-limiting step of the whole pathway. This biotin-dependent enzyme carboxylates acetyl-CoA to malonyl-CoA, spending one ATP. ACC is switched on by citrate and insulin and switched off by palmitoyl-CoA and glucagon — the cell's way of only building fat when energy and precursors are already abundant.",
+      "description_es": "El paso comprometido y limitante de toda la vía. Esta enzima dependiente de biotina carboxila la acetil-CoA a malonil-CoA, gastando un ATP. La ACC se activa por citrato e insulina, y se inactiva por palmitoil-CoA y glucagón — la manera en que la célula solo construye grasa cuando la energía y los precursores ya son abundantes.",
+      "substrates": [
+        {
+          "name": "Acetyl-CoA",
+          "name_es": "Acetil-CoA",
+          "smiles": "CC(=O)S*",
+          "groupLabel": "CoA",
+          "carbons": 2,
+          "approximateCarbons": true
+        },
+        {
+          "name": "CO₂",
+          "name_es": "CO₂",
+          "smiles": "O=C=O",
+          "carbons": 1
+        }
+      ],
+      "products": [
+        {
+          "name": "Malonyl-CoA",
+          "name_es": "Malonil-CoA",
+          "smiles": "OC(=O)CC(=O)S*",
+          "groupLabel": "CoA",
+          "carbons": 3,
+          "approximateCarbons": true
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "Acetyl transacylase reaction",
+      "name_es": "Reacción de la acetil transacilasa",
+      "enzyme": "Acetyl-CoA-ACP transacylase",
+      "enzyme_es": "Acetil-CoA-ACP transacilasa",
+      "atp_change": 0,
+      "nadh_change": 0,
+      "fadh2_change": 0,
+      "description": "The starter unit is handed off from CoA to the acyl carrier protein (ACP) arm of fatty acid synthase, releasing free CoA-SH. ACP will ferry the growing chain between the synthase's active sites for every round that follows.",
+      "description_es": "La unidad de arranque se transfiere de la CoA al brazo de la proteína transportadora de acilos (ACP) de la ácido graso sintasa, liberando CoA-SH libre. La ACP transportará la cadena en crecimiento entre los sitios activos de la sintasa en cada vuelta siguiente.",
+      "substrates": [
+        {
+          "name": "Acetyl-CoA",
+          "name_es": "Acetil-CoA",
+          "smiles": "CC(=O)S*",
+          "groupLabel": "CoA",
+          "carbons": 2,
+          "approximateCarbons": true
+        }
+      ],
+      "products": [
+        {
+          "name": "Acetyl-ACP",
+          "name_es": "Acetil-ACP",
+          "smiles": "CC(=O)S*",
+          "groupLabel": "ACP",
+          "carbons": 2,
+          "approximateCarbons": true
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "name": "Malonyl transacylase reaction",
+      "name_es": "Reacción de la malonil transacilasa",
+      "enzyme": "Malonyl-CoA-ACP transacylase",
+      "enzyme_es": "Malonil-CoA-ACP transacilasa",
+      "atp_change": 0,
+      "nadh_change": 0,
+      "fadh2_change": 0,
+      "description": "Malonyl-CoA is likewise loaded onto its own ACP, again releasing CoA-SH. The synthase now holds both the starter acetyl group and the two-carbon donor it needs for the first elongation round.",
+      "description_es": "El malonil-CoA se carga también en su propia ACP, liberando de nuevo CoA-SH. La sintasa ahora sostiene tanto el grupo acetilo de arranque como el donador de dos carbonos que necesita para la primera vuelta de elongación.",
+      "substrates": [
+        {
+          "name": "Malonyl-CoA",
+          "name_es": "Malonil-CoA",
+          "smiles": "OC(=O)CC(=O)S*",
+          "groupLabel": "CoA",
+          "carbons": 3,
+          "approximateCarbons": true
+        }
+      ],
+      "products": [
+        {
+          "name": "Malonyl-ACP",
+          "name_es": "Malonil-ACP",
+          "smiles": "OC(=O)CC(=O)S*",
+          "groupLabel": "ACP",
+          "carbons": 3,
+          "approximateCarbons": true
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "name": "β-Ketoacyl-ACP synthase reaction",
+      "name_es": "Reacción de la β-cetoacil-ACP sintasa",
+      "enzyme": "β-Ketoacyl-ACP synthase (KS)",
+      "enzyme_es": "β-Cetoacil-ACP sintasa (KS)",
+      "atp_change": 0,
+      "nadh_change": 0,
+      "fadh2_change": 0,
+      "description": "The condensation step. Malonyl-ACP's free carboxyl group is released as CO₂ — the same carbon that ACC spent an ATP to attach — and the energy from that decarboxylation drives the acetyl group onto it, forming a four-carbon chain. Losing this carbon is what makes the condensation essentially irreversible.",
+      "description_es": "El paso de condensación. El grupo carboxilo libre del malonil-ACP se libera como CO₂ — el mismo carbono que la ACC gastó un ATP en añadir — y la energía de esa descarboxilación impulsa la unión del grupo acetilo, formando una cadena de cuatro carbonos. Perder este carbono es lo que hace que la condensación sea esencialmente irreversible.",
+      "substrates": [
+        {
+          "name": "Acetyl-ACP",
+          "name_es": "Acetil-ACP",
+          "smiles": "CC(=O)S*",
+          "groupLabel": "ACP",
+          "carbons": 2,
+          "approximateCarbons": true
+        },
+        {
+          "name": "Malonyl-ACP",
+          "name_es": "Malonil-ACP",
+          "smiles": "OC(=O)CC(=O)S*",
+          "groupLabel": "ACP",
+          "carbons": 3,
+          "approximateCarbons": true
+        }
+      ],
+      "products": [
+        {
+          "name": "Acetoacetyl-ACP",
+          "name_es": "Acetoacetil-ACP",
+          "smiles": "CC(=O)CC(=O)S*",
+          "groupLabel": "ACP",
+          "carbons": 4,
+          "approximateCarbons": true
+        },
+        {
+          "name": "CO₂",
+          "name_es": "CO₂",
+          "smiles": "O=C=O",
+          "carbons": 1
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "name": "β-Ketoacyl-ACP reductase reaction",
+      "name_es": "Reacción de la β-cetoacil-ACP reductasa",
+      "enzyme": "β-Ketoacyl-ACP reductase",
+      "enzyme_es": "β-Cetoacil-ACP reductasa",
+      "atp_change": 0,
+      "nadh_change": 0,
+      "fadh2_change": 0,
+      "description": "The first of two reductions per round, and the reason fatty acid synthesis runs on **NADPH** rather than NADH: this cytosolic pathway needs a dedicated, strongly reducing electron pool, kept separate from the NADH used for catabolism. The ketone is reduced to a hydroxyl, forming the D-stereoisomer — the mirror image of the L-form seen in beta oxidation.",
+      "description_es": "La primera de dos reducciones por vuelta, y la razón por la que la síntesis de ácidos grasos funciona con **NADPH** en lugar de NADH: esta vía citosólica necesita un depósito de electrones dedicado y fuertemente reductor, mantenido separado del NADH usado en el catabolismo. La cetona se reduce a un hidroxilo, formando el estereoisómero D — la imagen especular de la forma L vista en la beta oxidación.",
+      "substrates": [
+        {
+          "name": "Acetoacetyl-ACP",
+          "name_es": "Acetoacetil-ACP",
+          "smiles": "CC(=O)CC(=O)S*",
+          "groupLabel": "ACP",
+          "carbons": 4,
+          "approximateCarbons": true
+        }
+      ],
+      "products": [
+        {
+          "name": "D-3-Hydroxybutyryl-ACP",
+          "name_es": "D-3-Hidroxibutiril-ACP",
+          "smiles": "CC(O)CC(=O)S*",
+          "groupLabel": "ACP",
+          "carbons": 4,
+          "approximateCarbons": true
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "name": "β-Hydroxyacyl-ACP dehydratase reaction",
+      "name_es": "Reacción de la β-hidroxiacil-ACP deshidratasa",
+      "enzyme": "β-Hydroxyacyl-ACP dehydratase",
+      "enzyme_es": "β-Hidroxiacil-ACP deshidratasa",
+      "atp_change": 0,
+      "nadh_change": 0,
+      "fadh2_change": 0,
+      "description": "Water is eliminated across the beta carbon, introducing a trans double bond. This is the mirror-image reaction of enoyl-CoA hydratase from beta oxidation, run in the opposite direction as part of building the chain instead of breaking it.",
+      "description_es": "Se elimina agua a través del carbono beta, introduciendo un doble enlace trans. Esta es la reacción especular de la enoil-CoA hidratasa de la beta oxidación, ejecutada en sentido contrario como parte de la construcción de la cadena en lugar de su ruptura.",
+      "substrates": [
+        {
+          "name": "D-3-Hydroxybutyryl-ACP",
+          "name_es": "D-3-Hidroxibutiril-ACP",
+          "smiles": "CC(O)CC(=O)S*",
+          "groupLabel": "ACP",
+          "carbons": 4,
+          "approximateCarbons": true
+        }
+      ],
+      "products": [
+        {
+          "name": "Crotonyl-ACP",
+          "name_es": "Crotonil-ACP",
+          "smiles": "C/C=C/C(=O)S*",
+          "groupLabel": "ACP",
+          "carbons": 4,
+          "approximateCarbons": true
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "name": "Enoyl-ACP reductase reaction",
+      "name_es": "Reacción de la enoil-ACP reductasa",
+      "enzyme": "Enoyl-ACP reductase",
+      "enzyme_es": "Enoil-ACP reductasa",
+      "atp_change": 0,
+      "nadh_change": 0,
+      "fadh2_change": 0,
+      "description": "A second **NADPH** saturates the double bond, completing the round. The product, butyryl-ACP, is chemically identical to the shortened acyl-ACP that will start every subsequent round — just two carbons longer than where this round began.",
+      "description_es": "Un segundo **NADPH** satura el doble enlace, completando la vuelta. El producto, butiril-ACP, es químicamente idéntico al acil-ACP acortado que iniciará cada vuelta siguiente — solo dos carbonos más largo que donde comenzó esta vuelta.",
+      "substrates": [
+        {
+          "name": "Crotonyl-ACP",
+          "name_es": "Crotonil-ACP",
+          "smiles": "C/C=C/C(=O)S*",
+          "groupLabel": "ACP",
+          "carbons": 4,
+          "approximateCarbons": true
+        }
+      ],
+      "products": [
+        {
+          "name": "Butyryl-ACP",
+          "name_es": "Butiril-ACP",
+          "smiles": "CCCC(=O)S*",
+          "groupLabel": "ACP",
+          "carbons": 4,
+          "approximateCarbons": true
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "name": "Seven rounds, start to finish",
+      "name_es": "Siete vueltas, de principio a fin",
+      "enzyme": "",
+      "atp_change": 0,
+      "nadh_change": 0,
+      "fadh2_change": 0,
+      "specialContent": "note",
+      "description": "Steps 3 through 7 are one full round of elongation, and butyryl-ACP goes right back in as the acetyl-ACP of the next round, condensing with a fresh malonyl-ACP. It takes **seven** rounds in total to reach palmitate's 16 carbons. Each round spends one malonyl-CoA — so seven ATP across the whole pathway — and two NADPH, for **14 NADPH** total. That NADPH comes mostly from the pentose phosphate pathway and malic enzyme, not from the mitochondrial electron carriers tracked elsewhere in this app, which is why the energy tracker is hidden for this pathway.",
+      "description_es": "Los pasos 3 a 7 son una vuelta completa de elongación, y el butiril-ACP regresa directamente como el acetil-ACP de la siguiente vuelta, condensándose con un malonil-ACP nuevo. Se necesitan **siete** vueltas en total para alcanzar los 16 carbonos del palmitato. Cada vuelta gasta un malonil-CoA — es decir, siete ATP en toda la vía — y dos NADPH, para un total de **14 NADPH**. Ese NADPH proviene principalmente de la vía de las pentosas fosfato y de la enzima málica, no de los transportadores mitocondriales de electrones que se rastrean en otras partes de esta aplicación, razón por la cual el rastreador de energía está oculto en esta vía.",
+      "substrates": [],
+      "products": []
+    },
+    {
+      "id": 10,
+      "name": "Palmitoyl-ACP thioesterase reaction",
+      "name_es": "Reacción de la palmitoil-ACP tioesterasa",
+      "enzyme": "Thioesterase (TE)",
+      "enzyme_es": "Tioesterasa (TE)",
+      "atp_change": 0,
+      "nadh_change": 0,
+      "fadh2_change": 0,
+      "description": "Once the chain reaches 16 carbons, it fits the thioesterase domain's pocket and gets hydrolyzed off the synthase as free palmitate, releasing ACP-SH to start the next fatty acid. From here, palmitate can be elongated, desaturated, or packaged into triglycerides and membrane lipids.",
+      "description_es": "Una vez que la cadena alcanza los 16 carbonos, encaja en el bolsillo del dominio tioesterasa y se hidroliza de la sintasa como palmitato libre, liberando ACP-SH para iniciar el siguiente ácido graso. A partir de aquí, el palmitato puede elongarse, desaturarse o empaquetarse en triglicéridos y lípidos de membrana.",
+      "substrates": [
+        {
+          "name": "Palmitoyl-ACP",
+          "name_es": "Palmitoil-ACP",
+          "smiles": "CCCCCCCCCCCCCCCC(=O)S*",
+          "groupLabel": "ACP",
+          "carbons": 16,
+          "approximateCarbons": true
+        }
+      ],
+      "products": [
+        {
+          "name": "Palmitate",
+          "name_es": "Palmitato",
+          "smiles": "CCCCCCCCCCCCCCCC(=O)O",
+          "carbons": 16
+        }
+      ]
+    }
+  ]
+}

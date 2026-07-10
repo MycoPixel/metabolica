@@ -1,0 +1,165 @@
+{
+  "id": "glycogenolysis",
+  "name": "Glycogenolysis",
+  "subtitle": "Glycogen → Glucose-6-P",
+  "color": "#A16207",
+  "active": true,
+  "steps": [
+    {
+      "id": 1,
+      "name": "Glycogen to glucose-6-P, at a glance",
+      "enzyme": "",
+      "atp_change": 0,
+      "nadh_change": 0,
+      "fadh2_change": 0,
+      "specialContent": "glycogenolysisOverview",
+      "description": "Glycogenolysis mobilizes stored glucose fast, without spending any ATP to do it. Glycogen phosphorylase does almost all the work, clipping glucose units off one at a time as glucose-1-phosphate until it stalls near a branch point; a separate debranching enzyme then clears that obstacle so phosphorylase can keep going. The pathway ends at **glucose-6-phosphate** — but what happens to that molecule next depends entirely on which tissue it's in.",
+      "substrates": [],
+      "products": [],
+      "name_es": "Del glucógeno a la glucosa-6-P, de un vistazo",
+      "enzyme_es": "",
+      "description_es": "La glucogenólisis moviliza la glucosa almacenada rápidamente, sin gastar ATP para hacerlo. La glucógeno fosforilasa hace casi todo el trabajo, recortando unidades de glucosa una por una en forma de glucosa-1-fosfato hasta detenerse cerca de un punto de ramificación; una enzima desramificante independiente despeja entonces ese obstáculo para que la fosforilasa pueda continuar. La vía termina en **glucosa-6-fosfato** — pero lo que sucede después con esa molécula depende por completo de en qué tejido se encuentre."
+    },
+    {
+      "id": 2,
+      "name": "Glycogen phosphorylase reaction",
+      "enzyme": "Glycogen phosphorylase",
+      "atp_change": 0,
+      "nadh_change": 0,
+      "fadh2_change": 0,
+      "description": "Glycogen phosphorylase cleaves the α-1,4 bond at a chain's non-reducing end using inorganic phosphate as the attacking group — phosphorolysis, not hydrolysis, which is what lets the released sugar come off already phosphorylated, at no ATP cost. This is the pathway's rate-limiting, hormonally regulated step: activated by glucagon and epinephrine (via phosphorylation) and, in muscle, by the calcium and AMP that flood in during contraction.",
+      "substrates": [
+        {
+          "name": "Glycogen (n residues)",
+          "smiles": "*OC1C(O)C(O)C(O)C(CO)O1",
+          "groupLabel": "(n)",
+          "carbons": 6,
+          "approximateCarbons": true,
+          "name_es": "Glucógeno (n residuos)"
+        },
+        {
+          "name": "Inorganic phosphate (Pi)",
+          "smiles": "OP(=O)(O)O",
+          "name_es": "Fosfato inorgánico (Pi)"
+        }
+      ],
+      "products": [
+        {
+          "name": "Glycogen (n−1 residues)",
+          "smiles": "*OC1C(O)C(O)C(O)C(CO)O1",
+          "groupLabel": "(n−1)",
+          "carbons": 6,
+          "approximateCarbons": true,
+          "name_es": "Glucógeno (n−1 residuos)"
+        },
+        {
+          "name": "Glucose-1-phosphate",
+          "smiles": "O=P(O)(O)OC1C(O)C(O)C(O)C(CO)O1",
+          "carbons": 6,
+          "name_es": "Glucosa-1-fosfato"
+        }
+      ],
+      "name_es": "Reacción de la glucógeno fosforilasa",
+      "enzyme_es": "Glucógeno fosforilasa",
+      "description_es": "La glucógeno fosforilasa rompe el enlace α-1,4 en el extremo no reductor de una cadena usando fosfato inorgánico como grupo atacante — fosforólisis, no hidrólisis, lo cual es lo que permite que el azúcar liberado salga ya fosforilado, sin gasto de ATP. Este es el paso limitante y regulado hormonalmente de la vía: se activa por el glucagón y la epinefrina (mediante fosforilación) y, en el músculo, por el calcio y el AMP que inundan la célula durante la contracción."
+    },
+    {
+      "id": 3,
+      "name": "Clipping away, one glucose at a time",
+      "enzyme": "",
+      "atp_change": 0,
+      "nadh_change": 0,
+      "fadh2_change": 0,
+      "specialContent": "note",
+      "description": "Step 2 repeats again and again, working inward from every non-reducing end of the molecule at once — which is the entire point of all that branching from glycogenesis: many ends means many phosphorylase molecules working in parallel, releasing glucose fast when it's needed most. But phosphorylase stops on its own about four residues from an α-1,6 branch point, leaving behind a stubby structure called a limit dextrin. Getting past it needs a different enzyme.",
+      "substrates": [],
+      "products": [],
+      "name_es": "Recortando, una glucosa a la vez",
+      "enzyme_es": "",
+      "description_es": "El paso 2 se repite una y otra vez, trabajando hacia adentro desde cada extremo no reductor de la molécula a la vez — que es todo el sentido de aquella ramificación de la glucogénesis: muchos extremos significan muchas moléculas de fosforilasa trabajando en paralelo, liberando glucosa rápidamente cuando más se necesita. Pero la fosforilasa se detiene por sí sola a unos cuatro residuos de un punto de ramificación α-1,6, dejando atrás una estructura truncada llamada dextrina límite. Superarla requiere una enzima distinta."
+    },
+    {
+      "id": 4,
+      "name": "Debranching enzyme reaction",
+      "enzyme": "Glycogen debranching enzyme",
+      "atp_change": 0,
+      "nadh_change": 0,
+      "fadh2_change": 0,
+      "description": "A single bifunctional enzyme clears the branch point in two steps. Its transferase activity moves a block of three glucose residues from the branch onto a nearby chain end, reattaching them by a fresh α-1,4 bond — extending that chain so phosphorylase can resume on it. That leaves just one glucose sitting alone on the α-1,6 bond; the enzyme's glucosidase activity hydrolyzes that bond directly, releasing it as **free glucose** rather than glucose-1-phosphate. Because only about one in ten glycogen residues sits at a branch point, roughly 90% of mobilized glycogen exits as glucose-1-phosphate and about 10% as free glucose.",
+      "substrates": [
+        {
+          "name": "Glycogen (near branch point)",
+          "smiles": "*OC1C(O)C(O)C(O)C(CO)O1",
+          "groupLabel": "α-1,6",
+          "carbons": 6,
+          "approximateCarbons": true,
+          "name_es": "Glucógeno (cerca del punto de ramificación)"
+        }
+      ],
+      "products": [
+        {
+          "name": "Glycogen (debranched)",
+          "smiles": "*OC1C(O)C(O)C(O)C(CO)O1",
+          "groupLabel": "(n)",
+          "carbons": 6,
+          "approximateCarbons": true,
+          "name_es": "Glucógeno (desramificado)"
+        },
+        {
+          "name": "Glucose",
+          "smiles": "OC1C(O)C(O)C(O)C(CO)O1",
+          "carbons": 6,
+          "name_es": "Glucosa"
+        }
+      ],
+      "name_es": "Reacción de la enzima desramificante",
+      "enzyme_es": "Enzima desramificante del glucógeno",
+      "description_es": "Una única enzima bifuncional despeja el punto de ramificación en dos pasos. Su actividad de transferasa mueve un bloque de tres residuos de glucosa desde la ramificación hacia el extremo de una cadena cercana, reuniéndolos mediante un nuevo enlace α-1,4 — extendiendo esa cadena para que la fosforilasa pueda reanudar su trabajo en ella. Eso deja una sola glucosa sola sobre el enlace α-1,6; la actividad de glucosidasa de la enzima hidroliza ese enlace directamente, liberándola como **glucosa libre** en lugar de glucosa-1-fosfato. Como solo alrededor de uno de cada diez residuos de glucógeno se encuentra en un punto de ramificación, aproximadamente el 90% del glucógeno movilizado sale como glucosa-1-fosfato y cerca del 10% como glucosa libre."
+    },
+    {
+      "id": 5,
+      "name": "Phosphoglucomutase reaction",
+      "enzyme": "Phosphoglucomutase",
+      "atp_change": 0,
+      "nadh_change": 0,
+      "fadh2_change": 0,
+      "description": "The same reversible enzyme from glycogenesis, now running the other way: it moves the phosphate from carbon 1 to carbon 6, turning the bulk of the mobilized glucose into glucose-6-phosphate — ready to enter glycolysis directly.",
+      "substrates": [
+        {
+          "name": "Glucose-1-phosphate",
+          "smiles": "O=P(O)(O)OC1C(O)C(O)C(O)C(CO)O1",
+          "carbons": 6,
+          "name_es": "Glucosa-1-fosfato"
+        }
+      ],
+      "products": [
+        {
+          "name": "Glucose-6-phosphate",
+          "smiles": "OC1C(O)C(O)C(O)C(COP(=O)(O)O)O1",
+          "carbons": 6,
+          "name_es": "Glucosa-6-fosfato"
+        }
+      ],
+      "name_es": "Reacción de la fosfoglucomutasa",
+      "enzyme_es": "Fosfoglucomutasa",
+      "description_es": "La misma enzima reversible de la glucogénesis, ahora funcionando en sentido contrario: traslada el fosfato del carbono 1 al carbono 6, convirtiendo la mayor parte de la glucosa movilizada en glucosa-6-fosfato — lista para entrar directamente a la glucólisis."
+    },
+    {
+      "id": 6,
+      "name": "One pathway, two very different endings",
+      "enzyme": "",
+      "atp_change": 0,
+      "nadh_change": 0,
+      "fadh2_change": 0,
+      "specialContent": "note",
+      "description": "From here, liver and muscle part ways. **Liver** cells express glucose-6-phosphatase, which strips the phosphate off entirely, letting free glucose leave the cell and enter the bloodstream — this is how the liver defends blood glucose levels between meals. **Muscle** cells lack that enzyme, so their glucose-6-phosphate can't leave; it feeds straight into glycolysis to fuel the muscle's own contraction. That's also why muscle glycogen can't directly raise blood sugar for the rest of the body, no matter how much of it there is.",
+      "substrates": [],
+      "products": [],
+      "name_es": "Una vía, dos finales muy distintos",
+      "enzyme_es": "",
+      "description_es": "A partir de aquí, el hígado y el músculo toman caminos distintos. Las células del **hígado** expresan glucosa-6-fosfatasa, que elimina el fosfato por completo, permitiendo que la glucosa libre salga de la célula y entre al torrente sanguíneo — así es como el hígado defiende los niveles de glucosa en sangre entre comidas. Las células del **músculo** carecen de esa enzima, así que su glucosa-6-fosfato no puede salir; se dirige directamente a la glucólisis para alimentar la propia contracción muscular. Esa es también la razón por la que el glucógeno muscular no puede elevar directamente el azúcar en sangre para el resto del cuerpo, sin importar cuánto haya."
+    }
+  ],
+  "name_es": "Glucogenólisis",
+  "subtitle_es": "Glucógeno → Glucosa-6-P"
+}

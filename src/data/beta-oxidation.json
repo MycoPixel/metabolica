@@ -1,0 +1,206 @@
+{
+  "id": "beta-oxidation",
+  "name": "Beta Oxidation",
+  "name_es": "Beta Oxidación",
+  "subtitle": "Palmitoyl-CoA → 8 Acetyl-CoA",
+  "subtitle_es": "Palmitoil-CoA → 8 Acetil-CoA",
+  "color": "#EA580C",
+  "active": true,
+  "steps": [
+    {
+      "id": 1,
+      "name": "Palmitate to 8 Acetyl-CoA, at a glance",
+      "name_es": "Del palmitato a 8 Acetil-CoA, de un vistazo",
+      "enzyme": "",
+      "enzyme_es": "",
+      "atp_change": 0,
+      "nadh_change": 0,
+      "fadh2_change": 0,
+      "specialContent": "betaOxidationOverview",
+      "description": "Before working through each reaction, here's the whole pathway on one page: activation plus the four-step cycle, their enzymes, and where the energy comes from. Activation costs **2 ATP-equivalents** just once; the four-step cycle that follows then repeats **seven** times for a 16-carbon fatty acid, shortening the chain by two carbons each round and banking one FADH₂ and one NADH per round along the way, for a final yield of **8 acetyl-CoA**.",
+      "description_es": "Antes de recorrer cada reacción, aquí está toda la vía en una sola página: la activación más el ciclo de cuatro pasos, sus enzimas, y de dónde viene la energía. La activación cuesta **2 equivalentes de ATP** una sola vez; el ciclo de cuatro pasos que sigue se repite entonces **siete** veces para un ácido graso de 16 carbonos, acortando la cadena en dos carbonos cada vuelta y acumulando un FADH₂ y un NADH por vuelta en el camino, para un rendimiento final de **8 acetil-CoA**.",
+      "substrates": [],
+      "products": []
+    },
+    {
+      "id": 2,
+      "name": "Fatty acyl-CoA synthetase reaction",
+      "name_es": "Reacción de la acil-CoA sintetasa",
+      "enzyme": "Fatty acyl-CoA synthetase (thiokinase)",
+      "enzyme_es": "Acil-CoA sintetasa (tioquinasa)",
+      "atp_change": -2,
+      "nadh_change": 0,
+      "fadh2_change": 0,
+      "description": "Before it can be broken down, the fatty acid must be activated. This enzyme attaches Coenzyme A to palmitate's carboxyl group, spending ATP — but it breaks both phosphoanhydride bonds at once, releasing AMP and pyrophosphate (PPi) instead of ADP. Since the cell then hydrolyzes that PPi to keep the reaction pulled forward, the effective cost is **two** ATP equivalents.",
+      "description_es": "Antes de poder degradarse, el ácido graso debe activarse. Esta enzima une la coenzima A al grupo carboxilo del palmitato, gastando ATP — pero rompe ambos enlaces fosfoanhídrido a la vez, liberando AMP y pirofosfato (PPi) en lugar de ADP. Como la célula luego hidroliza ese PPi para mantener la reacción favorecida, el costo efectivo es de **dos** equivalentes de ATP.",
+      "substrates": [
+        {
+          "name": "Palmitate",
+          "name_es": "Palmitato",
+          "smiles": "CCCCCCCCCCCCCCCC(=O)O",
+          "carbons": 16
+        }
+      ],
+      "products": [
+        {
+          "name": "Palmitoyl-CoA",
+          "name_es": "Palmitoil-CoA",
+          "smiles": "CCCCCCCCCCCCCCCC(=O)S*",
+          "groupLabel": "CoA",
+          "carbons": 16,
+          "approximateCarbons": true
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "Acyl-CoA dehydrogenase reaction",
+      "name_es": "Reacción de la acil-CoA deshidrogenasa",
+      "enzyme": "Acyl-CoA dehydrogenase",
+      "enzyme_es": "Acil-CoA deshidrogenasa",
+      "atp_change": 0,
+      "nadh_change": 0,
+      "fadh2_change": 1,
+      "description": "The four-step oxidation cycle begins. This enzyme pulls two hydrogens off the alpha and beta carbons, introducing a trans double bond and passing the electrons to FAD, forming FADH₂. FAD is used here rather than NAD+ because the reaction isn't quite exergonic enough to reduce NAD+ directly.",
+      "description_es": "Comienza el ciclo de oxidación de cuatro pasos. Esta enzima extrae dos hidrógenos de los carbonos alfa y beta, introduciendo un doble enlace trans y transfiriendo los electrones al FAD, formando FADH₂. Aquí se usa FAD en lugar de NAD+ porque la reacción no es lo suficientemente exergónica como para reducir directamente al NAD+.",
+      "substrates": [
+        {
+          "name": "Palmitoyl-CoA",
+          "name_es": "Palmitoil-CoA",
+          "smiles": "CCCCCCCCCCCCCCCC(=O)S*",
+          "groupLabel": "CoA",
+          "carbons": 16,
+          "approximateCarbons": true
+        }
+      ],
+      "products": [
+        {
+          "name": "trans-Δ²-Enoyl-CoA",
+          "name_es": "trans-Δ²-Enoil-CoA",
+          "smiles": "CCCCCCCCCCCCC/C=C/C(=O)S*",
+          "groupLabel": "CoA",
+          "carbons": 16,
+          "approximateCarbons": true
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "name": "Enoyl-CoA hydratase reaction",
+      "name_es": "Reacción de la enoil-CoA hidratasa",
+      "enzyme": "Enoyl-CoA hydratase",
+      "enzyme_es": "Enoil-CoA hidratasa",
+      "atp_change": 0,
+      "nadh_change": 0,
+      "fadh2_change": 0,
+      "description": "Water adds across the new double bond, placing a hydroxyl group on the beta carbon and setting up the next oxidation.",
+      "description_es": "El agua se añade al nuevo doble enlace, colocando un grupo hidroxilo en el carbono beta y preparando la siguiente oxidación.",
+      "substrates": [
+        {
+          "name": "trans-Δ²-Enoyl-CoA",
+          "name_es": "trans-Δ²-Enoil-CoA",
+          "smiles": "CCCCCCCCCCCCC/C=C/C(=O)S*",
+          "groupLabel": "CoA",
+          "carbons": 16,
+          "approximateCarbons": true
+        }
+      ],
+      "products": [
+        {
+          "name": "3-Hydroxyacyl-CoA",
+          "name_es": "3-Hidroxiacil-CoA",
+          "smiles": "CCCCCCCCCCCCCC(O)CC(=O)S*",
+          "groupLabel": "CoA",
+          "carbons": 16,
+          "approximateCarbons": true
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "name": "3-Hydroxyacyl-CoA dehydrogenase reaction",
+      "name_es": "Reacción de la 3-hidroxiacil-CoA deshidrogenasa",
+      "enzyme": "3-Hydroxyacyl-CoA dehydrogenase",
+      "enzyme_es": "3-Hidroxiacil-CoA deshidrogenasa",
+      "atp_change": 0,
+      "nadh_change": 1,
+      "fadh2_change": 0,
+      "description": "The beta-hydroxyl group is oxidized to a ketone, this time reducing NAD+ to NADH. The beta carbon is now primed for cleavage.",
+      "description_es": "El grupo beta-hidroxilo se oxida a una cetona, reduciendo esta vez al NAD+ a NADH. El carbono beta queda ahora listo para la escisión.",
+      "substrates": [
+        {
+          "name": "3-Hydroxyacyl-CoA",
+          "name_es": "3-Hidroxiacil-CoA",
+          "smiles": "CCCCCCCCCCCCCC(O)CC(=O)S*",
+          "groupLabel": "CoA",
+          "carbons": 16,
+          "approximateCarbons": true
+        }
+      ],
+      "products": [
+        {
+          "name": "3-Ketoacyl-CoA",
+          "name_es": "3-Cetoacil-CoA",
+          "smiles": "CCCCCCCCCCCCCC(=O)CC(=O)S*",
+          "groupLabel": "CoA",
+          "carbons": 16,
+          "approximateCarbons": true
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "name": "Thiolase reaction",
+      "name_es": "Reacción de la tiolasa",
+      "enzyme": "Thiolase (β-ketothiolase)",
+      "enzyme_es": "Tiolasa (β-cetotiolasa)",
+      "atp_change": 0,
+      "nadh_change": 0,
+      "fadh2_change": 0,
+      "description": "A fresh CoA-SH attacks the beta-ketone, cleaving the bond between the alpha and beta carbons. This releases the terminal two carbons as acetyl-CoA and leaves behind an acyl-CoA that's shortened by two carbons — ready to re-enter the cycle at step 2.",
+      "description_es": "Una nueva CoA-SH ataca la beta-cetona, escindiendo el enlace entre los carbonos alfa y beta. Esto libera los dos carbonos terminales como acetil-CoA y deja un acil-CoA acortado en dos carbonos, listo para reingresar al ciclo en el paso 2.",
+      "substrates": [
+        {
+          "name": "3-Ketoacyl-CoA",
+          "name_es": "3-Cetoacil-CoA",
+          "smiles": "CCCCCCCCCCCCCC(=O)CC(=O)S*",
+          "groupLabel": "CoA",
+          "carbons": 16,
+          "approximateCarbons": true
+        }
+      ],
+      "products": [
+        {
+          "name": "Acetyl-CoA",
+          "name_es": "Acetil-CoA",
+          "smiles": "CC(=O)S*",
+          "groupLabel": "CoA",
+          "carbons": 2,
+          "approximateCarbons": true
+        },
+        {
+          "name": "Myristoyl-CoA",
+          "name_es": "Miristoil-CoA",
+          "smiles": "CCCCCCCCCCCCCC(=O)S*",
+          "groupLabel": "CoA",
+          "carbons": 14,
+          "approximateCarbons": true
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "name": "Seven rounds, start to finish",
+      "name_es": "Siete vueltas, de principio a fin",
+      "enzyme": "",
+      "atp_change": 0,
+      "nadh_change": 0,
+      "fadh2_change": 0,
+      "specialContent": "note",
+      "description": "Steps 2 through 5 are one full round of the cycle, and the shortened Myristoyl-CoA just goes right back into step 2. Palmitate's 16 carbons take **seven** rounds to fully dismantle — the seventh round splits a four-carbon acyl-CoA directly into two acetyl-CoA, needing no further shortening. All told, one palmitate yields **8 acetyl-CoA**, **7 FADH₂**, and **7 NADH**, after a one-time **−2 ATP** investment for activation. Each acetyl-CoA still has to go through the TCA cycle and oxidative phosphorylation to cash out its full ATP value.",
+      "description_es": "Los pasos 2 a 5 conforman una vuelta completa del ciclo, y el Miristoil-CoA acortado regresa directamente al paso 2. Los 16 carbonos del palmitato tardan **siete** vueltas en desarmarse por completo — la séptima vuelta divide un acil-CoA de cuatro carbonos directamente en dos acetil-CoA, sin necesitar más acortamiento. En total, un palmitato produce **8 acetil-CoA**, **7 FADH₂** y **7 NADH**, tras una inversión única de **−2 ATP** para la activación. Cada acetil-CoA todavía debe pasar por el ciclo de Krebs y la fosforilación oxidativa para cobrar todo su valor en ATP.",
+      "substrates": [],
+      "products": []
+    }
+  ]
+}

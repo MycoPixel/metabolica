@@ -1,0 +1,196 @@
+{
+  "id": "urea",
+  "name": "Urea Cycle",
+  "subtitle": "NH₃ → Urea",
+  "color": "#0369A1",
+  "active": true,
+  "steps": [
+    {
+      "id": 1,
+      "name": "NH3 to urea, at a glance",
+      "enzyme": "",
+      "atp_change": 0,
+      "nadh_change": 0,
+      "fadh2_change": 0,
+      "specialContent": "ureaOverview",
+      "description": "Before working through each reaction, here's the whole cycle on one page: all five steps, their enzymes, and where the ATP goes. Unlike glycolysis or the TCA cycle, the urea cycle has only **one** committed, rate-limiting step — carbamoyl phosphate synthetase I — but it's an expensive one. Two nitrogen atoms go in (one as free ammonia, one from aspartate), and building the urea molecule that carries them off costs a total of **4 ATP-equivalents**.",
+      "substrates": [],
+      "products": [],
+      "name_es": "De NH3 a urea, de un vistazo",
+      "enzyme_es": "",
+      "description_es": "Antes de recorrer cada reacción, aquí está todo el ciclo en una sola página: los cinco pasos, sus enzimas, y hacia dónde va el ATP. A diferencia de la glucólisis o el ciclo de Krebs, el ciclo de la urea tiene un solo paso comprometido y limitante de la velocidad — la carbamoil fosfato sintetasa I — pero es costoso. Entran dos átomos de nitrógeno (uno como amoníaco libre, otro del aspartato), y construir la molécula de urea que los transporta cuesta un total de **4 equivalentes de ATP**."
+    },
+    {
+      "id": 2,
+      "name": "Carbamoyl phosphate synthetase I reaction",
+      "enzyme": "Carbamoyl phosphate synthetase I",
+      "atp_change": -2,
+      "nadh_change": 0,
+      "fadh2_change": 0,
+      "description": "Inside the mitochondrial matrix, free ammonia — mostly from amino acid breakdown — combines with CO₂ (as bicarbonate) to form carbamoyl phosphate. This is the cycle's committed, rate-limiting step, and it's expensive: it burns **two** ATP to drive the reaction forward.",
+      "substrates": [
+        {
+          "name": "Ammonia (NH₃)",
+          "smiles": "N",
+          "carbons": 0,
+          "name_es": "Amoníaco (NH₃)"
+        },
+        {
+          "name": "CO₂",
+          "smiles": "O=C=O",
+          "carbons": 1,
+          "name_es": "CO₂"
+        }
+      ],
+      "products": [
+        {
+          "name": "Carbamoyl phosphate",
+          "smiles": "NC(=O)OP(=O)(O)O",
+          "carbons": 1,
+          "name_es": "Carbamoil fosfato"
+        }
+      ],
+      "name_es": "Reacción de la carbamoil fosfato sintetasa I",
+      "enzyme_es": "Carbamoil fosfato sintetasa I",
+      "description_es": "Dentro de la matriz mitocondrial, el amoníaco libre — proveniente mayormente de la degradación de aminoácidos — se combina con CO₂ (como bicarbonato) para formar carbamoil fosfato. Este es el paso comprometido y limitante de la velocidad del ciclo, y es costoso: consume **dos** ATP para impulsar la reacción."
+    },
+    {
+      "id": 3,
+      "name": "Ornithine transcarbamylase reaction",
+      "enzyme": "Ornithine transcarbamylase",
+      "atp_change": 0,
+      "nadh_change": 0,
+      "fadh2_change": 0,
+      "description": "Carbamoyl phosphate transfers its carbamoyl group onto ornithine, forming citrulline and releasing Pi. Citrulline is then shuttled out of the mitochondrion into the cytosol, where the rest of the cycle takes place.",
+      "substrates": [
+        {
+          "name": "Carbamoyl phosphate",
+          "smiles": "NC(=O)OP(=O)(O)O",
+          "carbons": 1,
+          "name_es": "Carbamoil fosfato"
+        },
+        {
+          "name": "Ornithine",
+          "smiles": "NCCCC(N)C(=O)O",
+          "carbons": 5,
+          "name_es": "Ornitina"
+        }
+      ],
+      "products": [
+        {
+          "name": "Citrulline",
+          "smiles": "NC(=O)NCCCC(N)C(=O)O",
+          "carbons": 6,
+          "name_es": "Citrulina"
+        }
+      ],
+      "name_es": "Reacción de la ornitina transcarbamilasa",
+      "enzyme_es": "Ornitina transcarbamilasa",
+      "description_es": "El carbamoil fosfato transfiere su grupo carbamoilo a la ornitina, formando citrulina y liberando Pi. La citrulina es transportada entonces fuera de la mitocondria hacia el citosol, donde ocurre el resto del ciclo."
+    },
+    {
+      "id": 4,
+      "name": "Argininosuccinate synthetase reaction",
+      "enzyme": "Argininosuccinate synthetase",
+      "atp_change": -2,
+      "nadh_change": 0,
+      "fadh2_change": 0,
+      "description": "Aspartate donates the cycle's second nitrogen atom, condensing with citrulline to form argininosuccinate. ATP is cleaved all the way to AMP and pyrophosphate (PPi) here rather than to ADP, and pulling that reaction forward by hydrolyzing PPi costs the equivalent of **two** ATP, not one.",
+      "substrates": [
+        {
+          "name": "Citrulline",
+          "smiles": "NC(=O)NCCCC(N)C(=O)O",
+          "carbons": 6,
+          "name_es": "Citrulina"
+        },
+        {
+          "name": "Aspartate",
+          "smiles": "NC(CC(=O)O)C(=O)O",
+          "carbons": 4,
+          "name_es": "Aspartato"
+        }
+      ],
+      "products": [
+        {
+          "name": "Argininosuccinate",
+          "smiles": "N=C(NCCCC(N)C(=O)O)NC(CC(=O)O)C(=O)O",
+          "carbons": 10,
+          "name_es": "Argininosuccinato"
+        }
+      ],
+      "name_es": "Reacción de la argininosuccinato sintetasa",
+      "enzyme_es": "Argininosuccinato sintetasa",
+      "description_es": "El aspartato aporta el segundo átomo de nitrógeno del ciclo, condensándose con la citrulina para formar argininosuccinato. Aquí el ATP se escinde completamente en AMP y pirofosfato (PPi) en lugar de ADP, y para impulsar esa reacción hidrolizando el PPi se gasta el equivalente de **dos** ATP, no uno."
+    },
+    {
+      "id": 5,
+      "name": "Argininosuccinate lyase reaction",
+      "enzyme": "Argininosuccinate lyase",
+      "atp_change": 0,
+      "nadh_change": 0,
+      "fadh2_change": 0,
+      "description": "Argininosuccinate is cleaved into arginine and fumarate — no atoms are lost in this step, just rearranged. That fumarate isn't a dead end: it feeds directly back into the TCA cycle, one of the direct physical links between these two pathways.",
+      "substrates": [
+        {
+          "name": "Argininosuccinate",
+          "smiles": "N=C(NCCCC(N)C(=O)O)NC(CC(=O)O)C(=O)O",
+          "carbons": 10,
+          "name_es": "Argininosuccinato"
+        }
+      ],
+      "products": [
+        {
+          "name": "Arginine",
+          "smiles": "N=C(N)NCCCC(N)C(=O)O",
+          "carbons": 6,
+          "name_es": "Arginina"
+        },
+        {
+          "name": "Fumarate",
+          "smiles": "OC(=O)/C=C/C(=O)O",
+          "carbons": 4,
+          "name_es": "Fumarato"
+        }
+      ],
+      "name_es": "Reacción de la argininosuccinato liasa",
+      "enzyme_es": "Argininosuccinato liasa",
+      "description_es": "El argininosuccinato se escinde en arginina y fumarato — en este paso no se pierde ningún átomo, solo se reorganizan. Ese fumarato no es un callejón sin salida: se reincorpora directamente al ciclo de Krebs, uno de los enlaces físicos directos entre estas dos vías."
+    },
+    {
+      "id": 6,
+      "name": "Arginase reaction",
+      "enzyme": "Arginase",
+      "atp_change": 0,
+      "nadh_change": 0,
+      "fadh2_change": 0,
+      "description": "Arginase hydrolyzes arginine into urea — the molecule that carries the two waste nitrogens off to the kidneys for excretion — and ornithine, which is transported back into the mitochondrion to start the cycle again. All told, building one urea molecule costs **four** ATP equivalents.",
+      "substrates": [
+        {
+          "name": "Arginine",
+          "smiles": "N=C(N)NCCCC(N)C(=O)O",
+          "carbons": 6,
+          "name_es": "Arginina"
+        }
+      ],
+      "products": [
+        {
+          "name": "Ornithine",
+          "smiles": "NCCCC(N)C(=O)O",
+          "carbons": 5,
+          "name_es": "Ornitina"
+        },
+        {
+          "name": "Urea",
+          "smiles": "NC(=O)N",
+          "carbons": 1,
+          "name_es": "Urea"
+        }
+      ],
+      "name_es": "Reacción de la arginasa",
+      "enzyme_es": "Arginasa",
+      "description_es": "La arginasa hidroliza la arginina en urea — la molécula que transporta los dos nitrógenos de desecho hacia los riñones para su excreción — y ornitina, que es transportada de vuelta a la mitocondria para reiniciar el ciclo. En total, construir una molécula de urea cuesta el equivalente de **cuatro** ATP."
+    }
+  ],
+  "name_es": "Ciclo de la Urea",
+  "subtitle_es": "NH₃ → Urea"
+}

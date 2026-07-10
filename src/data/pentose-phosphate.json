@@ -1,0 +1,288 @@
+{
+  "id": "ppp",
+  "name": "Pentose Phosphate Pathway",
+  "subtitle": "Glucose-6-P → Ribulose-5-P + NADPH",
+  "color": "#9C3D6E",
+  "active": true,
+  "steps": [
+    {
+      "id": 1,
+      "name": "Oxidative and non-oxidative phases, at a glance",
+      "enzyme": "",
+      "atp_change": 0,
+      "nadh_change": 0,
+      "fadh2_change": 0,
+      "specialContent": "pentosePhosphateOverview",
+      "description": "The pentose phosphate pathway (PPP) branches off glucose-6-phosphate — it doesn't produce ATP, and its point isn't energy at all. It has two jobs: making **NADPH** for biosynthesis and antioxidant defense, and making **ribose-5-phosphate** for nucleotide synthesis. The **oxidative phase** (steps 2-4) is irreversible and generates 2 NADPH plus one CO₂ per glucose-6-phosphate. The **non-oxidative phase** (steps 5-9) is fully reversible and simply reshuffles carbon skeletons between five- and six/three-carbon sugars, so the cell can dial the ribose-5-phosphate output up or down independently of the NADPH output — if it needs more ribose than NADPH, this phase can even run in reverse, feeding pentoses back toward fructose-6-phosphate and glyceraldehyde-3-phosphate for glycolysis.",
+      "substrates": [],
+      "products": [],
+      "name_es": "Fase oxidativa y no oxidativa, de un vistazo",
+      "enzyme_es": "",
+      "description_es": "La vía de las pentosas fosfato (VPP) se ramifica desde la glucosa-6-fosfato — no produce ATP, y su propósito no tiene nada que ver con la energía. Tiene dos funciones: generar **NADPH** para la biosíntesis y la defensa antioxidante, y generar **ribosa-5-fosfato** para la síntesis de nucleótidos. La **fase oxidativa** (pasos 2-4) es irreversible y genera 2 NADPH más un CO₂ por cada glucosa-6-fosfato. La **fase no oxidativa** (pasos 5-9) es completamente reversible y simplemente reorganiza esqueletos de carbono entre azúcares de cinco y de seis/tres carbonos, de modo que la célula puede ajustar la producción de ribosa-5-fosfato de forma independiente a la de NADPH — si necesita más ribosa que NADPH, esta fase puede incluso funcionar en reversa, devolviendo las pentosas hacia fructosa-6-fosfato y gliceraldehído-3-fosfato para la glucólisis."
+    },
+    {
+      "id": 2,
+      "name": "Glucose-6-phosphate dehydrogenase reaction",
+      "enzyme": "Glucose-6-phosphate dehydrogenase (G6PD)",
+      "atp_change": 0,
+      "nadh_change": 0,
+      "fadh2_change": 0,
+      "nadph_change": 1,
+      "description": "The committed, rate-limiting step of the whole pathway. G6PD oxidizes the sugar's anomeric carbon, reducing NADP+ to NADPH. This is the pathway's main regulatory point and the step disrupted in G6PD deficiency, a common cause of oxidative-stress-triggered hemolytic anemia.",
+      "substrates": [
+        {
+          "name": "Glucose-6-phosphate",
+          "smiles": "OC1C(O)C(O)C(O)C(COP(=O)(O)O)O1",
+          "carbons": 6,
+          "name_es": "Glucosa-6-fosfato"
+        }
+      ],
+      "products": [
+        {
+          "name": "6-Phosphogluconolactone",
+          "smiles": "O=C1OC(COP(=O)(O)O)C(O)C(O)C1O",
+          "carbons": 6,
+          "name_es": "6-Fosfogluconolactona"
+        }
+      ],
+      "name_es": "Reacción de la glucosa-6-fosfato deshidrogenasa",
+      "enzyme_es": "Glucosa-6-fosfato deshidrogenasa (G6PD)",
+      "description_es": "El paso comprometido y limitante de la velocidad de toda la vía. La G6PD oxida el carbono anomérico del azúcar, reduciendo el NADP+ a NADPH. Este es el principal punto de regulación de la vía y el paso alterado en la deficiencia de G6PD, una causa frecuente de anemia hemolítica desencadenada por estrés oxidativo."
+    },
+    {
+      "id": 3,
+      "name": "6-Phosphogluconolactonase reaction",
+      "enzyme": "6-Phosphogluconolactonase",
+      "atp_change": 0,
+      "nadh_change": 0,
+      "fadh2_change": 0,
+      "description": "The lactone ring is hydrolyzed, opening it into a linear sugar acid. This step can also occur non-enzymatically, but the enzyme speeds it up considerably.",
+      "substrates": [
+        {
+          "name": "6-Phosphogluconolactone",
+          "smiles": "O=C1OC(COP(=O)(O)O)C(O)C(O)C1O",
+          "carbons": 6,
+          "name_es": "6-Fosfogluconolactona"
+        }
+      ],
+      "products": [
+        {
+          "name": "6-Phosphogluconate",
+          "smiles": "OC(=O)C(O)C(O)C(O)C(O)COP(=O)(O)O",
+          "carbons": 6,
+          "name_es": "6-Fosfogluconato"
+        }
+      ],
+      "name_es": "Reacción de la 6-fosfogluconolactonasa",
+      "enzyme_es": "6-Fosfogluconolactonasa",
+      "description_es": "El anillo de lactona se hidroliza, abriéndose en un ácido azucarado lineal. Este paso también puede ocurrir de forma no enzimática, pero la enzima lo acelera considerablemente."
+    },
+    {
+      "id": 4,
+      "name": "6-Phosphogluconate dehydrogenase reaction",
+      "enzyme": "6-Phosphogluconate dehydrogenase",
+      "atp_change": 0,
+      "nadh_change": 0,
+      "fadh2_change": 0,
+      "nadph_change": 1,
+      "description": "An oxidative decarboxylation: the sugar is oxidized, reducing a second NADP+ to NADPH, and loses its carboxyl carbon as CO₂ — closing out the oxidative phase with a five-carbon ketose.",
+      "substrates": [
+        {
+          "name": "6-Phosphogluconate",
+          "smiles": "OC(=O)C(O)C(O)C(O)C(O)COP(=O)(O)O",
+          "carbons": 6,
+          "name_es": "6-Fosfogluconato"
+        }
+      ],
+      "products": [
+        {
+          "name": "Ribulose-5-phosphate",
+          "smiles": "OCC(=O)C(O)C(O)COP(=O)(O)O",
+          "carbons": 5,
+          "name_es": "Ribulosa-5-fosfato"
+        }
+      ],
+      "name_es": "Reacción de la 6-fosfogluconato deshidrogenasa",
+      "enzyme_es": "6-Fosfogluconato deshidrogenasa",
+      "description_es": "Una descarboxilación oxidativa: el azúcar se oxida, reduciendo un segundo NADP+ a NADPH, y pierde su carbono carboxílico como CO₂ — cerrando la fase oxidativa con una cetosa de cinco carbonos."
+    },
+    {
+      "id": 5,
+      "name": "Ribulose-5-phosphate isomerase reaction",
+      "enzyme": "Ribulose-5-phosphate isomerase",
+      "atp_change": 0,
+      "nadh_change": 0,
+      "fadh2_change": 0,
+      "description": "Ribulose-5-phosphate is isomerized to ribose-5-phosphate, the precursor used directly in nucleotide and nucleic acid synthesis. When the cell needs ribose more than NADPH, the pathway can effectively stop here.",
+      "substrates": [
+        {
+          "name": "Ribulose-5-phosphate",
+          "smiles": "OCC(=O)C(O)C(O)COP(=O)(O)O",
+          "carbons": 5,
+          "name_es": "Ribulosa-5-fosfato"
+        }
+      ],
+      "products": [
+        {
+          "name": "Ribose-5-phosphate",
+          "smiles": "O=CC(O)C(O)C(O)COP(=O)(O)O",
+          "carbons": 5,
+          "name_es": "Ribosa-5-fosfato"
+        }
+      ],
+      "name_es": "Reacción de la ribulosa-5-fosfato isomerasa",
+      "enzyme_es": "Ribulosa-5-fosfato isomerasa",
+      "description_es": "La ribulosa-5-fosfato se isomeriza a ribosa-5-fosfato, el precursor usado directamente en la síntesis de nucleótidos y ácidos nucleicos. Cuando la célula necesita más ribosa que NADPH, la vía puede detenerse efectivamente aquí."
+    },
+    {
+      "id": 6,
+      "name": "Ribulose-5-phosphate 3-epimerase reaction",
+      "enzyme": "Ribulose-5-phosphate 3-epimerase",
+      "atp_change": 0,
+      "nadh_change": 0,
+      "fadh2_change": 0,
+      "description": "A separate ribulose-5-phosphate is epimerized at C3 to xylulose-5-phosphate. In this simplified, non-stereochemical view it looks identical to ribulose-5-phosphate; the two differ only in the spatial arrangement at one carbon. Both isomerase and epimerase products feed the non-oxidative shuffle that follows.",
+      "substrates": [
+        {
+          "name": "Ribulose-5-phosphate",
+          "smiles": "OCC(=O)C(O)C(O)COP(=O)(O)O",
+          "carbons": 5,
+          "name_es": "Ribulosa-5-fosfato"
+        }
+      ],
+      "products": [
+        {
+          "name": "Xylulose-5-phosphate",
+          "smiles": "OCC(=O)C(O)C(O)COP(=O)(O)O",
+          "carbons": 5,
+          "name_es": "Xilulosa-5-fosfato"
+        }
+      ],
+      "name_es": "Reacción de la ribulosa-5-fosfato 3-epimerasa",
+      "enzyme_es": "Ribulosa-5-fosfato 3-epimerasa",
+      "description_es": "Una ribulosa-5-fosfato distinta se epimeriza en C3 a xilulosa-5-fosfato. En esta vista simplificada, sin estereoquímica, se ve idéntica a la ribulosa-5-fosfato; ambas difieren solo en la disposición espacial de un carbono. Tanto el producto de la isomerasa como el de la epimerasa alimentan la reorganización no oxidativa que sigue."
+    },
+    {
+      "id": 7,
+      "name": "Transketolase reaction (first)",
+      "enzyme": "Transketolase",
+      "atp_change": 0,
+      "nadh_change": 0,
+      "fadh2_change": 0,
+      "description": "Transketolase transfers a two-carbon unit from xylulose-5-phosphate onto ribose-5-phosphate, using a thiamine pyrophosphate cofactor. This produces a seven-carbon ketose and hands the remaining three carbons on as glyceraldehyde-3-phosphate — the same molecule that appears midway through glycolysis.",
+      "substrates": [
+        {
+          "name": "Xylulose-5-phosphate",
+          "smiles": "OCC(=O)C(O)C(O)COP(=O)(O)O",
+          "carbons": 5,
+          "name_es": "Xilulosa-5-fosfato"
+        },
+        {
+          "name": "Ribose-5-phosphate",
+          "smiles": "O=CC(O)C(O)C(O)COP(=O)(O)O",
+          "carbons": 5,
+          "name_es": "Ribosa-5-fosfato"
+        }
+      ],
+      "products": [
+        {
+          "name": "Sedoheptulose-7-phosphate",
+          "smiles": "OCC(=O)C(O)C(O)C(O)C(O)COP(=O)(O)O",
+          "carbons": 7,
+          "name_es": "Sedoheptulosa-7-fosfato"
+        },
+        {
+          "name": "Glyceraldehyde-3-phosphate",
+          "smiles": "O=CC(O)COP(=O)(O)O",
+          "carbons": 3,
+          "name_es": "Gliceraldehído-3-fosfato"
+        }
+      ],
+      "name_es": "Reacción de la transcetolasa (primera)",
+      "enzyme_es": "Transcetolasa",
+      "description_es": "La transcetolasa transfiere una unidad de dos carbonos desde la xilulosa-5-fosfato hacia la ribosa-5-fosfato, usando un cofactor de pirofosfato de tiamina. Esto produce una cetosa de siete carbonos y cede los tres carbonos restantes como gliceraldehído-3-fosfato — la misma molécula que aparece a mitad de la glucólisis."
+    },
+    {
+      "id": 8,
+      "name": "Transaldolase reaction",
+      "enzyme": "Transaldolase",
+      "atp_change": 0,
+      "nadh_change": 0,
+      "fadh2_change": 0,
+      "description": "Transaldolase moves a three-carbon unit from sedoheptulose-7-phosphate onto glyceraldehyde-3-phosphate, producing fructose-6-phosphate — which can feed straight into glycolysis — and the four-carbon sugar erythrose-4-phosphate.",
+      "substrates": [
+        {
+          "name": "Sedoheptulose-7-phosphate",
+          "smiles": "OCC(=O)C(O)C(O)C(O)C(O)COP(=O)(O)O",
+          "carbons": 7,
+          "name_es": "Sedoheptulosa-7-fosfato"
+        },
+        {
+          "name": "Glyceraldehyde-3-phosphate",
+          "smiles": "O=CC(O)COP(=O)(O)O",
+          "carbons": 3,
+          "name_es": "Gliceraldehído-3-fosfato"
+        }
+      ],
+      "products": [
+        {
+          "name": "Erythrose-4-phosphate",
+          "smiles": "O=CC(O)C(O)COP(=O)(O)O",
+          "carbons": 4,
+          "name_es": "Eritrosa-4-fosfato"
+        },
+        {
+          "name": "Fructose-6-phosphate",
+          "smiles": "OCC1(O)C(O)C(O)C(COP(=O)(O)O)O1",
+          "carbons": 6,
+          "name_es": "Fructosa-6-fosfato"
+        }
+      ],
+      "name_es": "Reacción de la transaldolasa",
+      "enzyme_es": "Transaldolasa",
+      "description_es": "La transaldolasa transfiere una unidad de tres carbonos desde la sedoheptulosa-7-fosfato hacia el gliceraldehído-3-fosfato, produciendo fructosa-6-fosfato — que puede entrar directamente a la glucólisis — y el azúcar de cuatro carbonos eritrosa-4-fosfato."
+    },
+    {
+      "id": 9,
+      "name": "Transketolase reaction (second)",
+      "enzyme": "Transketolase",
+      "atp_change": 0,
+      "nadh_change": 0,
+      "fadh2_change": 0,
+      "description": "A second transketolase reaction transfers a two-carbon unit from the remaining xylulose-5-phosphate onto erythrose-4-phosphate, yielding a second fructose-6-phosphate and another glyceraldehyde-3-phosphate. Tallied together, three pentose phosphates are converted into two fructose-6-phosphate and one glyceraldehyde-3-phosphate — both of which glycolysis can process directly.",
+      "substrates": [
+        {
+          "name": "Xylulose-5-phosphate",
+          "smiles": "OCC(=O)C(O)C(O)COP(=O)(O)O",
+          "carbons": 5,
+          "name_es": "Xilulosa-5-fosfato"
+        },
+        {
+          "name": "Erythrose-4-phosphate",
+          "smiles": "O=CC(O)C(O)COP(=O)(O)O",
+          "carbons": 4,
+          "name_es": "Eritrosa-4-fosfato"
+        }
+      ],
+      "products": [
+        {
+          "name": "Fructose-6-phosphate",
+          "smiles": "OCC1(O)C(O)C(O)C(COP(=O)(O)O)O1",
+          "carbons": 6,
+          "name_es": "Fructosa-6-fosfato"
+        },
+        {
+          "name": "Glyceraldehyde-3-phosphate",
+          "smiles": "O=CC(O)COP(=O)(O)O",
+          "carbons": 3,
+          "name_es": "Gliceraldehído-3-fosfato"
+        }
+      ],
+      "name_es": "Reacción de la transcetolasa (segunda)",
+      "enzyme_es": "Transcetolasa",
+      "description_es": "Una segunda reacción de transcetolasa transfiere una unidad de dos carbonos desde la xilulosa-5-fosfato restante hacia la eritrosa-4-fosfato, produciendo una segunda fructosa-6-fosfato y otro gliceraldehído-3-fosfato. En conjunto, tres pentosas fosfato se convierten en dos fructosa-6-fosfato y un gliceraldehído-3-fosfato — ambos procesables directamente por la glucólisis."
+    }
+  ],
+  "name_es": "Vía de las pentosas fosfato",
+  "subtitle_es": "Glucosa-6-P → Ribulosa-5-P + NADPH"
+}

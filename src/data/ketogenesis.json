@@ -1,0 +1,180 @@
+{
+  "id": "ketogenesis",
+  "name": "Ketogenesis",
+  "subtitle": "Acetyl-CoA → Ketone Bodies",
+  "color": "#B91C1C",
+  "active": true,
+  "steps": [
+    {
+      "id": 1,
+      "name": "Acetyl-CoA to ketone bodies, at a glance",
+      "enzyme": "",
+      "atp_change": 0,
+      "nadh_change": 0,
+      "fadh2_change": 0,
+      "specialContent": "ketogenesisOverview",
+      "description": "When fasting or a very low-carbohydrate diet pushes liver mitochondria to run beta-oxidation flat out, acetyl-CoA piles up faster than the TCA cycle can absorb it — oxaloacetate gets pulled toward gluconeogenesis instead of condensing with acetyl-CoA to form citrate. The liver's answer is to condense that surplus acetyl-CoA into small, water-soluble **ketone bodies** it can export through the blood for other organs to burn. It takes four reactions to go from two acetyl-CoA molecules to the two ketone bodies that actually circulate: acetoacetate and D-β-hydroxybutyrate.",
+      "substrates": [],
+      "products": [],
+      "name_es": "Del acetil-CoA a los cuerpos cetónicos, de un vistazo",
+      "enzyme_es": "",
+      "description_es": "Cuando el ayuno o una dieta muy baja en carbohidratos empuja a las mitocondrias hepáticas a llevar la beta-oxidación al máximo, el acetil-CoA se acumula más rápido de lo que el ciclo de Krebs puede absorber — el oxalacetato es desviado hacia la gluconeogénesis en lugar de condensarse con el acetil-CoA para formar citrato. La respuesta del hígado es condensar ese exceso de acetil-CoA en pequeños **cuerpos cetónicos** solubles en agua que puede exportar por la sangre para que otros órganos los quemen. Se necesitan cuatro reacciones para pasar de dos moléculas de acetil-CoA a los dos cuerpos cetónicos que realmente circulan: acetoacetato y D-β-hidroxibutirato."
+    },
+    {
+      "id": 2,
+      "name": "Thiolase reaction",
+      "enzyme": "Thiolase (acetyl-CoA acetyltransferase)",
+      "atp_change": 0,
+      "nadh_change": 0,
+      "fadh2_change": 0,
+      "description": "Two acetyl-CoA molecules condense head-to-tail, releasing one CoA-SH and forming acetoacetyl-CoA. This is the exact reverse of the last reaction of beta-oxidation's final round — the same enzyme class, just running the opposite direction because acetyl-CoA is now abundant rather than scarce.",
+      "substrates": [
+        {
+          "name": "Acetyl-CoA",
+          "smiles": "CC(=O)S*",
+          "groupLabel": "CoA",
+          "carbons": 2,
+          "approximateCarbons": true,
+          "multiplier": 2,
+          "name_es": "Acetil-CoA"
+        }
+      ],
+      "products": [
+        {
+          "name": "Acetoacetyl-CoA",
+          "smiles": "CC(=O)CC(=O)S*",
+          "groupLabel": "CoA",
+          "carbons": 4,
+          "approximateCarbons": true,
+          "name_es": "Acetoacetil-CoA"
+        }
+      ],
+      "name_es": "Reacción de la tiolasa",
+      "enzyme_es": "Tiolasa (acetil-CoA acetiltransferasa)",
+      "description_es": "Dos moléculas de acetil-CoA se condensan cabeza con cola, liberando una CoA-SH y formando acetoacetil-CoA. Esta es exactamente la reacción inversa de la última reacción de la vuelta final de la beta-oxidación — la misma clase de enzima, solo que funcionando en sentido contrario porque ahora el acetil-CoA es abundante en lugar de escaso."
+    },
+    {
+      "id": 3,
+      "name": "HMG-CoA synthase reaction",
+      "enzyme": "Mitochondrial HMG-CoA synthase",
+      "atp_change": 0,
+      "nadh_change": 0,
+      "fadh2_change": 0,
+      "description": "The pathway's committed, rate-limiting step. A third acetyl-CoA condenses onto acetoacetyl-CoA and water is added, producing HMG-CoA (3-hydroxy-3-methylglutaryl-CoA) and releasing another CoA-SH. This enzyme is mitochondrial and specific to ketogenesis — a separate, cytosolic HMG-CoA synthase feeds cholesterol synthesis instead, so the two pathways never compete for the same enzyme pool.",
+      "substrates": [
+        {
+          "name": "Acetoacetyl-CoA",
+          "smiles": "CC(=O)CC(=O)S*",
+          "groupLabel": "CoA",
+          "carbons": 4,
+          "approximateCarbons": true,
+          "name_es": "Acetoacetil-CoA"
+        },
+        {
+          "name": "Acetyl-CoA",
+          "smiles": "CC(=O)S*",
+          "groupLabel": "CoA",
+          "carbons": 2,
+          "approximateCarbons": true,
+          "name_es": "Acetil-CoA"
+        }
+      ],
+      "products": [
+        {
+          "name": "HMG-CoA",
+          "smiles": "OC(=O)CC(C)(O)CC(=O)S*",
+          "groupLabel": "CoA",
+          "carbons": 6,
+          "approximateCarbons": true,
+          "name_es": "HMG-CoA"
+        }
+      ],
+      "name_es": "Reacción de la HMG-CoA sintasa",
+      "enzyme_es": "HMG-CoA sintasa mitocondrial",
+      "description_es": "El paso comprometido y limitante de la velocidad de la vía. Un tercer acetil-CoA se condensa sobre el acetoacetil-CoA y se añade agua, produciendo HMG-CoA (3-hidroxi-3-metilglutaril-CoA) y liberando otra CoA-SH. Esta enzima es mitocondrial y específica de la cetogénesis — una HMG-CoA sintasa citosólica distinta alimenta en cambio la síntesis de colesterol, así que las dos vías nunca compiten por el mismo fondo de enzima."
+    },
+    {
+      "id": 4,
+      "name": "HMG-CoA lyase reaction",
+      "enzyme": "HMG-CoA lyase",
+      "atp_change": 0,
+      "nadh_change": 0,
+      "fadh2_change": 0,
+      "description": "HMG-CoA is cleaved to release acetyl-CoA and acetoacetate — the first true ketone body, and the branch point from which the other two are made. Net result of steps 2 through 4: three acetyl-CoA in, one acetyl-CoA and one acetoacetate out, for a net cost of two acetyl-CoA per acetoacetate produced.",
+      "substrates": [
+        {
+          "name": "HMG-CoA",
+          "smiles": "OC(=O)CC(C)(O)CC(=O)S*",
+          "groupLabel": "CoA",
+          "carbons": 6,
+          "approximateCarbons": true,
+          "name_es": "HMG-CoA"
+        }
+      ],
+      "products": [
+        {
+          "name": "Acetoacetate",
+          "smiles": "CC(=O)CC(=O)O",
+          "carbons": 4,
+          "name_es": "Acetoacetato"
+        },
+        {
+          "name": "Acetyl-CoA",
+          "smiles": "CC(=O)S*",
+          "groupLabel": "CoA",
+          "carbons": 2,
+          "approximateCarbons": true,
+          "name_es": "Acetil-CoA"
+        }
+      ],
+      "name_es": "Reacción de la HMG-CoA liasa",
+      "enzyme_es": "HMG-CoA liasa",
+      "description_es": "El HMG-CoA se escinde para liberar acetil-CoA y acetoacetato — el primer cuerpo cetónico verdadero, y el punto de ramificación desde el cual se producen los otros dos. Resultado neto de los pasos 2 a 4: entran tres acetil-CoA, salen un acetil-CoA y un acetoacetato, para un costo neto de dos acetil-CoA por cada acetoacetato producido."
+    },
+    {
+      "id": 5,
+      "name": "Acetoacetate's two fates",
+      "enzyme": "",
+      "atp_change": 0,
+      "nadh_change": 0,
+      "fadh2_change": 0,
+      "specialContent": "note",
+      "description": "From here, acetoacetate can go two ways. A small fraction decarboxylates spontaneously (non-enzymatically) to **acetone**, which the body can't metabolize further and simply exhales — the source of the sweet, fruity breath odor classically associated with diabetic ketoacidosis and, more mildly, with ketogenic diets or prolonged fasting. The rest — the vast majority — is enzymatically reduced to D-β-hydroxybutyrate, the form in which most ketone bodies actually travel through the blood.",
+      "substrates": [],
+      "products": [],
+      "name_es": "Los dos destinos del acetoacetato",
+      "enzyme_es": "",
+      "description_es": "A partir de aquí, el acetoacetato puede seguir dos caminos. Una pequeña fracción se descarboxila espontáneamente (de forma no enzimática) a **acetona**, que el cuerpo no puede metabolizar más y simplemente exhala — el origen del olor dulce y afrutado del aliento clásicamente asociado con la cetoacidosis diabética y, de forma más leve, con las dietas cetogénicas o el ayuno prolongado. El resto — la gran mayoría — se reduce enzimáticamente a D-β-hidroxibutirato, la forma en la que la mayoría de los cuerpos cetónicos realmente viajan por la sangre."
+    },
+    {
+      "id": 6,
+      "name": "D-β-hydroxybutyrate dehydrogenase reaction",
+      "enzyme": "D-β-Hydroxybutyrate dehydrogenase",
+      "atp_change": 0,
+      "nadh_change": -1,
+      "fadh2_change": 0,
+      "description": "Acetoacetate is reduced to D-β-hydroxybutyrate, spending one NADH. Because beta-oxidation generates NADH in abundance during exactly the fasting states that drive ketogenesis, this reducing power is readily available — and the reaction is freely reversible, which is exactly what lets peripheral tissues run it backward during ketolysis.",
+      "substrates": [
+        {
+          "name": "Acetoacetate",
+          "smiles": "CC(=O)CC(=O)O",
+          "carbons": 4,
+          "name_es": "Acetoacetato"
+        }
+      ],
+      "products": [
+        {
+          "name": "D-β-Hydroxybutyrate",
+          "smiles": "CC(O)CC(=O)O",
+          "carbons": 4,
+          "name_es": "D-β-Hidroxibutirato"
+        }
+      ],
+      "name_es": "Reacción de la D-β-hidroxibutirato deshidrogenasa",
+      "enzyme_es": "D-β-Hidroxibutirato deshidrogenasa",
+      "description_es": "El acetoacetato se reduce a D-β-hidroxibutirato, gastando un NADH. Como la beta-oxidación genera NADH en abundancia durante precisamente los estados de ayuno que impulsan la cetogénesis, este poder reductor está fácilmente disponible — y la reacción es libremente reversible, que es exactamente lo que permite a los tejidos periféricos hacerla funcionar en reversa durante la cetólisis."
+    }
+  ],
+  "name_es": "Cetogénesis",
+  "subtitle_es": "Acetil-CoA → Cuerpos Cetónicos"
+}

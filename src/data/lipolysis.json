@@ -1,0 +1,142 @@
+{
+  "id": "lipolysis",
+  "name": "Lipolysis",
+  "name_es": "Lipólisis",
+  "subtitle": "Triacylglycerol → Glycerol + 3 Fatty Acids",
+  "subtitle_es": "Triacilglicerol → Glicerol + 3 Ácidos Grasos",
+  "color": "#9333EA",
+  "active": true,
+  "steps": [
+    {
+      "id": 1,
+      "name": "One fat, three cuts, at a glance",
+      "name_es": "Una grasa, tres cortes, de un vistazo",
+      "enzyme": "",
+      "enzyme_es": "",
+      "atp_change": 0,
+      "nadh_change": 0,
+      "fadh2_change": 0,
+      "specialContent": "lipolysisOverview",
+      "description": "Before working through each reaction, here's the whole pathway on one page: all three lipases, and which two are hormonally controlled. Each enzyme strips off exactly one fatty acid, working from a triacylglycerol down to bare glycerol. No ATP, NADH, or FADH₂ changes hands here — lipolysis is hydrolysis, not oxidation — it just releases the pieces so beta oxidation and gluconeogenesis can do the rest.",
+      "description_es": "Antes de recorrer cada reacción, aquí está toda la vía en una sola página: las tres lipasas, y cuáles dos están controladas hormonalmente. Cada enzima elimina exactamente un ácido graso, avanzando desde un triacilglicerol hasta el glicerol desnudo. Aquí no hay cambios de ATP, NADH ni FADH₂ — la lipólisis es hidrólisis, no oxidación — solo libera las piezas para que la beta oxidación y la gluconeogénesis hagan el resto.",
+      "substrates": [],
+      "products": []
+    },
+    {
+      "id": 2,
+      "name": "Adipose triglyceride lipase reaction",
+      "name_es": "Reacción de la lipasa de triglicéridos del adiposo",
+      "enzyme": "Adipose triglyceride lipase (ATGL)",
+      "enzyme_es": "Lipasa de triglicéridos del adiposo (ATGL)",
+      "atp_change": 0,
+      "nadh_change": 0,
+      "fadh2_change": 0,
+      "description": "Lipolysis starts on the surface of the fat droplet itself. ATGL, working with its coactivator CGI-58, removes the first fatty acid from the stored triacylglycerol (shown here as tripalmitin, three palmitates on a glycerol backbone), leaving a diacylglycerol behind. This is the first and rate-limiting step of fat mobilization.",
+      "description_es": "La lipólisis comienza en la propia superficie de la gota de grasa. La ATGL, junto con su coactivador CGI-58, elimina el primer ácido graso del triacilglicerol almacenado (aquí representado como tripalmitina, tres palmitatos sobre un esqueleto de glicerol), dejando un diacilglicerol. Este es el primer paso, y el limitante de velocidad, de la movilización de grasa.",
+      "substrates": [
+        {
+          "name": "Triacylglycerol",
+          "name_es": "Triacilglicerol",
+          "smiles": "CCCCCCCCCCCCCCCC(=O)OCC(OC(=O)CCCCCCCCCCCCCCC)COC(=O)CCCCCCCCCCCCCCC",
+          "carbons": 51
+        }
+      ],
+      "products": [
+        {
+          "name": "Diacylglycerol",
+          "name_es": "Diacilglicerol",
+          "smiles": "CCCCCCCCCCCCCCCC(=O)OCC(O)COC(=O)CCCCCCCCCCCCCCC",
+          "carbons": 35
+        },
+        {
+          "name": "Palmitate",
+          "name_es": "Palmitato",
+          "smiles": "CCCCCCCCCCCCCCCC(=O)O",
+          "carbons": 16
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "Hormone-sensitive lipase reaction",
+      "name_es": "Reacción de la lipasa sensible a hormonas",
+      "enzyme": "Hormone-sensitive lipase (HSL)",
+      "enzyme_es": "Lipasa sensible a hormonas (HSL)",
+      "atp_change": 0,
+      "nadh_change": 0,
+      "fadh2_change": 0,
+      "description": "HSL removes a second fatty acid, leaving monoacylglycerol. This is the classically hormone-regulated step: glucagon and epinephrine trigger PKA, which phosphorylates both HSL and perilipin (the protein coating the droplet), moving HSL onto the droplet surface and activating it. Insulin does the opposite, shutting lipolysis down.",
+      "description_es": "La HSL elimina un segundo ácido graso, dejando monoacilglicerol. Este es el paso clásicamente regulado por hormonas: el glucagón y la epinefrina activan la PKA, que fosforila tanto a la HSL como a la perilipina (la proteína que recubre la gota), trasladando la HSL a la superficie de la gota y activándola. La insulina hace lo contrario, deteniendo la lipólisis.",
+      "substrates": [
+        {
+          "name": "Diacylglycerol",
+          "name_es": "Diacilglicerol",
+          "smiles": "CCCCCCCCCCCCCCCC(=O)OCC(O)COC(=O)CCCCCCCCCCCCCCC",
+          "carbons": 35
+        }
+      ],
+      "products": [
+        {
+          "name": "Monoacylglycerol",
+          "name_es": "Monoacilglicerol",
+          "smiles": "CCCCCCCCCCCCCCCC(=O)OCC(O)CO",
+          "carbons": 19
+        },
+        {
+          "name": "Palmitate",
+          "name_es": "Palmitato",
+          "smiles": "CCCCCCCCCCCCCCCC(=O)O",
+          "carbons": 16
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "name": "Monoacylglycerol lipase reaction",
+      "name_es": "Reacción de la monoacilglicerol lipasa",
+      "enzyme": "Monoacylglycerol lipase (MGL)",
+      "enzyme_es": "Monoacilglicerol lipasa (MGL)",
+      "atp_change": 0,
+      "nadh_change": 0,
+      "fadh2_change": 0,
+      "description": "MGL cleaves the last fatty acid, releasing free glycerol. Unlike ATGL and HSL, MGL isn't a hormonally-regulated control point — it acts fast enough that monoacylglycerol never accumulates to meaningful levels in the cell.",
+      "description_es": "La MGL escinde el último ácido graso, liberando glicerol libre. A diferencia de la ATGL y la HSL, la MGL no es un punto de control regulado hormonalmente — actúa con la rapidez suficiente como para que el monoacilglicerol nunca se acumule en niveles significativos en la célula.",
+      "substrates": [
+        {
+          "name": "Monoacylglycerol",
+          "name_es": "Monoacilglicerol",
+          "smiles": "CCCCCCCCCCCCCCCC(=O)OCC(O)CO",
+          "carbons": 19
+        }
+      ],
+      "products": [
+        {
+          "name": "Glycerol",
+          "name_es": "Glicerol",
+          "smiles": "OCC(O)CO",
+          "carbons": 3
+        },
+        {
+          "name": "Palmitate",
+          "name_es": "Palmitato",
+          "smiles": "CCCCCCCCCCCCCCCC(=O)O",
+          "carbons": 16
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "name": "Where the pieces go next",
+      "name_es": "A dónde van las piezas después",
+      "enzyme": "",
+      "atp_change": 0,
+      "nadh_change": 0,
+      "fadh2_change": 0,
+      "specialContent": "note",
+      "description": "One triacylglycerol yields **3 free fatty acids** and **1 glycerol**, and the two products head to different places. The fatty acids bind serum albumin and travel through the blood to tissues like muscle and liver, where they're activated to fatty acyl-CoA and fed into **beta oxidation**. Glycerol travels to the liver, where glycerol kinase and glycerol-3-phosphate dehydrogenase convert it to dihydroxyacetone phosphate — feeding directly into **gluconeogenesis** or glycolysis. Adipose tissue itself lacks glycerol kinase, which is exactly why it can't reuse the glycerol it releases.",
+      "description_es": "Un triacilglicerol produce **3 ácidos grasos libres** y **1 glicerol**, y los dos productos se dirigen a lugares distintos. Los ácidos grasos se unen a la albúmina sérica y viajan por la sangre hacia tejidos como el músculo y el hígado, donde se activan a acil-CoA graso y se incorporan a la **beta oxidación**. El glicerol viaja al hígado, donde la glicerol quinasa y la glicerol-3-fosfato deshidrogenasa lo convierten en fosfato de dihidroxiacetona — alimentando directamente la **gluconeogénesis** o la glucólisis. El propio tejido adiposo carece de glicerol quinasa, razón por la cual no puede reutilizar el glicerol que libera.",
+      "substrates": [],
+      "products": []
+    }
+  ]
+}
