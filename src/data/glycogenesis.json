@@ -1,0 +1,171 @@
+{
+  "id": "glycogenesis",
+  "name": "Glycogen Synthesis",
+  "subtitle": "Glucose-6-P → Glycogen",
+  "color": "#4338CA",
+  "active": true,
+  "steps": [
+    {
+      "id": 1,
+      "name": "Glucose-6-P to glycogen, at a glance",
+      "enzyme": "",
+      "atp_change": 0,
+      "nadh_change": 0,
+      "fadh2_change": 0,
+      "specialContent": "glycogenesisOverview",
+      "description": "Glycogenesis builds the branched glucose polymer that liver and muscle use to store glucose for later. It starts from glucose-6-phosphate — the same molecule that opens glycolysis — and takes only four enzymes to reach a growing glycogen chain: two to activate the sugar as **UDP-glucose**, one to attach it to the chain, and one to carve out the branch points that make glycogen easy to mobilize quickly. The whole pathway costs the energetic equivalent of **one ATP** per glucose added (spent as UTP), which is why it only runs when the cell has fuel to spare — driven by insulin after a meal.",
+      "substrates": [],
+      "products": [],
+      "name_es": "De la glucosa-6-P al glucógeno, de un vistazo",
+      "enzyme_es": "",
+      "description_es": "La glucogénesis construye el polímero ramificado de glucosa que el hígado y el músculo usan para almacenar glucosa para más tarde. Comienza a partir de la glucosa-6-fosfato — la misma molécula con la que abre la glucólisis — y necesita solo cuatro enzimas para llegar a una cadena de glucógeno en crecimiento: dos para activar el azúcar como **UDP-glucosa**, una para unirla a la cadena, y una para tallar los puntos de ramificación que hacen que el glucógeno sea fácil de movilizar rápidamente. Toda la vía cuesta el equivalente energético de **un ATP** por cada glucosa añadida (gastado como UTP), razón por la cual solo funciona cuando la célula tiene combustible de sobra — impulsada por la insulina después de una comida."
+    },
+    {
+      "id": 2,
+      "name": "Phosphoglucomutase reaction",
+      "enzyme": "Phosphoglucomutase",
+      "atp_change": 0,
+      "nadh_change": 0,
+      "fadh2_change": 0,
+      "description": "The phosphate is moved from carbon 6 to carbon 1, freeing up C6 and putting the phosphate exactly where it needs to be for the next step to attach UDP. This reaction is fully reversible and runs the other way during glycogen breakdown.",
+      "substrates": [
+        {
+          "name": "Glucose-6-phosphate",
+          "smiles": "OC1C(O)C(O)C(O)C(COP(=O)(O)O)O1",
+          "carbons": 6,
+          "name_es": "Glucosa-6-fosfato"
+        }
+      ],
+      "products": [
+        {
+          "name": "Glucose-1-phosphate",
+          "smiles": "O=P(O)(O)OC1C(O)C(O)C(O)C(CO)O1",
+          "carbons": 6,
+          "name_es": "Glucosa-1-fosfato"
+        }
+      ],
+      "name_es": "Reacción de la fosfoglucomutasa",
+      "enzyme_es": "Fosfoglucomutasa",
+      "description_es": "El fosfato se traslada del carbono 6 al carbono 1, liberando el C6 y colocando el fosfato exactamente donde se necesita para que el siguiente paso pueda unir la UDP. Esta reacción es completamente reversible y funciona en sentido contrario durante la degradación del glucógeno."
+    },
+    {
+      "id": 3,
+      "name": "UDP-glucose pyrophosphorylase reaction",
+      "enzyme": "UDP-glucose pyrophosphorylase",
+      "atp_change": -1,
+      "nadh_change": 0,
+      "fadh2_change": 0,
+      "description": "Glucose-1-phosphate attacks UTP, displacing pyrophosphate (PPi) and producing UDP-glucose — an \"activated\" form of glucose with enough chemical energy stored in its UDP linkage to drive the next step forward without further ATP. In cells, PPi is immediately hydrolyzed to two Pi by inorganic pyrophosphatase, which pulls this reaction essentially irreversible. Spending UTP here is energetically equivalent to spending one ATP.",
+      "substrates": [
+        {
+          "name": "Glucose-1-phosphate",
+          "smiles": "O=P(O)(O)OC1C(O)C(O)C(O)C(CO)O1",
+          "carbons": 6,
+          "name_es": "Glucosa-1-fosfato"
+        }
+      ],
+      "products": [
+        {
+          "name": "UDP-glucose",
+          "smiles": "*OC1C(O)C(O)C(O)C(CO)O1",
+          "groupLabel": "UDP",
+          "carbons": 6,
+          "approximateCarbons": true,
+          "name_es": "UDP-glucosa"
+        }
+      ],
+      "name_es": "Reacción de la UDP-glucosa pirofosforilasa",
+      "enzyme_es": "UDP-glucosa pirofosforilasa",
+      "description_es": "La glucosa-1-fosfato ataca al UTP, desplazando pirofosfato (PPi) y produciendo UDP-glucosa — una forma \"activada\" de glucosa con suficiente energía química almacenada en su enlace UDP como para impulsar el siguiente paso sin gastar más ATP. En la célula, el PPi se hidroliza de inmediato a dos Pi por la pirofosfatasa inorgánica, lo que hace que esta reacción sea, en la práctica, irreversible. Gastar UTP aquí equivale energéticamente a gastar un ATP."
+    },
+    {
+      "id": 4,
+      "name": "Glycogen synthase reaction",
+      "enzyme": "Glycogen synthase",
+      "atp_change": 0,
+      "nadh_change": 0,
+      "fadh2_change": 0,
+      "description": "The pathway's committed, rate-limiting step. Glycogen synthase transfers the glucose from UDP-glucose onto the C4 hydroxyl of the growing chain's non-reducing end, forming a new α-1,4 glycosidic bond and releasing UDP. It can only extend an existing chain — it needs a small primer to start from, provided by the protein glycogenin. Glycogen synthase is switched on by insulin (via dephosphorylation) and switched off by glucagon and epinephrine, the mirror image of how glycogen phosphorylase is regulated.",
+      "substrates": [
+        {
+          "name": "UDP-glucose",
+          "smiles": "*OC1C(O)C(O)C(O)C(CO)O1",
+          "groupLabel": "UDP",
+          "carbons": 6,
+          "approximateCarbons": true,
+          "name_es": "UDP-glucosa"
+        },
+        {
+          "name": "Glycogen (n residues)",
+          "smiles": "*OC1C(O)C(O)C(O)C(CO)O1",
+          "groupLabel": "(n)",
+          "carbons": 6,
+          "approximateCarbons": true,
+          "name_es": "Glucógeno (n residuos)"
+        }
+      ],
+      "products": [
+        {
+          "name": "Glycogen (n+1 residues)",
+          "smiles": "*OC1C(O)C(O)C(O)C(CO)O1",
+          "groupLabel": "(n+1)",
+          "carbons": 6,
+          "approximateCarbons": true,
+          "name_es": "Glucógeno (n+1 residuos)"
+        }
+      ],
+      "name_es": "Reacción de la glucógeno sintasa",
+      "enzyme_es": "Glucógeno sintasa",
+      "description_es": "El paso comprometido y limitante de la velocidad de la vía. La glucógeno sintasa transfiere la glucosa de la UDP-glucosa hacia el hidroxilo C4 del extremo no reductor de la cadena en crecimiento, formando un nuevo enlace glicosídico α-1,4 y liberando UDP. Solo puede extender una cadena ya existente — necesita un pequeño cebador desde el cual comenzar, proporcionado por la proteína glucogenina. La glucógeno sintasa se activa por la insulina (mediante desfosforilación) y se inactiva por el glucagón y la epinefrina, la imagen especular de cómo se regula la glucógeno fosforilasa."
+    },
+    {
+      "id": 5,
+      "name": "Round and round, one glucose at a time",
+      "enzyme": "",
+      "atp_change": 0,
+      "nadh_change": 0,
+      "fadh2_change": 0,
+      "specialContent": "note",
+      "description": "Steps 2 through 4 repeat over and over, one glucose-6-phosphate at a time, extending the chain by a single residue with each turn — a single glycogen granule can end up with tens of thousands of glucose units. Left unchecked, though, glycogen synthase can only ever make long, unbranched chains with a single non-reducing end. That's a problem: branching is what lets the next pathway, glycogenolysis, pull glucose off many ends of the molecule simultaneously.",
+      "substrates": [],
+      "products": [],
+      "name_es": "Vuelta tras vuelta, una glucosa a la vez",
+      "enzyme_es": "",
+      "description_es": "Los pasos 2 a 4 se repiten una y otra vez, una glucosa-6-fosfato a la vez, extendiendo la cadena en un residuo con cada vuelta — un solo gránulo de glucógeno puede terminar con decenas de miles de unidades de glucosa. Sin embargo, sin control, la glucógeno sintasa solo puede formar cadenas largas y sin ramificar, con un único extremo no reductor. Eso es un problema: la ramificación es lo que permite que la siguiente vía, la glucogenólisis, extraiga glucosa de muchos extremos de la molécula a la vez."
+    },
+    {
+      "id": 6,
+      "name": "Branching enzyme reaction",
+      "enzyme": "Glycogen branching enzyme (amylo-(1,4→1,6)-transglycosylase)",
+      "atp_change": 0,
+      "nadh_change": 0,
+      "fadh2_change": 0,
+      "description": "Once a chain reaches about eleven residues, the branching enzyme snaps off a block of roughly seven glucose units from its end and reattaches it partway along the same or a nearby chain, this time through an α-1,6 bond instead of α-1,4. Each new branch point creates a fresh non-reducing end that glycogen synthase can keep extending, and — just as importantly — that glycogen phosphorylase can later attack independently. More branches mean more simultaneous release points, which is exactly what makes glycogen useful for a fast glucose supply.",
+      "substrates": [
+        {
+          "name": "Glycogen (unbranched stretch)",
+          "smiles": "*OC1C(O)C(O)C(O)C(CO)O1",
+          "groupLabel": "α-1,4",
+          "carbons": 6,
+          "approximateCarbons": true,
+          "name_es": "Glucógeno (tramo sin ramificar)"
+        }
+      ],
+      "products": [
+        {
+          "name": "Glycogen (new α-1,6 branch point)",
+          "smiles": "*OC1C(O)C(O)C(O)C(CO)O1",
+          "groupLabel": "α-1,6",
+          "carbons": 6,
+          "approximateCarbons": true,
+          "name_es": "Glucógeno (nuevo punto de ramificación α-1,6)"
+        }
+      ],
+      "name_es": "Reacción de la enzima ramificadora",
+      "enzyme_es": "Enzima ramificadora del glucógeno (amilo-(1,4→1,6)-transglucosilasa)",
+      "description_es": "Una vez que una cadena alcanza unos once residuos, la enzima ramificadora corta un bloque de aproximadamente siete unidades de glucosa desde su extremo y lo reinserta a mitad de camino en la misma cadena o en una cercana, esta vez mediante un enlace α-1,6 en lugar de α-1,4. Cada nuevo punto de ramificación crea un extremo no reductor nuevo que la glucógeno sintasa puede seguir extendiendo y — igual de importante — que la glucógeno fosforilasa podrá atacar después de forma independiente. Más ramificaciones significan más puntos de liberación simultáneos, que es exactamente lo que hace útil al glucógeno para un suministro rápido de glucosa."
+    }
+  ],
+  "name_es": "Glucogénesis",
+  "subtitle_es": "Glucosa-6-P → Glucógeno"
+}

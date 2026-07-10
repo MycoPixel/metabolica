@@ -1,0 +1,145 @@
+{
+  "id": "ketolysis",
+  "name": "Ketolysis",
+  "subtitle": "Ketone Bodies → Acetyl-CoA",
+  "color": "#4D7C0F",
+  "active": true,
+  "steps": [
+    {
+      "id": 1,
+      "name": "Ketone bodies to acetyl-CoA, at a glance",
+      "enzyme": "",
+      "atp_change": 0,
+      "nadh_change": 0,
+      "fadh2_change": 0,
+      "specialContent": "ketolysisOverview",
+      "description": "Ketone bodies exist to travel: they're small, water-soluble, and don't need albumin carriers or lipoprotein particles the way fatty acids do, so they diffuse freely from blood into cells. Brain, heart, skeletal muscle, and kidney can all pull D-β-hydroxybutyrate out of the blood and run it back to acetyl-CoA in three steps, feeding it straight into the TCA cycle. During prolonged fasting, the brain — which normally runs almost entirely on glucose — can end up covering more than half its energy needs this way, sparing muscle protein that would otherwise be broken down for gluconeogenesis.",
+      "substrates": [],
+      "products": [],
+      "name_es": "De los cuerpos cetónicos al acetil-CoA, de un vistazo",
+      "enzyme_es": "",
+      "description_es": "Los cuerpos cetónicos existen para viajar: son pequeños, solubles en agua, y no necesitan transportadores de albúmina ni partículas de lipoproteínas como los ácidos grasos, así que difunden libremente de la sangre hacia las células. El cerebro, el corazón, el músculo esquelético y el riñón pueden extraer D-β-hidroxibutirato de la sangre y convertirlo de vuelta en acetil-CoA en tres pasos, alimentándolo directamente al ciclo de Krebs. Durante el ayuno prolongado, el cerebro — que normalmente funciona casi por completo con glucosa — puede llegar a cubrir más de la mitad de sus necesidades energéticas de esta manera, ahorrando la proteína muscular que de otro modo se degradaría para la gluconeogénesis."
+    },
+    {
+      "id": 2,
+      "name": "D-β-hydroxybutyrate dehydrogenase reaction",
+      "enzyme": "D-β-Hydroxybutyrate dehydrogenase",
+      "atp_change": 0,
+      "nadh_change": 1,
+      "fadh2_change": 0,
+      "description": "The same freely reversible enzyme from ketogenesis, now running the other way in a peripheral tissue's mitochondria: D-β-hydroxybutyrate is oxidized back to acetoacetate, reducing NAD⁺ to NADH.",
+      "substrates": [
+        {
+          "name": "D-β-Hydroxybutyrate",
+          "smiles": "CC(O)CC(=O)O",
+          "carbons": 4,
+          "name_es": "D-β-Hidroxibutirato"
+        }
+      ],
+      "products": [
+        {
+          "name": "Acetoacetate",
+          "smiles": "CC(=O)CC(=O)O",
+          "carbons": 4,
+          "name_es": "Acetoacetato"
+        }
+      ],
+      "name_es": "Reacción de la D-β-hidroxibutirato deshidrogenasa",
+      "enzyme_es": "D-β-Hidroxibutirato deshidrogenasa",
+      "description_es": "La misma enzima libremente reversible de la cetogénesis, ahora funcionando en sentido contrario en la mitocondria de un tejido periférico: el D-β-hidroxibutirato se oxida de vuelta a acetoacetato, reduciendo NAD⁺ a NADH."
+    },
+    {
+      "id": 3,
+      "name": "Succinyl-CoA:3-ketoacid CoA transferase reaction",
+      "enzyme": "Succinyl-CoA:3-ketoacid CoA transferase (SCOT / thiophorase)",
+      "atp_change": 0,
+      "nadh_change": 0,
+      "fadh2_change": 0,
+      "description": "SCOT hands a CoA group from succinyl-CoA — pulled straight out of the TCA cycle — onto acetoacetate, activating it as acetoacetyl-CoA and releasing succinate. This is the step liver mitochondria are missing entirely: without SCOT, the liver can manufacture ketone bodies but can never break them back down, which is exactly why it exports them instead of burning them itself. This does mean ketolysis, unlike glycolysis or beta-oxidation, doesn't spend an ATP-equivalent to activate its substrate — it borrows one from a TCA cycle intermediate instead.",
+      "substrates": [
+        {
+          "name": "Acetoacetate",
+          "smiles": "CC(=O)CC(=O)O",
+          "carbons": 4,
+          "name_es": "Acetoacetato"
+        },
+        {
+          "name": "Succinyl-CoA",
+          "smiles": "OC(=O)CCC(=O)S*",
+          "groupLabel": "CoA",
+          "carbons": 4,
+          "name_es": "Succinil-CoA"
+        }
+      ],
+      "products": [
+        {
+          "name": "Acetoacetyl-CoA",
+          "smiles": "CC(=O)CC(=O)S*",
+          "groupLabel": "CoA",
+          "carbons": 4,
+          "approximateCarbons": true,
+          "name_es": "Acetoacetil-CoA"
+        },
+        {
+          "name": "Succinate",
+          "smiles": "OC(=O)CCC(=O)O",
+          "carbons": 4,
+          "name_es": "Succinato"
+        }
+      ],
+      "name_es": "Reacción de la succinil-CoA:3-cetoácido CoA transferasa",
+      "enzyme_es": "Succinil-CoA:3-cetoácido CoA transferasa (SCOT / tioforasa)",
+      "description_es": "La SCOT cede un grupo CoA de la succinil-CoA — extraída directamente del ciclo de Krebs — hacia el acetoacetato, activándolo como acetoacetil-CoA y liberando succinato. Este es el paso que a las mitocondrias hepáticas les falta por completo: sin SCOT, el hígado puede fabricar cuerpos cetónicos pero nunca puede degradarlos de vuelta, que es exactamente la razón por la que los exporta en lugar de quemarlos él mismo. Esto significa que la cetólisis, a diferencia de la glucólisis o la beta-oxidación, no gasta un equivalente de ATP para activar su sustrato — en cambio, lo toma prestado de un intermediario del ciclo de Krebs."
+    },
+    {
+      "id": 4,
+      "name": "Thiolase reaction",
+      "enzyme": "Thiolase (acetyl-CoA acetyltransferase)",
+      "atp_change": 0,
+      "nadh_change": 0,
+      "fadh2_change": 0,
+      "description": "The same thiolase reaction that opens ketogenesis, now running in the direction it usually runs in every other tissue: acetoacetyl-CoA is split by a fresh CoA-SH into two acetyl-CoA, both ready to enter the TCA cycle for full oxidation.",
+      "substrates": [
+        {
+          "name": "Acetoacetyl-CoA",
+          "smiles": "CC(=O)CC(=O)S*",
+          "groupLabel": "CoA",
+          "carbons": 4,
+          "approximateCarbons": true,
+          "name_es": "Acetoacetil-CoA"
+        }
+      ],
+      "products": [
+        {
+          "name": "Acetyl-CoA",
+          "smiles": "CC(=O)S*",
+          "groupLabel": "CoA",
+          "carbons": 2,
+          "approximateCarbons": true,
+          "multiplier": 2,
+          "name_es": "Acetil-CoA"
+        }
+      ],
+      "name_es": "Reacción de la tiolasa",
+      "enzyme_es": "Tiolasa (acetil-CoA acetiltransferasa)",
+      "description_es": "La misma reacción de tiolasa que abre la cetogénesis, ahora funcionando en la dirección en la que habitualmente funciona en cualquier otro tejido: el acetoacetil-CoA se divide por una CoA-SH nueva en dos acetil-CoA, ambos listos para entrar al ciclo de Krebs para su oxidación completa."
+    },
+    {
+      "id": 5,
+      "name": "Why the liver can't eat its own ketones",
+      "enzyme": "",
+      "atp_change": 0,
+      "nadh_change": 0,
+      "fadh2_change": 0,
+      "specialContent": "note",
+      "description": "Liver mitochondria simply don't express SCOT (step 3), so no matter how much acetoacetate builds up there, it can't be reactivated to acetoacetyl-CoA locally. That enzymatic gap is what turns the liver into a net ketone exporter rather than a consumer — it manufactures ketone bodies precisely so that other organs, which do express SCOT, can use them. It's the same overall shape as the liver's relationship to glucose in gluconeogenesis: an organ producing a fuel for the rest of the body rather than keeping it for itself.",
+      "substrates": [],
+      "products": [],
+      "name_es": "Por qué el hígado no puede consumir sus propias cetonas",
+      "enzyme_es": "",
+      "description_es": "Las mitocondrias hepáticas simplemente no expresan la SCOT (paso 3), así que sin importar cuánto acetoacetato se acumule ahí, no puede reactivarse localmente a acetoacetil-CoA. Ese vacío enzimático es lo que convierte al hígado en un exportador neto de cetonas en lugar de un consumidor — fabrica cuerpos cetónicos precisamente para que otros órganos, que sí expresan la SCOT, puedan usarlos. Es la misma lógica general que la relación del hígado con la glucosa en la gluconeogénesis: un órgano que produce un combustible para el resto del cuerpo en lugar de guardarlo para sí mismo."
+    }
+  ],
+  "name_es": "Cetólisis",
+  "subtitle_es": "Cuerpos Cetónicos → Acetil-CoA"
+}

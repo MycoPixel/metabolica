@@ -1,0 +1,179 @@
+{
+  "id": "etc",
+  "name": "Oxidative Phosphorylation",
+  "subtitle": "NADH / FADH₂ → ATP",
+  "color": "#7C3AED",
+  "active": true,
+  "hideEnergyTracker": true,
+  "steps": [
+    {
+      "id": 1,
+      "name": "The chain, end to end",
+      "enzyme": "",
+      "atp_change": 0,
+      "nadh_change": 0,
+      "fadh2_change": 0,
+      "specialContent": "diagram",
+      "description": "Before diving into each complex individually, here's the whole electron transport chain in one view: five protein complexes embedded in the inner mitochondrial membrane. Electrons from NADH and FADH₂ travel through Complexes I/II → III → IV, ending at oxygen. Along the way, Complexes I, III, and IV use that electron flow to pump protons (H⁺) into the intermembrane space, building up a gradient. That gradient is the actual energy source for ATP synthase (Complex V), which lets those protons flow back down through it and uses the mechanical spin to make ATP.",
+      "substrates": [],
+      "products": [],
+      "name_es": "La cadena, de principio a fin",
+      "enzyme_es": "",
+      "description_es": "Antes de entrar en cada complejo por separado, aquí está toda la cadena de transporte de electrones en una sola vista: cinco complejos proteicos incrustados en la membrana mitocondrial interna. Los electrones del NADH y el FADH₂ viajan a través de los Complejos I/II → III → IV, terminando en el oxígeno. En el camino, los Complejos I, III y IV usan ese flujo de electrones para bombear protones (H⁺) hacia el espacio intermembrana, generando un gradiente. Ese gradiente es la verdadera fuente de energía para la ATP sintasa (Complejo V), que permite que esos protones regresen a través de ella y usa el giro mecánico para producir ATP."
+    },
+    {
+      "id": 2,
+      "name": "Complex I reaction",
+      "enzyme": "NADH dehydrogenase (Complex I)",
+      "atp_change": 0,
+      "nadh_change": -1,
+      "fadh2_change": 0,
+      "description": "NADH delivered from glycolysis and the TCA cycle donates its electrons to Complex I, which passes them to ubiquinone and pumps **four** H⁺ into the intermembrane space — the first step in building the proton gradient that will drive ATP synthase.",
+      "substrates": [
+        {
+          "name": "Ubiquinone (Q)",
+          "smiles": "COC1=C(OC)C(=O)C(C)=C(*)C1=O",
+          "groupLabel": "tail",
+          "name_es": "Ubiquinona (Q)"
+        }
+      ],
+      "products": [
+        {
+          "name": "Ubiquinol (QH₂)",
+          "smiles": "COC1=C(OC)C(O)=C(C)C(*)=C1O",
+          "groupLabel": "tail",
+          "name_es": "Ubiquinol (QH₂)"
+        }
+      ],
+      "name_es": "Reacción del Complejo I",
+      "enzyme_es": "NADH deshidrogenasa (Complejo I)",
+      "description_es": "El NADH proveniente de la glucólisis y del ciclo de Krebs dona sus electrones al Complejo I, que los transfiere a la ubiquinona y bombea **cuatro** H⁺ hacia el espacio intermembrana — el primer paso para construir el gradiente de protones que impulsará a la ATP sintasa."
+    },
+    {
+      "id": 3,
+      "name": "Complex II reaction",
+      "enzyme": "Succinate dehydrogenase (Complex II)",
+      "atp_change": 0,
+      "nadh_change": 0,
+      "fadh2_change": -1,
+      "description": "This is the same membrane-bound enzyme that oxidized succinate in the TCA cycle. It feeds those electrons into ubiquinone too, but Complex II pumps **no protons** at all — the reason each FADH₂ ultimately yields less ATP than each NADH.",
+      "substrates": [
+        {
+          "name": "Ubiquinone (Q)",
+          "smiles": "COC1=C(OC)C(=O)C(C)=C(*)C1=O",
+          "groupLabel": "tail",
+          "name_es": "Ubiquinona (Q)"
+        }
+      ],
+      "products": [
+        {
+          "name": "Ubiquinol (QH₂)",
+          "smiles": "COC1=C(OC)C(O)=C(C)C(*)=C1O",
+          "groupLabel": "tail",
+          "name_es": "Ubiquinol (QH₂)"
+        }
+      ],
+      "name_es": "Reacción del Complejo II",
+      "enzyme_es": "Succinato deshidrogenasa (Complejo II)",
+      "description_es": "Esta es la misma enzima unida a la membrana que oxidó el succinato en el ciclo de Krebs. También transfiere esos electrones a la ubiquinona, pero el Complejo II **no bombea protones** en absoluto — la razón por la que cada FADH₂ rinde menos ATP que cada NADH."
+    },
+    {
+      "id": 4,
+      "name": "Complex III reaction",
+      "enzyme": "Cytochrome bc₁ complex (Complex III)",
+      "atp_change": 0,
+      "nadh_change": 0,
+      "fadh2_change": 0,
+      "description": "Ubiquinol is reoxidized back to ubiquinone via the Q cycle, handing its electrons off one at a time to cytochrome c — a small heme protein that shuttles them onward — while pumping **four more** H⁺ across the membrane.",
+      "substrates": [
+        {
+          "name": "Ubiquinol (QH₂)",
+          "smiles": "COC1=C(OC)C(O)=C(C)C(*)=C1O",
+          "groupLabel": "tail",
+          "name_es": "Ubiquinol (QH₂)"
+        }
+      ],
+      "products": [
+        {
+          "name": "Ubiquinone (Q)",
+          "smiles": "COC1=C(OC)C(=O)C(C)=C(*)C1=O",
+          "groupLabel": "tail",
+          "name_es": "Ubiquinona (Q)"
+        }
+      ],
+      "name_es": "Reacción del Complejo III",
+      "enzyme_es": "Complejo citocromo bc₁ (Complejo III)",
+      "description_es": "El ubiquinol se reoxida de nuevo a ubiquinona a través del ciclo Q, entregando sus electrones de uno en uno al citocromo c — una pequeña proteína hemo que los transporta — mientras bombea **cuatro más** H⁺ a través de la membrana."
+    },
+    {
+      "id": 5,
+      "name": "Complex IV reaction",
+      "enzyme": "Cytochrome c oxidase (Complex IV)",
+      "atp_change": 0,
+      "nadh_change": 0,
+      "fadh2_change": 0,
+      "description": "Cytochrome c delivers its electrons to the chain's final acceptor: molecular oxygen, reduced to water. This is the reaction that makes oxygen essential for aerobic life. Complex IV pumps **two more** H⁺ across the membrane, completing the gradient.",
+      "substrates": [
+        {
+          "name": "Oxygen (O₂)",
+          "smiles": "O=O",
+          "name_es": "Oxígeno (O₂)"
+        }
+      ],
+      "products": [
+        {
+          "name": "Water",
+          "smiles": "O",
+          "multiplier": 2,
+          "name_es": "Agua"
+        }
+      ],
+      "name_es": "Reacción del Complejo IV",
+      "enzyme_es": "Citocromo c oxidasa (Complejo IV)",
+      "description_es": "El citocromo c entrega sus electrones al aceptor final de la cadena: el oxígeno molecular, reducido a agua. Esta es la reacción que hace que el oxígeno sea esencial para la vida aeróbica. El Complejo IV bombea **dos más** H⁺ a través de la membrana, completando el gradiente."
+    },
+    {
+      "id": 6,
+      "name": "ATP synthase reaction",
+      "enzyme": "ATP synthase (Complex V)",
+      "atp_change": 2.5,
+      "nadh_change": 0,
+      "fadh2_change": 0,
+      "description": "Protons flow back down their gradient through ATP synthase's rotor, and that mechanical spin drives ADP + Pi together into ATP — chemiosmosis, the process Peter Mitchell proposed and later won the Nobel Prize for. Each NADH's electrons ultimately yield about 2.5 ATP this way; because FADH₂ skips Complex I's proton pumping, it yields only about 1.5.",
+      "substrates": [
+        {
+          "name": "ADP",
+          "smiles": "Nc1ncnc2c1ncn2C1OC(COP(=O)(O)OP(=O)(O)O)C(O)C1O",
+          "name_es": "ADP"
+        }
+      ],
+      "products": [
+        {
+          "name": "ATP",
+          "smiles": "Nc1ncnc2c1ncn2C1OC(COP(=O)(O)OP(=O)(O)OP(=O)(O)O)C(O)C1O",
+          "name_es": "ATP"
+        }
+      ],
+      "name_es": "Reacción de la ATP sintasa",
+      "enzyme_es": "ATP sintasa (Complejo V)",
+      "description_es": "Los protones regresan a favor de su gradiente a través del rotor de la ATP sintasa, y ese giro mecánico impulsa la unión de ADP + Pi para formar ATP — la quimiósmosis, el proceso que propuso Peter Mitchell y por el cual ganó después el Premio Nobel. Los electrones de cada NADH rinden así aproximadamente 2.5 ATP; como el FADH₂ se salta el bombeo de protones del Complejo I, rinde solo alrededor de 1.5."
+    },
+    {
+      "id": 7,
+      "name": "ATP yield, start to finish",
+      "enzyme": "",
+      "atp_change": 0,
+      "nadh_change": 0,
+      "fadh2_change": 0,
+      "specialContent": "summary",
+      "description": "A single running \"net ATP\" number doesn't really work for this pathway, because NADH and FADH₂ pay off at **different rates** — 2.5 ATP per NADH versus 1.5 ATP per FADH₂, since FADH₂'s electrons skip Complex I's proton pumping entirely. So here's the honest version: what one glucose molecule actually nets once glycolysis, the TCA cycle, and oxidative phosphorylation are all finished.",
+      "substrates": [],
+      "products": [],
+      "name_es": "Rendimiento de ATP, de principio a fin",
+      "enzyme_es": "",
+      "description_es": "Un único número acumulado de \"ATP neto\" realmente no funciona para esta vía, porque el NADH y el FADH₂ rinden a **tasas diferentes** — 2.5 ATP por NADH frente a 1.5 ATP por FADH₂, ya que los electrones del FADH₂ se saltan por completo el bombeo de protones del Complejo I. Así que aquí está la versión honesta: lo que una molécula de glucosa realmente produce en total una vez que la glucólisis, el ciclo de Krebs y la fosforilación oxidativa han terminado."
+    }
+  ],
+  "name_es": "Fosforilación Oxidativa",
+  "subtitle_es": "NADH / FADH₂ → ATP"
+}

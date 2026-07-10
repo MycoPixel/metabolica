@@ -1,0 +1,266 @@
+{
+  "id": "cori",
+  "name": "Cori Cycle",
+  "name_es": "Ciclo de Cori",
+  "subtitle": "Lactate ⇄ Glucose",
+  "subtitle_es": "Lactato ⇄ Glucosa",
+  "color": "#BE123C",
+  "active": true,
+  "steps": [
+    {
+      "id": 1,
+      "name": "Lactate to glucose, at a glance",
+      "name_es": "Del lactato a la glucosa, de un vistazo",
+      "enzyme": "",
+      "enzyme_es": "",
+      "atp_change": 0,
+      "nadh_change": 0,
+      "fadh2_change": 0,
+      "specialContent": "coriOverview",
+      "description": "Before working through each reaction, here's the whole cycle on one page: all eight steps, their enzymes, and which organ each one happens in. Working muscle sends lactate to the liver so it can regenerate NAD+ without oxygen; the liver oxidizes that lactate back to pyruvate and then runs the same three bypass reactions covered in the Gluconeogenesis pathway to rebuild it into glucose, which travels back to muscle. The liver foots the entire **6 ATP-equivalent** bill for this round trip.",
+      "description_es": "Antes de recorrer cada reacción, aquí está todo el ciclo en una sola página: los ocho pasos, sus enzimas, y en qué órgano ocurre cada uno. El músculo en actividad envía lactato al hígado para poder regenerar NAD+ sin oxígeno; el hígado oxida ese lactato de vuelta a piruvato y luego ejecuta las mismas tres reacciones de bypass cubiertas en la vía de Gluconeogénesis para reconstruirlo en glucosa, que viaja de regreso al músculo. El hígado paga toda la cuenta de **6 equivalentes de ATP** de este viaje de ida y vuelta.",
+      "substrates": [],
+      "products": []
+    },
+    {
+      "id": 2,
+      "name": "Lactate dehydrogenase reaction (muscle)",
+      "name_es": "Reacción de la lactato deshidrogenasa (músculo)",
+      "enzyme": "Lactate dehydrogenase",
+      "enzyme_es": "Lactato deshidrogenasa",
+      "atp_change": 0,
+      "nadh_change": -2,
+      "fadh2_change": 0,
+      "description": "In hard-working muscle, oxygen runs short and the electron transport chain can't keep up with NADH reoxidation. Lactate dehydrogenase reduces pyruvate to lactate, burning through **two** NADH (regenerating NAD+) so glycolysis itself can keep running and keep supplying quick ATP.",
+      "description_es": "En un músculo que trabaja intensamente, el oxígeno escasea y la cadena de transporte de electrones no logra reoxidar el NADH lo suficientemente rápido. La lactato deshidrogenasa reduce el piruvato a lactato, consumiendo **dos** NADH (regenerando NAD+) para que la glucólisis misma pueda seguir funcionando y siga suministrando ATP rápido.",
+      "substrates": [
+        {
+          "name": "Pyruvate",
+          "name_es": "Piruvato",
+          "smiles": "CC(=O)C(=O)O",
+          "carbons": 3,
+          "multiplier": 2
+        }
+      ],
+      "products": [
+        {
+          "name": "Lactate",
+          "name_es": "Lactato",
+          "smiles": "CC(O)C(=O)O",
+          "carbons": 3,
+          "multiplier": 2
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "Lactate dehydrogenase reaction (liver)",
+      "name_es": "Reacción de la lactato deshidrogenasa (hígado)",
+      "enzyme": "Lactate dehydrogenase",
+      "enzyme_es": "Lactato deshidrogenasa",
+      "atp_change": 0,
+      "nadh_change": 2,
+      "fadh2_change": 0,
+      "description": "Lactate can't be used directly, but it's small and diffuses easily into the blood, traveling to the liver. There, the very same enzyme runs in reverse, oxidizing lactate back to pyruvate and regenerating **two** NADH. Note that it's the lactate that physically travels between organs here — not the NADH itself, which never leaves its own cell.",
+      "description_es": "El lactato no puede usarse directamente, pero es pequeño y se difunde con facilidad hacia la sangre, viajando hasta el hígado. Allí, la misma enzima actúa en sentido inverso, oxidando el lactato de nuevo a piruvato y regenerando **dos** NADH. Nótese que es el lactato el que viaja físicamente entre órganos — no el NADH en sí, que nunca sale de su propia célula.",
+      "substrates": [
+        {
+          "name": "Lactate",
+          "name_es": "Lactato",
+          "smiles": "CC(O)C(=O)O",
+          "carbons": 3,
+          "multiplier": 2
+        }
+      ],
+      "products": [
+        {
+          "name": "Pyruvate",
+          "name_es": "Piruvato",
+          "smiles": "CC(=O)C(=O)O",
+          "carbons": 3,
+          "multiplier": 2
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "name": "Pyruvate carboxylase reaction",
+      "name_es": "Reacción de la piruvato carboxilasa",
+      "enzyme": "Pyruvate carboxylase",
+      "enzyme_es": "Piruvato carboxilasa",
+      "atp_change": -2,
+      "nadh_change": 0,
+      "fadh2_change": 0,
+      "description": "Gluconeogenesis begins here, inside the liver's mitochondria. This biotin-dependent enzyme bolts a CO₂ back onto pyruvate to remake oxaloacetate — the first of gluconeogenesis's three bypass reactions around glycolysis's irreversible steps. Each carboxylation costs one ATP, so **two** are spent making enough oxaloacetate for one glucose.",
+      "description_es": "La gluconeogénesis comienza aquí, dentro de la mitocondria del hígado. Esta enzima dependiente de biotina vuelve a fijar un CO₂ al piruvato para reconstruir oxaloacetato — la primera de las tres reacciones de bypass de la gluconeogénesis alrededor de los pasos irreversibles de la glucólisis. Cada carboxilación cuesta un ATP, así que se gastan **dos** para producir suficiente oxaloacetato para una glucosa.",
+      "substrates": [
+        {
+          "name": "Pyruvate",
+          "name_es": "Piruvato",
+          "smiles": "CC(=O)C(=O)O",
+          "carbons": 3,
+          "multiplier": 2
+        },
+        {
+          "name": "CO₂",
+          "name_es": "CO₂",
+          "smiles": "O=C=O",
+          "carbons": 1,
+          "multiplier": 2
+        }
+      ],
+      "products": [
+        {
+          "name": "Oxaloacetate",
+          "name_es": "Oxaloacetato",
+          "smiles": "OC(=O)CC(=O)C(=O)O",
+          "carbons": 4,
+          "multiplier": 2
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "name": "PEP carboxykinase reaction",
+      "name_es": "Reacción de la PEP carboxiquinasa",
+      "enzyme": "Phosphoenolpyruvate carboxykinase (PEPCK)",
+      "enzyme_es": "Fosfoenolpiruvato carboxiquinasa (PEPCK)",
+      "atp_change": -2,
+      "nadh_change": 0,
+      "fadh2_change": 0,
+      "description": "PEPCK immediately decarboxylates oxaloacetate again — releasing the very CO₂ that pyruvate carboxylase just added — while phosphorylating it with GTP to form phosphoenolpyruvate. That decarboxylation is what makes an otherwise costly reaction thermodynamically favorable. Counting the GTP as an ATP equivalent, this step spends **two** more.",
+      "description_es": "La PEPCK descarboxila de inmediato el oxaloacetato — liberando el mismo CO₂ que la piruvato carboxilasa acababa de añadir — mientras lo fosforila con GTP para formar fosfoenolpiruvato. Esa descarboxilación es lo que hace que una reacción, de otro modo costosa, sea termodinámicamente favorable. Contando el GTP como un equivalente de ATP, este paso gasta **dos** más.",
+      "substrates": [
+        {
+          "name": "Oxaloacetate",
+          "name_es": "Oxaloacetato",
+          "smiles": "OC(=O)CC(=O)C(=O)O",
+          "carbons": 4,
+          "multiplier": 2
+        }
+      ],
+      "products": [
+        {
+          "name": "Phosphoenolpyruvate",
+          "name_es": "Fosfoenolpiruvato",
+          "smiles": "OC(=O)C(=C)OP(=O)(O)O",
+          "carbons": 3,
+          "multiplier": 2
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "name": "Reversal of glycolysis's middle steps",
+      "name_es": "Reversión de los pasos intermedios de la glucólisis",
+      "enzyme": "Enolase, PGM, PGK, GAPDH, TPI and aldolase — all reversed",
+      "enzyme_es": "Enolasa, PGM, PGK, GAPDH, TPI y aldolasa — todas en reversa",
+      "atp_change": -2,
+      "nadh_change": -2,
+      "fadh2_change": 0,
+      "description": "From here to fructose-1,6-bisphosphate, gluconeogenesis simply runs six of glycolysis's own near-equilibrium steps backward — the same enzymes, same molecules, already covered in the Glycolysis pathway. Two of those steps aren't free running in reverse, though: phosphoglycerate kinase now has to spend **two** ATP (one per triose) to re-form 1,3-bisphosphoglycerate, and GAPDH has to spend **two** NADH oxidizing it back down to glyceraldehyde-3-phosphate. Aldolase then condenses the two three-carbon trioses back into one six-carbon sugar.",
+      "description_es": "Desde aquí hasta la fructosa-1,6-bisfosfato, la gluconeogénesis simplemente recorre en reversa seis de los propios pasos de la glucólisis, cercanos al equilibrio — las mismas enzimas, las mismas moléculas, ya cubiertas en la vía de Glucólisis. Sin embargo, dos de esos pasos no corren gratis en reversa: la fosfoglicerato quinasa ahora tiene que gastar **dos** ATP (uno por triosa) para reformar el 1,3-bisfosfoglicerato, y la GAPDH tiene que gastar **dos** NADH para reducirlo de nuevo a gliceraldehído-3-fosfato. La aldolasa condensa entonces las dos triosas de tres carbonos de vuelta en un azúcar de seis carbonos.",
+      "substrates": [
+        {
+          "name": "Phosphoenolpyruvate",
+          "name_es": "Fosfoenolpiruvato",
+          "smiles": "OC(=O)C(=C)OP(=O)(O)O",
+          "carbons": 3,
+          "multiplier": 2
+        }
+      ],
+      "products": [
+        {
+          "name": "Fructose-1,6-bisphosphate",
+          "name_es": "Fructosa-1,6-bisfosfato",
+          "smiles": "O=P(O)(O)OCC1(O)C(O)C(O)C(COP(=O)(O)O)O1",
+          "carbons": 6
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "name": "Fructose-1,6-bisphosphatase reaction",
+      "name_es": "Reacción de la fructosa-1,6-bisfosfatasa",
+      "enzyme": "Fructose-1,6-bisphosphatase",
+      "enzyme_es": "Fructosa-1,6-bisfosfatasa",
+      "atp_change": 0,
+      "nadh_change": 0,
+      "fadh2_change": 0,
+      "description": "The second bypass reaction: a simple hydrolysis snips off the 1-phosphate, releasing Pi directly rather than transferring it to ADP. This is what gets around PFK-1's irreversible commitment step in glycolysis — and it's a major control point for gluconeogenesis, regulated oppositely to PFK-1.",
+      "description_es": "La segunda reacción de bypass: una simple hidrólisis corta el fosfato en posición 1, liberando Pi directamente en lugar de transferirlo al ADP. Esto es lo que permite evadir el paso de compromiso irreversible de la PFK-1 en la glucólisis — y es un punto de control importante para la gluconeogénesis, regulado de forma opuesta a la PFK-1.",
+      "substrates": [
+        {
+          "name": "Fructose-1,6-bisphosphate",
+          "name_es": "Fructosa-1,6-bisfosfato",
+          "smiles": "O=P(O)(O)OCC1(O)C(O)C(O)C(COP(=O)(O)O)O1",
+          "carbons": 6
+        }
+      ],
+      "products": [
+        {
+          "name": "Fructose-6-phosphate",
+          "name_es": "Fructosa-6-fosfato",
+          "smiles": "OCC1(O)C(O)C(O)C(COP(=O)(O)O)O1",
+          "carbons": 6
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "name": "Phosphoglucose isomerase reaction (reversed)",
+      "name_es": "Reacción de la fosfoglucosa isomerasa (en reversa)",
+      "enzyme": "Phosphoglucose isomerase",
+      "enzyme_es": "Fosfoglucosa isomerasa",
+      "atp_change": 0,
+      "nadh_change": 0,
+      "fadh2_change": 0,
+      "description": "The same freely-reversible isomerization from glycolysis, just running the other way: a ketose becomes an aldose again, setting up the final phosphate for removal.",
+      "description_es": "La misma isomerización, libremente reversible, de la glucólisis, simplemente funcionando en sentido contrario: una cetosa vuelve a convertirse en aldosa, preparando el fosfato final para su eliminación.",
+      "substrates": [
+        {
+          "name": "Fructose-6-phosphate",
+          "name_es": "Fructosa-6-fosfato",
+          "smiles": "OCC1(O)C(O)C(O)C(COP(=O)(O)O)O1",
+          "carbons": 6
+        }
+      ],
+      "products": [
+        {
+          "name": "Glucose-6-phosphate",
+          "name_es": "Glucosa-6-fosfato",
+          "smiles": "OC1C(O)C(O)C(O)C(COP(=O)(O)O)O1",
+          "carbons": 6
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "name": "Glucose-6-phosphatase reaction",
+      "name_es": "Reacción de la glucosa-6-fosfatasa",
+      "enzyme": "Glucose-6-phosphatase",
+      "enzyme_es": "Glucosa-6-fosfatasa",
+      "atp_change": 0,
+      "nadh_change": 0,
+      "fadh2_change": 0,
+      "description": "The third and final bypass reaction, hydrolyzing off the last phosphate to release free glucose. This enzyme lives in the liver and kidney but not in muscle — which is exactly why muscle can perform glycolysis but can never directly release glucose back into the blood, and why it has to send lactate to the liver instead. The freed glucose now travels back through the blood to muscle, closing the cycle. All told, the liver spends **six** ATP equivalents rebuilding one glucose that muscle broke down for a net gain of just two.",
+      "description_es": "La tercera y última reacción de bypass, hidrolizando el último fosfato para liberar glucosa libre. Esta enzima existe en el hígado y el riñón, pero no en el músculo — precisamente la razón por la que el músculo puede realizar la glucólisis pero nunca puede liberar glucosa directamente de vuelta a la sangre, y por qué debe enviar lactato al hígado en su lugar. La glucosa liberada ahora viaja de regreso por la sangre hacia el músculo, cerrando el ciclo. En total, el hígado gasta el equivalente de **seis** ATP para reconstruir una glucosa que el músculo degradó para una ganancia neta de solo dos.",
+      "substrates": [
+        {
+          "name": "Glucose-6-phosphate",
+          "name_es": "Glucosa-6-fosfato",
+          "smiles": "OC1C(O)C(O)C(O)C(COP(=O)(O)O)O1",
+          "carbons": 6
+        }
+      ],
+      "products": [
+        {
+          "name": "Glucose",
+          "name_es": "Glucosa",
+          "smiles": "OC1C(O)C(O)C(O)C(CO)O1",
+          "carbons": 6
+        }
+      ]
+    }
+  ]
+}

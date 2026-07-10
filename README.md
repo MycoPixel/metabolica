@@ -1,0 +1,200 @@
+# Metabolica
+
+An interactive, mobile-first tool for learning metabolic pathways. Each pathway ships as pure data driving a shared explorer UI — step through every reaction, see 2D molecule structures render live, track energy currency as you go, and quiz yourself on enzymes.
+
+## Pathways included
+
+- Glycolysis
+- Gluconeogenesis
+- Pentose Phosphate Pathway
+- Glycogen Synthesis (Glycogenesis)
+- Glycogenolysis
+- Amino Acid Catabolism
+- Ketogenesis
+- Ketolysis
+- TCA Cycle
+- Electron Transport Chain / Oxidative Phosphorylation
+- Urea Cycle
+- Cori Cycle
+- Lipolysis
+- Beta-Oxidation
+- Fatty Acid Synthesis
+
+Adding another pathway is a data-only change — see [Adding a new pathway](#adding-a-new-pathway) below.
+
+## Stack
+
+- React 18 + Vite + TypeScript
+- Tailwind CSS (custom "parchment" / "chalkboard" light-dark palettes)
+- Zustand for app state (active pathway, step index, quiz mode, language)
+- Framer Motion for step transitions
+- **smiles-drawer** for rendering 2D molecular structures from SMILES strings
+- **vite-plugin-pwa** for installability and offline support
+- lucide-react for icons
+
+## Features
+
+- **Step-by-step reaction explorer** — substrates → products, enzyme name, and the ATP/NADH/FADH₂ (and, where relevant, NADPH) delta for every step
+- **Quiz mode** — guess the product of a reaction from multiple-choice options before revealing the answer
+- **Energy tracker** — a running ATP/NADH/FADH₂ tally as you move through a pathway; pathways that produce NADPH (like the pentose phosphate pathway) show that too
+- **Whole-pathway overview screens** — a one-page, at-a-glance table for each pathway (phases, irreversible/regulated steps, net yield) shown before the step-by-step walkthrough
+- **Hormonal regulation screen** — a cross-pathway view of which hormones switch which pathways on/off, toggleable between "by physiological state" and "by hormone" (see below)
+- **Cross-pathway search** — a search bar on the home screen matches enzyme and molecule names across every pathway, in either English or Spanish regardless of the app's current display language, and jumps straight to the matching step
+- **Light/dark theme** — system-preference detection with localStorage persistence
+- **English/Spanish i18n** — auto-detected from the browser, toggleable, persisted
+
+## Getting started
+
+```bash
+npm install
+npm run dev
+```
+
+Then open the printed local URL (typically `http://localhost:5173`).
+
+```bash
+npm run build     # type-check + production build to /dist
+npm run preview   # preview the production build locally
+```
+
+## Project structure
+
+```
+src/
+  data/
+    glycolysis.json, tca.json, etc.json, urea.json, cori.json,
+    gluconeogenesis.json, lipolysis.json, beta-oxidation.json,
+    fatty-acid-synthesis.json, pentose-phosphate.json,
+    glycogenesis.json, glycogenolysis.json,
+    amino-acid-catabolism.json, ketogenesis.json,
+    ketolysis.json  # one file per pathway — the source of truth for the UI
+    pathways.ts          # registry: imports every pathway JSON module
+    regulation.ts         # cross-pathway hormone-regulation facts (not a pathway)
+  types/
+    pathway.ts           # shared Pathway / PathwayStep / Molecule types
+    regulation.ts        # RegulationFact type
+  store/
+    useAppStore.ts       # zustand store: screen, step index, quiz state, language
+  hooks/
+    useTheme.ts           # system-preference detection + localStorage persistence
+    usePwaUpdate.ts        # wraps vite-plugin-pwa's registerSW for offline/update toasts
+  lib/
+    i18n.ts               # UI copy strings (English/Spanish)
+    localize.ts           # helpers that pick the right language field on data objects
+    regulationColors.ts    # shared hormone/state color map (RegulationScreen + RegulationChips)
+    search.ts               # cross-pathway, bilingual search index + matching
+    theme.ts
+  components/
+    TopBar.tsx
+    Home.tsx
+    PathwayCard.tsx
+    SearchBar.tsx          # controlled search input, home screen
+    SearchResults.tsx      # search results list, home screen
+    RegulationEntryBanner.tsx  # home-screen entry point into the regulation screen
+    RegulationScreen.tsx       # cross-pathway hormone view (state/hormone toggle)
+    RegulationChips.tsx        # small in-context "Regulation:" tag on individual steps
+    PathwayExplorer.tsx   # generic, data-driven explorer screen
+    MoleculeCard.tsx      # name + rendered structure + multiplier badge
+    MoleculeStructure.tsx # canvas 2D structure renderer (smiles-drawer)
+    EnergyPanel.tsx
+    Stat.tsx
+    Delta.tsx
+    RichText.tsx
+    PwaToast.tsx           # offline-ready / update-available prompt
+    <Pathway>Overview.tsx # one whole-pathway at-a-glance component per pathway
+    ElectronTransportDiagram.tsx
+  App.tsx
+  main.tsx
+  index.css
+```
+
+## Molecular structures
+
+Every molecule in a step's `substrates`/`products` arrays carries a `smiles` field. `MoleculeStructure.tsx` parses it with `smiles-drawer` and renders a 2D depiction on a `<canvas>`, themed to match light/dark mode. `MoleculeCard.tsx` wraps that with the molecule's name and, where relevant, a "×2" badge for species that appear twice per turn of a pathway (e.g. everything from G3P onward in glycolysis, since it splits into two three-carbon units at the aldolase step).
+
+Structures are intentionally drawn without stereochemistry (no wedge/dash bonds) to keep them readable at a glance and consistent with how most biochemistry textbooks depict these intermediates. A side effect: true epimers (e.g. ribulose-5-phosphate vs. xylulose-5-phosphate in the pentose phosphate pathway) render identically, since they differ only in spatial arrangement, not connectivity — this is called out in the relevant step's description. If you want stereochemically accurate depictions instead, source stereo-SMILES (e.g. from PubChem or ChEBI) and swap them into the `smiles` fields — no component changes needed.
+
+## Energy currencies
+
+Every step tracks `atp_change`, `nadh_change`, and `fadh2_change`. Most pathways only use these three. A pathway that also produces or consumes NADPH (currently just the pentose phosphate pathway) can set an optional `nadph_change` on the relevant steps — the per-step delta badge and the cumulative energy panel both pick it up automatically and only render it when it's non-zero, so pathways that don't use NADPH are unaffected.
+
+## Adding a new pathway
+
+The whole point of the data-driven architecture: adding a new pathway takes a few steps and touches **no shared component logic** beyond one small, mechanical registration step.
+
+1. Create `src/data/<pathway-id>.json` with the same shape as `glycolysis.json`:
+
+   ```json
+   {
+     "id": "example",
+     "name": "Example Pathway",
+     "subtitle": "A → B",
+     "color": "#B45309",
+     "active": true,
+     "steps": [
+       {
+         "id": 1,
+         "name": "...",
+         "enzyme": "...",
+         "atp_change": 0,
+         "nadh_change": 0,
+         "fadh2_change": 0,
+         "description": "...",
+         "substrates": [{ "name": "Acetyl-CoA", "smiles": "CC(=O)SCCNC(=O)CCNC(=O)C(O)C(C)(C)COP(=O)(O)OP(=O)(O)OCC1OC(n2cnc3c(N)ncnc32)C(O)C1OP(=O)(O)O" }],
+         "products": [{ "name": "Citrate", "smiles": "OC(=O)CC(O)(CC(=O)O)C(=O)O" }]
+       }
+     ]
+   }
+   ```
+
+   Each entry in `substrates`/`products` needs a `name` and a `smiles` string; add an optional `multiplier` (e.g. `2`) for species that appear more than once per turn of the pathway, and an optional `nadph_change` on a step if it produces/consumes NADPH.
+
+2. In `src/data/pathways.ts`, import the new JSON file and add it to `PATHWAYS`, setting `"active": true`.
+
+3. (Optional, but used by every pathway so far) Add a `"<pathwayId>Overview"` value to the `specialContent` union in `src/types/pathway.ts`, build a `<PathwayName>Overview.tsx` component (copy `GlycolysisOverview.tsx` or `PentosePhosphateOverview.tsx` as a starting point), lazy-import it in `PathwayExplorer.tsx`, and add a matching branch to the `specialContent` switch there. Reference it from the first step of your pathway's JSON with `"specialContent": "<pathwayId>Overview"`.
+
+`Home.tsx` and `PathwayExplorer.tsx` pick up new pathways automatically — the home screen renders a card for it, and clicking through opens the same step-by-step / quiz-mode / energy-tracker experience already built for every other pathway.
+
+## Search
+
+`src/lib/search.ts` builds a flat index, once, of every "real" reaction step across every pathway (overview/note/diagram steps are skipped, since they have no single enzyme or molecule list to match against). Each indexed entry carries both the English and Spanish name for its enzyme and every substrate/product — so `searchSteps(query)` matches against all of them regardless of which language the query is typed in or which language the UI is currently showing. Matching is case-insensitive and accent-insensitive (`normalizeSearchText` strips diacritics), so typing "glucogeno" without the accent still finds "Glucógeno".
+
+The home screen (`Home.tsx`) owns the query state: below two characters it shows the normal pathway grid, at two or more it swaps to `SearchResults.tsx`, a flat list of matches — each one a pathway-colored row showing the localized step/enzyme name, with the specific matched term shown as a small badge whenever that term isn't already visible (e.g. searching a Spanish molecule name while the UI is in English). Tapping a result calls a new store action, `openPathwayAtStep(pathwayId, stepIndex)`, which jumps directly into that pathway's explorer already positioned on the matching step, out of quiz mode.
+
+## Hormonal regulation
+
+Alongside the per-pathway explorer, `RegulationScreen.tsx` is a second, deliberately different kind of view: not a reaction sequence, but a cross-pathway map of which hormones (insulin, glucagon, epinephrine, cortisol) switch which pathways on and off. It's reachable from a distinct banner on the home screen (`RegulationEntryBanner.tsx`), not from the pathway grid, since it isn't itself a pathway.
+
+The data lives in `src/data/regulation.ts` as a flat list of `RegulationFact` objects (`src/types/regulation.ts`) — each one a single "hormone X does Y to enzyme Z in pathway W" fact, tagged with which physiological state(s) it applies to. The screen reads that one list two different ways, toggleable by the person:
+
+- **By state** — Fed / Fasting / Exercise-Stress — what's turned on and off as a group
+- **By hormone** — Insulin / Glucagon / Epinephrine / Cortisol — everything one hormone touches, across every pathway
+
+Each fact links back to its actual pathway (by `pathwayId`, matching a `Pathway.id` in `src/data/pathways.ts`) and can jump straight into that pathway's full step-by-step explorer. Only pathways with a genuinely hormone-regulated committed step are included — a few in the app (the TCA cycle, oxidative phosphorylation, the Cori cycle, the pentose phosphate pathway, ketolysis) are mainly controlled by substrate availability or energy charge rather than by these four hormones, so they're intentionally left out of this dataset rather than force-fit.
+
+To add a new regulation fact: add an entry to the `REGULATION_FACTS` array in `src/data/regulation.ts` — no component changes needed, same data-driven shape as the rest of the app.
+
+**In-context chips.** A `RegulationFact` can optionally carry `stepIds` — the id(s) of the specific step(s) in that pathway's own JSON it attaches to (e.g. PFK-1's facts point at glycolysis step 4). Wherever a fact has `stepIds`, `PathwayExplorer.tsx` shows a small "Regulation:" chip row right under that step's enzyme name (`RegulationChips.tsx`) — tapping a chip expands its one-sentence mechanism inline, with a link back to the full RegulationScreen. Facts describing an overall/composite flux rather than one exact modeled reaction (e.g. "muscle proteolysis" in amino acid catabolism) simply omit `stepIds` — they still show up in the full cross-pathway screen, just without an in-context chip anywhere.
+
+## PWA (installable, offline-capable)
+
+The app is a full PWA via `vite-plugin-pwa`:
+
+- **Installable** — a manifest (generated from `vite.config.ts`, not a static file) lets people add it to their home screen / install it as a standalone app on desktop, Android, and iOS.
+- **Offline after first visit** — Workbox precaches the built app shell (JS/CSS/HTML/icons), so the app opens and works with no network once it's been loaded once. Google Fonts are cached separately at runtime (stylesheet: stale-while-revalidate; font files: cache-first).
+- **Auto-updating** — `registerType: "autoUpdate"` installs new versions in the background with no interruption. `PwaToast.tsx` shows a small, dismissible prompt for the two moments worth surfacing: "ready to use offline" (first install) and "new version available — reload to get it" (since the open tab keeps running the old JS until it reloads, even after the new service worker has taken over).
+
+Icons live in `public/` (`icon-192.png`, `icon-512.png`, `maskable-icon-512.png`, `apple-touch-icon.png`, `favicon.ico`) — simple placeholder art in the app's brand teal. Swap these for real branding whenever you like; nothing else needs to change, since `vite.config.ts` just references these filenames.
+
+PWA features only activate in a production build — `npm run dev` doesn't register a service worker by default. To test installability and offline behavior locally:
+
+```bash
+npm run build
+npm run preview
+```
+
+Then open the preview URL, check Application → Service Workers / Manifest in devtools, and try DevTools' "Offline" network throttling or an actual airplane-mode reload.
+
+## Deploying
+
+This is a static Vite app — `npm run build` outputs a `dist/` folder that deploys as-is to Vercel, Netlify, GitHub Pages, or any static host.
