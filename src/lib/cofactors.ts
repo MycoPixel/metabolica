@@ -77,7 +77,16 @@ export function getCofactorBadges(step: PathwayStep): {
     }
   }
 
-  addPair(step.atp_change, "ADP", "ATP", "atp");
+  if (step.atpBadgeOverride) {
+    substrateBadges.push(
+      ...step.atpBadgeOverride.substrates.map((s) => ({ ...s, colorKey: "atp" as const }))
+    );
+    productBadges.push(
+      ...step.atpBadgeOverride.products.map((p) => ({ ...p, colorKey: "atp" as const }))
+    );
+  } else {
+    addPair(step.atp_change, "ADP", "ATP", "atp");
+  }
   addPair(step.nadh_change, "NAD⁺", "NADH", "nadh");
   addPair(step.fadh2_change, "FAD", "FADH₂", "fadh2");
   addPair(step.nadph_change, "NADP⁺", "NADPH", "nadph");

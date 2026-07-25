@@ -31,6 +31,13 @@
       "atp_change": -2,
       "nadh_change": 0,
       "fadh2_change": 0,
+      "atpBadgeOverride": {
+        "substrates": [{ "label": "ATP", "multiplier": 1 }],
+        "products": [
+          { "label": "AMP", "multiplier": 1 },
+          { "label": "PPi", "multiplier": 1 }
+        ]
+      },
       "description": "Before it can be broken down, the fatty acid must be activated. This enzyme attaches Coenzyme A to palmitate's carboxyl group, spending ATP — but it breaks both phosphoanhydride bonds at once, releasing AMP and pyrophosphate (PPi) instead of ADP. Since the cell then hydrolyzes that PPi to keep the reaction pulled forward, the effective cost is **two** ATP equivalents.",
       "description_es": "Antes de poder degradarse, el ácido graso debe activarse. Esta enzima une la coenzima A al grupo carboxilo del palmitato, gastando ATP — pero rompe ambos enlaces fosfoanhídrido a la vez, liberando AMP y pirofosfato (PPi) en lugar de ADP. Como la célula luego hidroliza ese PPi para mantener la reacción favorecida, el costo efectivo es de **dos** equivalentes de ATP.",
       "substrates": [

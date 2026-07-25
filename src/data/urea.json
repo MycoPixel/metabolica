@@ -95,6 +95,13 @@
       "atp_change": -2,
       "nadh_change": 0,
       "fadh2_change": 0,
+      "atpBadgeOverride": {
+        "substrates": [{ "label": "ATP", "multiplier": 1 }],
+        "products": [
+          { "label": "AMP", "multiplier": 1 },
+          { "label": "PPi", "multiplier": 1 }
+        ]
+      },
       "description": "Aspartate donates the cycle's second nitrogen atom, condensing with citrulline to form argininosuccinate. ATP is cleaved all the way to AMP and pyrophosphate (PPi) here rather than to ADP, and pulling that reaction forward by hydrolyzing PPi costs the equivalent of **two** ATP, not one.",
       "substrates": [
         {

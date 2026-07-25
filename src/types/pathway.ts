@@ -36,6 +36,26 @@ export interface PathwayStep {
   atp_change: number;
   nadh_change: number;
   fadh2_change: number;
+  /**
+   * Fully overrides the badge(s) normally derived from atp_change, for
+   * reactions where the numeric value is a cost/yield *equivalent* rather
+   * than a literal ATP↔ADP swap. Two real cases in this data set:
+   *  - TCA's succinyl-CoA synthetase actually produces GDP→GTP (a
+   *    nucleoside diphosphate kinase converts that to ATP afterward), not
+   *    ADP→ATP directly — same count, different nucleotide.
+   *  - Fatty-acyl-CoA synthetase and argininosuccinate synthetase cleave
+   *    ATP all the way to AMP + PPi (not to ADP), which is chemically one
+   *    ATP consumed, priced as "2 ATP-equivalents" because the cell then
+   *    spends more energy hydrolyzing that PPi to pull the reaction
+   *    forward — so atp_change: -2 there does NOT mean two ATP molecules.
+   * When present, this replaces the default ADP/ATP badge(s) entirely;
+   * atp_change itself is left alone since it still drives the running
+   * energy tracker correctly.
+   */
+  atpBadgeOverride?: {
+    substrates: { label: string; multiplier: number }[];
+    products: { label: string; multiplier: number }[];
+  };
   /** NADPH produced (or consumed) by this step. Optional — most pathways don't touch NADPH, so this defaults to 0 and the NADPH delta/stat only renders when a pathway actually uses it. */
   nadph_change?: number;
   description: string;

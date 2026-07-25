@@ -55,6 +55,10 @@
       "atp_change": -1,
       "nadh_change": 0,
       "fadh2_change": 0,
+      "atpBadgeOverride": {
+        "substrates": [{ "label": "UTP", "multiplier": 1 }],
+        "products": [{ "label": "PPi", "multiplier": 1 }]
+      },
       "description": "Glucose-1-phosphate attacks UTP, displacing pyrophosphate (PPi) and producing UDP-glucose — an \"activated\" form of glucose with enough chemical energy stored in its UDP linkage to drive the next step forward without further ATP. In cells, PPi is immediately hydrolyzed to two Pi by inorganic pyrophosphatase, which pulls this reaction essentially irreversible. Spending UTP here is energetically equivalent to spending one ATP.",
       "substrates": [
         {

@@ -149,6 +149,10 @@
       "atp_change": 1,
       "nadh_change": 0,
       "fadh2_change": 0,
+      "atpBadgeOverride": {
+        "substrates": [{ "label": "GDP", "multiplier": 1 }],
+        "products": [{ "label": "GTP", "multiplier": 1 }]
+      },
       "description": "The cycle's only substrate-level phosphorylation. Succinyl-CoA's thioester bond has a large negative ΔG° of hydrolysis, and that free energy drives GDP → GTP, which is energetically equivalent to ATP.",
       "substrates": [
         {
