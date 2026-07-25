@@ -203,7 +203,7 @@
       "atp_change": 2,
       "nadh_change": 0,
       "fadh2_change": 0,
-      "description": "The first substrate-level phosphorylation. A high-energy phosphate transfers directly to ADP, producing ATP.",
+      "description": "The first substrate-level phosphorylation. The acyl-phosphate bond on 1,3-BPG has a large negative ΔG° of hydrolysis, so the phosphoryl group transfers directly to ADP, producing ATP.",
       "substrates": [
         {
           "name": "1,3-Bisphosphoglycerate",
@@ -224,7 +224,7 @@
       ],
       "name_es": "Fosfoglicerato quinasa",
       "enzyme_es": "Fosfoglicerato quinasa",
-      "description_es": "La primera fosforilación a nivel de sustrato. Un fosfato de alta energía se transfiere directamente al ADP, produciendo ATP."
+      "description_es": "La primera fosforilación a nivel de sustrato. El enlace acil-fosfato del 1,3-BPG tiene un ΔG° de hidrólisis muy negativo, por lo que el grupo fosforilo se transfiere directamente al ADP, produciendo ATP."
     },
     {
       "id": 9,
@@ -233,7 +233,7 @@
       "atp_change": 0,
       "nadh_change": 0,
       "fadh2_change": 0,
-      "description": "The phosphate group is relocated within the molecule, setting up the final high-energy intermediate.",
+      "description": "The phosphate group is relocated within the molecule, setting up the next step's enol phosphate — a bond whose hydrolysis carries a large negative ΔG°.",
       "substrates": [
         {
           "name": "3-Phosphoglycerate",
@@ -252,7 +252,7 @@
       ],
       "name_es": "Fosfoglicerato mutasa",
       "enzyme_es": "Fosfoglicerato mutasa",
-      "description_es": "El grupo fosfato se reubica dentro de la molécula, preparando el intermediario final de alta energía."
+      "description_es": "El grupo fosfato se reubica dentro de la molécula, preparando el fosfoenol del siguiente paso — un enlace cuya hidrólisis tiene un ΔG° muy negativo."
     },
     {
       "id": 10,

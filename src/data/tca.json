@@ -149,7 +149,7 @@
       "atp_change": 1,
       "nadh_change": 0,
       "fadh2_change": 0,
-      "description": "The cycle's only substrate-level phosphorylation. The high-energy thioester bond drives GDP → GTP, which is energetically equivalent to ATP.",
+      "description": "The cycle's only substrate-level phosphorylation. Succinyl-CoA's thioester bond has a large negative ΔG° of hydrolysis, and that free energy drives GDP → GTP, which is energetically equivalent to ATP.",
       "substrates": [
         {
           "name": "Succinyl-CoA",
@@ -170,7 +170,7 @@
       ],
       "name_es": "Reacción de la succinil-CoA sintetasa",
       "enzyme_es": "Succinil-CoA sintetasa",
-      "description_es": "La única fosforilación a nivel de sustrato del ciclo. El enlace tioéster de alta energía impulsa la conversión de GDP a GTP, energéticamente equivalente al ATP."
+      "description_es": "La única fosforilación a nivel de sustrato del ciclo. El enlace tioéster del succinil-CoA tiene un ΔG° de hidrólisis muy negativo, y esa energía libre impulsa la conversión de GDP a GTP, energéticamente equivalente al ATP."
     },
     {
       "id": 7,

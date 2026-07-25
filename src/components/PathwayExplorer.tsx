@@ -6,6 +6,8 @@ import { useAppStore } from "../store/useAppStore";
 import { t } from "../lib/i18n";
 import { lStepName, lEnzyme, lDescription, lMoleculeName, lPathwayName } from "../lib/localize";
 import MoleculeCard from "./MoleculeCard";
+import CofactorBadgeChip from "./CofactorBadgeChip";
+import { getCofactorBadges } from "../lib/cofactors";
 import Delta from "./Delta";
 import EnergyPanel from "./EnergyPanel";
 import RichText from "./RichText";
@@ -61,6 +63,11 @@ export default function PathwayExplorer({ pathway, isDark }: { pathway: Pathway;
 
   const substrateColor = isDark ? COLOR.substrateDark : COLOR.substrateLight;
   const atpColor = isDark ? COLOR.atpDark : COLOR.atpLight;
+
+  const cofactorBadges = useMemo(
+    () => (step ? getCofactorBadges(step) : { substrateBadges: [], productBadges: [] }),
+    [step]
+  );
 
   const totals = useMemo(() => {
     const slice = steps.slice(0, stepIndex + 1);
@@ -353,6 +360,14 @@ export default function PathwayExplorer({ pathway, isDark }: { pathway: Pathway;
                         <MoleculeCard molecule={m} color={substrateColor} isDark={isDark} lang={lang} />
                       </div>
                     ))}
+                    {cofactorBadges.substrateBadges.map((b, i) => (
+                      <div key={`cof-sub-${b.label}`} className="flex items-center gap-2">
+                        {(step.substrates.length > 0 || i > 0) && (
+                          <Plus size={14} className="text-parchment-soft dark:text-chalkboard-soft" />
+                        )}
+                        <CofactorBadgeChip badge={b} isDark={isDark} />
+                      </div>
+                    ))}
                   </div>
 
                   <ChevronRight size={20} className="text-parchment-soft dark:text-chalkboard-soft shrink-0" />
@@ -380,6 +395,14 @@ export default function PathwayExplorer({ pathway, isDark }: { pathway: Pathway;
                         <div key={m.name} className="flex items-center gap-2">
                           {i > 0 && <Plus size={14} className="text-parchment-soft dark:text-chalkboard-soft" />}
                           <MoleculeCard molecule={m} color={atpColor} isDark={isDark} lang={lang} />
+                        </div>
+                      ))}
+                      {cofactorBadges.productBadges.map((b, i) => (
+                        <div key={`cof-prod-${b.label}`} className="flex items-center gap-2">
+                          {(step.products.length > 0 || i > 0) && (
+                            <Plus size={14} className="text-parchment-soft dark:text-chalkboard-soft" />
+                          )}
+                          <CofactorBadgeChip badge={b} isDark={isDark} />
                         </div>
                       ))}
                     </div>

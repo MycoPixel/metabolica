@@ -158,8 +158,8 @@
       "atp_change": -2,
       "nadh_change": 0,
       "fadh2_change": 0,
-      "description": "Unlike the mutase and enolase steps, this one isn't free running backward: it costs a phosphate transfer from ATP to re-form 1,3-bisphosphoglycerate's high-energy acyl-phosphate bond. One ATP per triose, **two** in total.",
-      "description_es": "A diferencia de los pasos de la mutasa y la enolasa, este no corre gratis en reversa: cuesta una transferencia de fosfato desde el ATP para reformar el enlace acil-fosfato de alta energía del 1,3-bisfosfoglicerato. Un ATP por triosa, **dos** en total.",
+      "description": "Unlike the mutase and enolase steps, this one isn't free running backward: it costs a phosphate transfer from ATP to re-form 1,3-bisphosphoglycerate's acyl-phosphate bond, whose hydrolysis has a large negative ΔG°. One ATP per triose, **two** in total.",
+      "description_es": "A diferencia de los pasos de la mutasa y la enolasa, este no corre gratis en reversa: cuesta una transferencia de fosfato desde el ATP para reformar el enlace acil-fosfato del 1,3-bisfosfoglicerato, cuya hidrólisis tiene un ΔG° muy negativo. Un ATP por triosa, **dos** en total.",
       "substrates": [
         {
           "name": "3-Phosphoglycerate",
