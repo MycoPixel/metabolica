@@ -27,7 +27,7 @@
       "atp_change": 0,
       "nadh_change": 0,
       "fadh2_change": 0,
-      "description": "Glycogen phosphorylase cleaves the α-1,4 bond at a chain's non-reducing end using inorganic phosphate as the attacking group — phosphorolysis, not hydrolysis, which is what lets the released sugar come off already phosphorylated, at no ATP cost. This is the pathway's rate-limiting, hormonally regulated step: activated by glucagon and epinephrine (via phosphorylation) and, in muscle, by the calcium and AMP that flood in during contraction.",
+      "description": "Glycogen phosphorylase cleaves the α-1,4 bond at a chain's non-reducing end using phosphate as the attacking group — phosphorolysis, not hydrolysis, which is what lets the released sugar come off already phosphorylated, at no ATP cost. This is the pathway's rate-limiting, hormonally regulated step: activated by glucagon and epinephrine (via phosphorylation) and, in muscle, by the calcium and AMP that flood in during contraction.",
       "substrates": [
         {
           "name": "Glycogen (n residues)",
@@ -38,9 +38,9 @@
           "name_es": "Glucógeno (n residuos)"
         },
         {
-          "name": "Inorganic phosphate (Pi)",
+          "name": "Phosphate (Pi)",
           "smiles": "OP(=O)(O)O",
-          "name_es": "Fosfato inorgánico (Pi)"
+          "name_es": "Fosfato (Pi)"
         }
       ],
       "products": [
@@ -61,7 +61,7 @@
       ],
       "name_es": "Reacción de la glucógeno fosforilasa",
       "enzyme_es": "Glucógeno fosforilasa",
-      "description_es": "La glucógeno fosforilasa rompe el enlace α-1,4 en el extremo no reductor de una cadena usando fosfato inorgánico como grupo atacante — fosforólisis, no hidrólisis, lo cual es lo que permite que el azúcar liberado salga ya fosforilado, sin gasto de ATP. Este es el paso limitante y regulado hormonalmente de la vía: se activa por el glucagón y la epinefrina (mediante fosforilación) y, en el músculo, por el calcio y el AMP que inundan la célula durante la contracción."
+      "description_es": "La glucógeno fosforilasa rompe el enlace α-1,4 en el extremo no reductor de una cadena usando fosfato como grupo atacante — fosforólisis, no hidrólisis, lo cual es lo que permite que el azúcar liberado salga ya fosforilado, sin gasto de ATP. Este es el paso limitante y regulado hormonalmente de la vía: se activa por el glucagón y la epinefrina (mediante fosforilación) y, en el músculo, por el calcio y el AMP que inundan la célula durante la contracción."
     },
     {
       "id": 3,

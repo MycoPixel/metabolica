@@ -125,7 +125,7 @@
           "name": "Dihydroxyacetone phosphate",
           "smiles": "O=P(O)(O)OCC(=O)CO",
           "carbons": 3,
-          "name_es": "Fosfato de dihidroxiacetona"
+          "name_es": "Dihidroxiacetona fosfato"
         },
         {
           "name": "Glyceraldehyde-3-phosphate",
@@ -145,13 +145,13 @@
       "atp_change": 0,
       "nadh_change": 0,
       "fadh2_change": 0,
-      "description": "DHAP is converted to G3P, so both three-carbon fragments now continue down the same path — doubling every step from here on.",
+      "description": "Triose phosphate isomerase isomerizes DHAP to G3P, so both three-carbon fragments now continue down the same path — doubling every step from here on.",
       "substrates": [
         {
           "name": "Dihydroxyacetone phosphate",
           "smiles": "O=P(O)(O)OCC(=O)CO",
           "carbons": 3,
-          "name_es": "Fosfato de dihidroxiacetona"
+          "name_es": "Dihidroxiacetona fosfato"
         }
       ],
       "products": [
@@ -164,7 +164,7 @@
       ],
       "name_es": "Triosa fosfato isomerasa",
       "enzyme_es": "Triosa fosfato isomerasa",
-      "description_es": "La DHAP se convierte en G3P, de modo que ambos fragmentos de tres carbonos continúan ahora por la misma vía, duplicando cada paso a partir de aquí."
+      "description_es": "La triosa fosfato isomerasa isomeriza la DHAP a G3P, de modo que ambos fragmentos de tres carbonos continúan ahora por la misma vía, duplicando cada paso a partir de aquí."
     },
     {
       "id": 7,

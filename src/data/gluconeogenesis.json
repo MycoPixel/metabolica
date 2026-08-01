@@ -219,7 +219,7 @@
       "nadh_change": 0,
       "fadh2_change": 0,
       "description": "Before the two trioses can be joined back into one six-carbon sugar, one of the two glyceraldehyde-3-phosphates is isomerized to dihydroxyacetone phosphate, giving aldolase the mismatched pair it needs.",
-      "description_es": "Antes de que las dos triosas puedan unirse de nuevo en un azúcar de seis carbonos, uno de los dos gliceraldehído-3-fosfato se isomeriza a fosfato de dihidroxiacetona, dándole a la aldolasa el par distinto que necesita.",
+      "description_es": "Antes de que las dos triosas puedan unirse de nuevo en un azúcar de seis carbonos, uno de los dos gliceraldehído-3-fosfato se isomeriza a dihidroxiacetona fosfato, dándole a la aldolasa el par distinto que necesita.",
       "substrates": [
         {
           "name": "Glyceraldehyde-3-phosphate",
@@ -231,7 +231,7 @@
       "products": [
         {
           "name": "Dihydroxyacetone phosphate",
-          "name_es": "Fosfato de dihidroxiacetona",
+          "name_es": "Dihidroxiacetona fosfato",
           "smiles": "O=P(O)(O)OCC(=O)CO",
           "carbons": 3
         }
@@ -247,11 +247,11 @@
       "nadh_change": 0,
       "fadh2_change": 0,
       "description": "Aldolase runs its glycolytic cleavage in reverse, condensing dihydroxyacetone phosphate and glyceraldehyde-3-phosphate into a single six-carbon fructose-1,6-bisphosphate.",
-      "description_es": "La aldolasa ejecuta en reversa su escisión glucolítica, condensando el fosfato de dihidroxiacetona y el gliceraldehído-3-fosfato en una única fructosa-1,6-bisfosfato de seis carbonos.",
+      "description_es": "La aldolasa ejecuta en reversa su escisión glucolítica, condensando el dihidroxiacetona fosfato y el gliceraldehído-3-fosfato en una única fructosa-1,6-bisfosfato de seis carbonos.",
       "substrates": [
         {
           "name": "Dihydroxyacetone phosphate",
-          "name_es": "Fosfato de dihidroxiacetona",
+          "name_es": "Dihidroxiacetona fosfato",
           "smiles": "O=P(O)(O)OCC(=O)CO",
           "carbons": 3
         },
