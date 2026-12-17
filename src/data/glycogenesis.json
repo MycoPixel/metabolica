@@ -130,12 +130,12 @@
       "nadh_change": 0,
       "fadh2_change": 0,
       "specialContent": "note",
-      "description": "Steps 2 through 4 repeat over and over, one glucose-6-phosphate at a time, extending the chain by a single residue with each turn — a single glycogen granule can end up with tens of thousands of glucose units. Left unchecked, though, glycogen synthase can only ever make long, unbranched chains with a single non-reducing end. That's a problem: branching is what lets the next pathway, glycogenolysis, pull glucose off many ends of the molecule simultaneously.",
+      "description": "Steps 1 through 3 repeat over and over, one glucose-6-phosphate at a time, extending the chain by a single residue with each turn — a single glycogen granule can end up with tens of thousands of glucose units. Left unchecked, though, glycogen synthase can only ever make long, unbranched chains with a single non-reducing end. That's a problem: branching is what lets the next pathway, glycogenolysis, pull glucose off many ends of the molecule simultaneously.",
       "substrates": [],
       "products": [],
       "name_es": "Vuelta tras vuelta, una glucosa a la vez",
       "enzyme_es": "",
-      "description_es": "Los pasos 2 a 4 se repiten una y otra vez, una glucosa-6-fosfato a la vez, extendiendo la cadena en un residuo con cada vuelta — un solo gránulo de glucógeno puede terminar con decenas de miles de unidades de glucosa. Sin embargo, sin control, la glucógeno sintasa solo puede formar cadenas largas y sin ramificar, con un único extremo no reductor. Eso es un problema: la ramificación es lo que permite que la siguiente vía, la glucogenólisis, extraiga glucosa de muchos extremos de la molécula a la vez."
+      "description_es": "Los pasos 1 a 3 se repiten una y otra vez, una glucosa-6-fosfato a la vez, extendiendo la cadena en un residuo con cada vuelta — un solo gránulo de glucógeno puede terminar con decenas de miles de unidades de glucosa. Sin embargo, sin control, la glucógeno sintasa solo puede formar cadenas largas y sin ramificar, con un único extremo no reductor. Eso es un problema: la ramificación es lo que permite que la siguiente vía, la glucogenólisis, extraiga glucosa de muchos extremos de la molécula a la vez."
     },
     {
       "id": 6,

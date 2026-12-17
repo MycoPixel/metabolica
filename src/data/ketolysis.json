@@ -132,12 +132,12 @@
       "nadh_change": 0,
       "fadh2_change": 0,
       "specialContent": "note",
-      "description": "Liver mitochondria simply don't express SCOT (step 3), so no matter how much acetoacetate builds up there, it can't be reactivated to acetoacetyl-CoA locally. That enzymatic gap is what turns the liver into a net ketone exporter rather than a consumer — it manufactures ketone bodies precisely so that other organs, which do express SCOT, can use them. It's the same overall shape as the liver's relationship to glucose in gluconeogenesis: an organ producing a fuel for the rest of the body rather than keeping it for itself.",
+      "description": "Liver mitochondria simply don't express SCOT (step 2), so no matter how much acetoacetate builds up there, it can't be reactivated to acetoacetyl-CoA locally. That enzymatic gap is what turns the liver into a net ketone exporter rather than a consumer — it manufactures ketone bodies precisely so that other organs, which do express SCOT, can use them. It's the same overall shape as the liver's relationship to glucose in gluconeogenesis: an organ producing a fuel for the rest of the body rather than keeping it for itself.",
       "substrates": [],
       "products": [],
       "name_es": "Por qué el hígado no puede consumir sus propias cetonas",
       "enzyme_es": "",
-      "description_es": "Las mitocondrias hepáticas simplemente no expresan la SCOT (paso 3), así que sin importar cuánto acetoacetato se acumule ahí, no puede reactivarse localmente a acetoacetil-CoA. Ese vacío enzimático es lo que convierte al hígado en un exportador neto de cetonas en lugar de un consumidor — fabrica cuerpos cetónicos precisamente para que otros órganos, que sí expresan la SCOT, puedan usarlos. Es la misma lógica general que la relación del hígado con la glucosa en la gluconeogénesis: un órgano que produce un combustible para el resto del cuerpo en lugar de guardarlo para sí mismo."
+      "description_es": "Las mitocondrias hepáticas simplemente no expresan la SCOT (paso 2), así que sin importar cuánto acetoacetato se acumule ahí, no puede reactivarse localmente a acetoacetil-CoA. Ese vacío enzimático es lo que convierte al hígado en un exportador neto de cetonas en lugar de un consumidor — fabrica cuerpos cetónicos precisamente para que otros órganos, que sí expresan la SCOT, puedan usarlos. Es la misma lógica general que la relación del hígado con la glucosa en la gluconeogénesis: un órgano que produce un combustible para el resto del cuerpo en lugar de guardarlo para sí mismo."
     }
   ],
   "name_es": "Cetólisis",

@@ -71,12 +71,12 @@
       "nadh_change": 0,
       "fadh2_change": 0,
       "specialContent": "note",
-      "description": "Step 2 repeats again and again, working inward from every non-reducing end of the molecule at once — which is the entire point of all that branching from glycogenesis: many ends means many phosphorylase molecules working in parallel, releasing glucose fast when it's needed most. But phosphorylase stops on its own about four residues from an α-1,6 branch point, leaving behind a stubby structure called a limit dextrin. Getting past it needs a different enzyme.",
+      "description": "Step 1 repeats again and again, working inward from every non-reducing end of the molecule at once — which is the entire point of all that branching from glycogenesis: many ends means many phosphorylase molecules working in parallel, releasing glucose fast when it's needed most. But phosphorylase stops on its own about four residues from an α-1,6 branch point, leaving behind a stubby structure called a limit dextrin. Getting past it needs a different enzyme.",
       "substrates": [],
       "products": [],
       "name_es": "Recortando, una glucosa a la vez",
       "enzyme_es": "",
-      "description_es": "El paso 2 se repite una y otra vez, trabajando hacia adentro desde cada extremo no reductor de la molécula a la vez — que es todo el sentido de aquella ramificación de la glucogénesis: muchos extremos significan muchas moléculas de fosforilasa trabajando en paralelo, liberando glucosa rápidamente cuando más se necesita. Pero la fosforilasa se detiene por sí sola a unos cuatro residuos de un punto de ramificación α-1,6, dejando atrás una estructura truncada llamada dextrina límite. Superarla requiere una enzima distinta."
+      "description_es": "El paso 1 se repite una y otra vez, trabajando hacia adentro desde cada extremo no reductor de la molécula a la vez — que es todo el sentido de aquella ramificación de la glucogénesis: muchos extremos significan muchas moléculas de fosforilasa trabajando en paralelo, liberando glucosa rápidamente cuando más se necesita. Pero la fosforilasa se detiene por sí sola a unos cuatro residuos de un punto de ramificación α-1,6, dejando atrás una estructura truncada llamada dextrina límite. Superarla requiere una enzima distinta."
     },
     {
       "id": 4,

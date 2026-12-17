@@ -32,8 +32,8 @@
       "atp_change": -1,
       "nadh_change": 0,
       "fadh2_change": 0,
-      "description": "The committed, rate-limiting step of the whole pathway. This biotin-dependent enzyme carboxylates acetyl-CoA to malonyl-CoA, spending one ATP. ACC is switched on by citrate and insulin and switched off by palmitoyl-CoA and glucagon — the cell's way of only building fat when energy and precursors are already abundant.",
-      "description_es": "El paso comprometido y limitante de toda la vía. Esta enzima dependiente de biotina carboxila la acetil-CoA a malonil-CoA, gastando un ATP. La ACC se activa por citrato e insulina, y se inactiva por palmitoil-CoA y glucagón — la manera en que la célula solo construye grasa cuando la energía y los precursores ya son abundantes.",
+      "description": "The committed, rate-limiting step of the whole pathway. This biotin-dependent enzyme carboxylates acetyl-CoA to malonyl-CoA using bicarbonate (HCO₃⁻), spending one ATP. ACC is switched on by citrate and insulin and switched off by palmitoyl-CoA and glucagon — the cell's way of only building fat when energy and precursors are already abundant.",
+      "description_es": "El paso comprometido y limitante de toda la vía. Esta enzima dependiente de biotina carboxila la acetil-CoA a malonil-CoA usando bicarbonato (HCO₃⁻), gastando un ATP. La ACC se activa por citrato e insulina, y se inactiva por palmitoil-CoA y glucagón — la manera en que la célula solo construye grasa cuando la energía y los precursores ya son abundantes.",
       "substrates": [
         {
           "name": "Acetyl-CoA",
@@ -44,9 +44,9 @@
           "approximateCarbons": true
         },
         {
-          "name": "CO₂",
-          "name_es": "CO₂",
-          "smiles": "O=C=O",
+          "name": "Bicarbonate (HCO₃⁻)",
+          "name_es": "Bicarbonato (HCO₃⁻)",
+          "smiles": "OC(=O)[O-]",
           "carbons": 1
         }
       ],
@@ -180,6 +180,7 @@
       "atp_change": 0,
       "nadh_change": 0,
       "fadh2_change": 0,
+      "nadph_change": -1,
       "description": "The first of two reductions per round, and the reason fatty acid synthesis runs on **NADPH** rather than NADH: this cytosolic pathway needs a dedicated, strongly reducing electron pool, kept separate from the NADH used for catabolism. The ketone is reduced to a hydroxyl, forming the D-stereoisomer — the mirror image of the L-form seen in beta oxidation.",
       "description_es": "La primera de dos reducciones por vuelta, y la razón por la que la síntesis de ácidos grasos funciona con **NADPH** en lugar de NADH: esta vía citosólica necesita un depósito de electrones dedicado y fuertemente reductor, mantenido separado del NADH usado en el catabolismo. La cetona se reduce a un hidroxilo, formando el estereoisómero D — la imagen especular de la forma L vista en la beta oxidación.",
       "substrates": [
@@ -244,6 +245,7 @@
       "atp_change": 0,
       "nadh_change": 0,
       "fadh2_change": 0,
+      "nadph_change": -1,
       "description": "A second **NADPH** saturates the double bond, completing the round. The product, butyryl-ACP, is chemically identical to the shortened acyl-ACP that will start every subsequent round — just two carbons longer than where this round began.",
       "description_es": "Un segundo **NADPH** satura el doble enlace, completando la vuelta. El producto, butiril-ACP, es químicamente idéntico al acil-ACP acortado que iniciará cada vuelta siguiente — solo dos carbonos más largo que donde comenzó esta vuelta.",
       "substrates": [

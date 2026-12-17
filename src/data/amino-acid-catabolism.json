@@ -107,7 +107,7 @@
       "atp_change": 0,
       "nadh_change": 1,
       "fadh2_change": 0,
-      "description": "Unlike transamination, this step actually removes nitrogen from the amino acid pool rather than just passing it around. In the mitochondrial matrix, glutamate dehydrogenase oxidatively deaminates glutamate back to α-ketoglutarate, releasing free ammonia (NH₄⁺) and reducing NAD⁺ to NADH. That ammonia feeds straight into carbamoyl phosphate synthetase I, the first step of the urea cycle — and the α-ketoglutarate regenerated here is the same carrier that steps 2 and 3 used to accept nitrogen in the first place, so it can go right back to work.",
+      "description": "Unlike transamination, this step actually removes nitrogen from the amino acid pool rather than just passing it around. In the mitochondrial matrix, glutamate dehydrogenase oxidatively deaminates glutamate back to α-ketoglutarate, releasing free ammonia (NH₄⁺) and reducing NAD⁺ to NADH. That ammonia feeds straight into carbamoyl phosphate synthetase I, the first step of the urea cycle — and the α-ketoglutarate regenerated here is the same carrier that steps 1 and 2 used to accept nitrogen in the first place, so it can go right back to work.",
       "substrates": [
         {
           "name": "Glutamate",
@@ -124,14 +124,14 @@
           "name_es": "α-Cetoglutarato"
         },
         {
-          "name": "Ammonia (NH₃)",
-          "smiles": "N",
-          "name_es": "Amoniaco (NH₃)"
+          "name": "Ammonium (NH₄⁺)",
+          "smiles": "[NH4+]",
+          "name_es": "Amonio (NH₄⁺)"
         }
       ],
       "name_es": "Reacción de la glutamato deshidrogenasa",
       "enzyme_es": "Glutamato deshidrogenasa (GDH)",
-      "description_es": "A diferencia de la transaminación, este paso realmente elimina nitrógeno del fondo de aminoácidos en lugar de solo transferirlo. En la matriz mitocondrial, la glutamato deshidrogenasa desamina oxidativamente al glutamato de vuelta a α-cetoglutarato, liberando amoniaco libre (NH₄⁺) y reduciendo NAD⁺ a NADH. Ese amoniaco alimenta directamente a la carbamoil fosfato sintetasa I, el primer paso del ciclo de la urea — y el α-cetoglutarato regenerado aquí es el mismo transportador que los pasos 2 y 3 usaron para aceptar nitrógeno en primer lugar, así que puede volver directamente al trabajo."
+      "description_es": "A diferencia de la transaminación, este paso realmente elimina nitrógeno del fondo de aminoácidos en lugar de solo transferirlo. En la matriz mitocondrial, la glutamato deshidrogenasa desamina oxidativamente al glutamato de vuelta a α-cetoglutarato, liberando amoniaco libre (NH₄⁺) y reduciendo NAD⁺ a NADH. Ese amoniaco alimenta directamente a la carbamoil fosfato sintetasa I, el primer paso del ciclo de la urea — y el α-cetoglutarato regenerado aquí es el mismo transportador que los pasos 1 y 2 usaron para aceptar nitrógeno en primer lugar, así que puede volver directamente al trabajo."
     },
     {
       "id": 5,

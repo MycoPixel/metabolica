@@ -91,8 +91,8 @@
       "atp_change": -2,
       "nadh_change": 0,
       "fadh2_change": 0,
-      "description": "Gluconeogenesis begins here, inside the liver's mitochondria. This biotin-dependent enzyme bolts a CO₂ back onto pyruvate to remake oxaloacetate — the first of gluconeogenesis's three bypass reactions around glycolysis's irreversible steps. Each carboxylation costs one ATP, so **two** are spent making enough oxaloacetate for one glucose.",
-      "description_es": "La gluconeogénesis comienza aquí, dentro de la mitocondria del hígado. Esta enzima dependiente de biotina vuelve a fijar un CO₂ al piruvato para reconstruir oxaloacetato — la primera de las tres reacciones de bypass de la gluconeogénesis alrededor de los pasos irreversibles de la glucólisis. Cada carboxilación cuesta un ATP, así que se gastan **dos** para producir suficiente oxaloacetato para una glucosa.",
+      "description": "Gluconeogenesis begins here, inside the liver's mitochondria. This biotin-dependent enzyme bolts a carboxyl group (from bicarbonate, HCO₃⁻) back onto pyruvate to remake oxaloacetate — the first of gluconeogenesis's three bypass reactions around glycolysis's irreversible steps. Each carboxylation costs one ATP, so **two** are spent making enough oxaloacetate for one glucose.",
+      "description_es": "La gluconeogénesis comienza aquí, dentro de la mitocondria del hígado. Esta enzima dependiente de biotina vuelve a fijar un grupo carboxilo (a partir de bicarbonato, HCO₃⁻) al piruvato para reconstruir oxaloacetato — la primera de las tres reacciones de bypass de la gluconeogénesis alrededor de los pasos irreversibles de la glucólisis. Cada carboxilación cuesta un ATP, así que se gastan **dos** para producir suficiente oxaloacetato para una glucosa.",
       "substrates": [
         {
           "name": "Pyruvate",
@@ -102,9 +102,9 @@
           "multiplier": 2
         },
         {
-          "name": "CO₂",
-          "name_es": "CO₂",
-          "smiles": "O=C=O",
+          "name": "Bicarbonate (HCO₃⁻)",
+          "name_es": "Bicarbonato (HCO₃⁻)",
+          "smiles": "OC(=O)[O-]",
           "carbons": 1,
           "multiplier": 2
         }
@@ -147,7 +147,11 @@
           "carbons": 3,
           "multiplier": 2
         }
-      ]
+      ],
+      "atpBadgeOverride": {
+        "substrates": [{ "label": "GTP", "multiplier": 2 }],
+        "products": [{ "label": "GDP", "multiplier": 2 }]
+      }
     },
     {
       "id": 6,

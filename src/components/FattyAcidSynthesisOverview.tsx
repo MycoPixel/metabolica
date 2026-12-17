@@ -19,7 +19,7 @@ interface StepRow {
 
 const STEPS: Record<Lang, StepRow[]> = {
   en: [
-    { n: 1, enzyme: "Acetyl-CoA carboxylase (ACC)", from: "Acetyl-CoA + CO₂", to: "Malonyl-CoA", committed: true, note: "−1 ATP" },
+    { n: 1, enzyme: "Acetyl-CoA carboxylase (ACC)", from: "Acetyl-CoA + HCO₃⁻", to: "Malonyl-CoA", committed: true, note: "−1 ATP" },
     { n: 2, enzyme: "Acetyl-CoA-ACP transacylase", from: "Acetyl-CoA", to: "Acetyl-ACP", committed: false },
     { n: 3, enzyme: "Malonyl-CoA-ACP transacylase", from: "Malonyl-CoA", to: "Malonyl-ACP", committed: false },
     { n: 4, enzyme: "β-Ketoacyl-ACP synthase (KS)", from: "Acetyl-ACP + Malonyl-ACP", to: "Acetoacetyl-ACP + CO₂", committed: false },
@@ -29,7 +29,7 @@ const STEPS: Record<Lang, StepRow[]> = {
     { n: 8, enzyme: "Thioesterase (TE)", from: "Palmitoyl-ACP", to: "Palmitate", committed: false },
   ],
   es: [
-    { n: 1, enzyme: "Acetil-CoA carboxilasa (ACC)", from: "Acetil-CoA + CO₂", to: "Malonil-CoA", committed: true, note: "−1 ATP" },
+    { n: 1, enzyme: "Acetil-CoA carboxilasa (ACC)", from: "Acetil-CoA + HCO₃⁻", to: "Malonil-CoA", committed: true, note: "−1 ATP" },
     { n: 2, enzyme: "Acetil-CoA-ACP transacilasa", from: "Acetil-CoA", to: "Acetil-ACP", committed: false },
     { n: 3, enzyme: "Malonil-CoA-ACP transacilasa", from: "Malonil-CoA", to: "Malonil-ACP", committed: false },
     { n: 4, enzyme: "β-Cetoacil-ACP sintasa (KS)", from: "Acetil-ACP + Malonil-ACP", to: "Acetoacetil-ACP + CO₂", committed: false },

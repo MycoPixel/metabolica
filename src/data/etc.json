@@ -28,7 +28,7 @@
       "atp_change": 0,
       "nadh_change": -1,
       "fadh2_change": 0,
-      "description": "NADH delivered from glycolysis and the TCA cycle donates its electrons to Complex I, which passes them to ubiquinone and pumps **four** H⁺ into the intermembrane space — the first step in building the proton gradient that will drive ATP synthase.",
+      "description": "Mitochondrial NADH — from the TCA cycle, pyruvate dehydrogenase and β-oxidation — donates its electrons to Complex I, which passes them to ubiquinone and pumps **four** H⁺ into the intermembrane space — the first step in building the proton gradient that will drive ATP synthase. NADH made in the cytosol by glycolysis can't cross the inner membrane; its electrons get in through the malate–aspartate or glycerol-3-phosphate shuttles.",
       "substrates": [
         {
           "name": "Ubiquinone (Q)",
@@ -47,7 +47,7 @@
       ],
       "name_es": "Reacción del Complejo I",
       "enzyme_es": "NADH deshidrogenasa (Complejo I)",
-      "description_es": "El NADH proveniente de la glucólisis y del ciclo de Krebs dona sus electrones al Complejo I, que los transfiere a la ubiquinona y bombea **cuatro** H⁺ hacia el espacio intermembrana — el primer paso para construir el gradiente de protones que impulsará a la ATP sintasa."
+      "description_es": "El NADH mitocondrial — del ciclo de Krebs, la piruvato deshidrogenasa y la β-oxidación — dona sus electrones al Complejo I, que los transfiere a la ubiquinona y bombea **cuatro** H⁺ hacia el espacio intermembrana — el primer paso para construir el gradiente de protones que impulsará a la ATP sintasa. El NADH que la glucólisis produce en el citosol no puede cruzar la membrana interna; sus electrones entran mediante las lanzaderas malato-aspartato o glicerol-3-fosfato."
     },
     {
       "id": 3,

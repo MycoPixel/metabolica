@@ -27,19 +27,19 @@
       "atp_change": -2,
       "nadh_change": 0,
       "fadh2_change": 0,
-      "description": "Inside the mitochondrial matrix, free ammonia — mostly from amino acid breakdown — combines with CO₂ (as bicarbonate) to form carbamoyl phosphate. This is the cycle's committed, rate-limiting step, and it's expensive: it burns **two** ATP to drive the reaction forward.",
+      "description": "Inside the mitochondrial matrix, free ammonium (NH₄⁺) — mostly from amino acid breakdown — combines with bicarbonate (HCO₃⁻) to form carbamoyl phosphate, and the enzyme only works while its allosteric activator, N-acetylglutamate, is bound. This is the cycle's committed, rate-limiting step, and it's expensive: it burns **two** ATP to drive the reaction forward.",
       "substrates": [
         {
-          "name": "Ammonia (NH₃)",
-          "smiles": "N",
+          "name": "Ammonium (NH₄⁺)",
+          "smiles": "[NH4+]",
           "carbons": 0,
-          "name_es": "Amoníaco (NH₃)"
+          "name_es": "Amonio (NH₄⁺)"
         },
         {
-          "name": "CO₂",
-          "smiles": "O=C=O",
-          "carbons": 1,
-          "name_es": "CO₂"
+          "name": "Bicarbonate (HCO₃⁻)",
+          "name_es": "Bicarbonato (HCO₃⁻)",
+          "smiles": "OC(=O)[O-]",
+          "carbons": 1
         }
       ],
       "products": [
@@ -52,7 +52,7 @@
       ],
       "name_es": "Reacción de la carbamoil fosfato sintetasa I",
       "enzyme_es": "Carbamoil fosfato sintetasa I",
-      "description_es": "Dentro de la matriz mitocondrial, el amoníaco libre — proveniente mayormente de la degradación de aminoácidos — se combina con CO₂ (como bicarbonato) para formar carbamoil fosfato. Este es el paso comprometido y limitante de la velocidad del ciclo, y es costoso: consume **dos** ATP para impulsar la reacción."
+      "description_es": "Dentro de la matriz mitocondrial, el amonio libre (NH₄⁺) — proveniente mayormente de la degradación de aminoácidos — se combina con bicarbonato (HCO₃⁻) para formar carbamoil fosfato, y la enzima solo funciona mientras está unido su activador alostérico, el N-acetilglutamato. Este es el paso comprometido y limitante de la velocidad del ciclo, y es costoso: consume **dos** ATP para impulsar la reacción."
     },
     {
       "id": 3,
