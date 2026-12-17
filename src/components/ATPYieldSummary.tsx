@@ -61,8 +61,8 @@ const TOTAL_LABEL: Record<Lang, string> = {
 };
 
 const FOOTNOTE: Record<Lang, string> = {
-  en: 'Some textbooks cite ~30 instead of ~32: glycolysis\'s 2 NADH are made in the cytosol, and shuttling their electrons into the mitochondrion costs a bit of efficiency in some tissues. Either way, this is why NADH and FADH₂ can\'t share one flat "ATP per carrier" number.',
-  es: 'Algunos libros de texto citan ~30 en lugar de ~32: los 2 NADH de la glucólisis se producen en el citosol, y transportar sus electrones hacia la mitocondria cuesta algo de eficiencia en algunos tejidos. De cualquier forma, por eso el NADH y el FADH₂ no pueden compartir un único número fijo de "ATP por transportador".',
+  en: 'Textbooks differ here. ~32 assumes the 2 cytosolic NADH from glycolysis enter via the malate–aspartate shuttle (liver, heart), which preserves the full ~2.5 ATP per NADH. Through the glycerol-3-phosphate shuttle (skeletal muscle, brain) those electrons enter as FADH₂ instead (~1.5 ATP each), giving ~30. Older texts quote 36–38 because they used P/O ratios of 3 and 2; the revised ~2.5 and ~1.5 account for the proton cost of moving ADP, Pi and ATP across the inner membrane. Either way, this is why NADH and FADH₂ can\'t share one flat "ATP per carrier" number.',
+  es: 'Los libros difieren en esto. ~32 supone que los 2 NADH citosólicos de la glucólisis entran por la lanzadera malato-aspartato (hígado, corazón), que conserva los ~2.5 ATP por NADH. Con la lanzadera glicerol-3-fosfato (músculo esquelético, cerebro) esos electrones entran como FADH₂ (~1.5 ATP cada uno), y el total baja a ~30. Los textos antiguos citan 36–38 porque usaban relaciones P/O de 3 y 2; los valores revisados (~2.5 y ~1.5) incluyen el costo en protones de transportar ADP, Pi y ATP a través de la membrana interna. De cualquier forma, por eso el NADH y el FADH₂ no pueden compartir un único número fijo de "ATP por transportador".',
 };
 
 export default function ATPYieldSummary({ lang }: { lang: Lang }) {

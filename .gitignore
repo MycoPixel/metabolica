@@ -1,4 +1,8 @@
 node_modules/
 dist/
+dev-dist/
 .env
 *.tsbuildinfo
+# tsc -b used to emit these next to vite.config.ts; Vite would load the .js and ignore the .ts
+vite.config.js
+vite.config.d.ts

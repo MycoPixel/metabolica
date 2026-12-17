@@ -239,7 +239,8 @@
           "name": "3-Phosphoglycerate",
           "smiles": "OC(=O)C(O)COP(=O)(O)O",
           "carbons": 3,
-          "name_es": "3-Fosfoglicerato"
+          "name_es": "3-Fosfoglicerato",
+          "multiplier": 2
         }
       ],
       "products": [
@@ -247,7 +248,8 @@
           "name": "2-Phosphoglycerate",
           "smiles": "OC(=O)C(OP(=O)(O)O)CO",
           "carbons": 3,
-          "name_es": "2-Fosfoglicerato"
+          "name_es": "2-Fosfoglicerato",
+          "multiplier": 2
         }
       ],
       "name_es": "Fosfoglicerato mutasa",
@@ -267,7 +269,8 @@
           "name": "2-Phosphoglycerate",
           "smiles": "OC(=O)C(OP(=O)(O)O)CO",
           "carbons": 3,
-          "name_es": "2-Fosfoglicerato"
+          "name_es": "2-Fosfoglicerato",
+          "multiplier": 2
         }
       ],
       "products": [
@@ -275,7 +278,8 @@
           "name": "Phosphoenolpyruvate",
           "smiles": "OC(=O)C(=C)OP(=O)(O)O",
           "carbons": 3,
-          "name_es": "Fosfoenolpiruvato"
+          "name_es": "Fosfoenolpiruvato",
+          "multiplier": 2
         }
       ],
       "name_es": "Enolasa",

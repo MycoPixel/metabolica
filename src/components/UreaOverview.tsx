@@ -15,14 +15,14 @@ interface StepRow {
 
 const STEPS: Record<Lang, StepRow[]> = {
   en: [
-    { n: 1, enzyme: "Carbamoyl phosphate synthetase I", from: "NH₃ + CO₂", to: "Carbamoyl phosphate", committed: true, atp: -2 },
+    { n: 1, enzyme: "Carbamoyl phosphate synthetase I", from: "NH₄⁺ + HCO₃⁻", to: "Carbamoyl phosphate", committed: true, atp: -2 },
     { n: 2, enzyme: "Ornithine transcarbamylase", from: "Carbamoyl-P + Ornithine", to: "Citrulline", committed: false, atp: 0 },
     { n: 3, enzyme: "Argininosuccinate synthetase", from: "Citrulline + Aspartate", to: "Argininosuccinate", committed: false, atp: -2 },
     { n: 4, enzyme: "Argininosuccinate lyase", from: "Argininosuccinate", to: "Arginine + Fumarate", committed: false, atp: 0 },
     { n: 5, enzyme: "Arginase", from: "Arginine", to: "Urea + Ornithine", committed: false, atp: 0 },
   ],
   es: [
-    { n: 1, enzyme: "Carbamoil fosfato sintetasa I", from: "NH₃ + CO₂", to: "Carbamoil fosfato", committed: true, atp: -2 },
+    { n: 1, enzyme: "Carbamoil fosfato sintetasa I", from: "NH₄⁺ + HCO₃⁻", to: "Carbamoil fosfato", committed: true, atp: -2 },
     { n: 2, enzyme: "Ornitina transcarbamilasa", from: "Carbamoil-P + Ornitina", to: "Citrulina", committed: false, atp: 0 },
     { n: 3, enzyme: "Argininosuccinato sintetasa", from: "Citrulina + Aspartato", to: "Argininosuccinato", committed: false, atp: -2 },
     { n: 4, enzyme: "Argininosuccinato liasa", from: "Argininosuccinato", to: "Arginina + Fumarato", committed: false, atp: 0 },

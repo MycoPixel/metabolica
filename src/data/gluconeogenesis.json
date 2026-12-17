@@ -31,8 +31,8 @@
       "atp_change": -2,
       "nadh_change": 0,
       "fadh2_change": 0,
-      "description": "Gluconeogenesis begins inside the mitochondrion. This biotin-dependent enzyme carboxylates pyruvate to oxaloacetate — the first of three bypass reactions that route around glycolysis's irreversible steps. Each carboxylation costs one ATP, so **two** are spent making enough oxaloacetate for one glucose.",
-      "description_es": "La gluconeogénesis comienza dentro de la mitocondria. Esta enzima dependiente de biotina carboxila el piruvato a oxaloacetato — la primera de tres reacciones de bypass que evitan los pasos irreversibles de la glucólisis. Cada carboxilación cuesta un ATP, así que se gastan **dos** para producir suficiente oxaloacetato para una glucosa.",
+      "description": "Gluconeogenesis begins inside the mitochondrion. This biotin-dependent enzyme carboxylates pyruvate to oxaloacetate using bicarbonate (HCO₃⁻) as the carbon source, and is allosterically activated by acetyl-CoA — the first of three bypass reactions that route around glycolysis's irreversible steps. Each carboxylation costs one ATP, so **two** are spent making enough oxaloacetate for one glucose.",
+      "description_es": "La gluconeogénesis comienza dentro de la mitocondria. Esta enzima dependiente de biotina carboxila el piruvato a oxaloacetato usando bicarbonato (HCO₃⁻) como fuente de carbono, y se activa alostéricamente por acetil-CoA — la primera de tres reacciones de bypass que evitan los pasos irreversibles de la glucólisis. Cada carboxilación cuesta un ATP, así que se gastan **dos** para producir suficiente oxaloacetato para una glucosa.",
       "substrates": [
         {
           "name": "Pyruvate",
@@ -42,9 +42,9 @@
           "multiplier": 2
         },
         {
-          "name": "CO₂",
-          "name_es": "CO₂",
-          "smiles": "O=C=O",
+          "name": "Bicarbonate (HCO₃⁻)",
+          "name_es": "Bicarbonato (HCO₃⁻)",
+          "smiles": "OC(=O)[O-]",
           "carbons": 1,
           "multiplier": 2
         }
@@ -87,7 +87,11 @@
           "carbons": 3,
           "multiplier": 2
         }
-      ]
+      ],
+      "atpBadgeOverride": {
+        "substrates": [{ "label": "GTP", "multiplier": 2 }],
+        "products": [{ "label": "GDP", "multiplier": 2 }]
+      }
     },
     {
       "id": 4,
