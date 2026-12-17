@@ -46,8 +46,27 @@ function productLabel(s: PathwayStep, lang: "en" | "es") {
   return s.products.map((m) => lMoleculeName(m, lang)).join(" + ");
 }
 
+// Fisher–Yates: unlike sort(() => Math.random() - 0.5), every ordering is
+// equally likely.
+function shuffle<T>(items: readonly T[]): T[] {
+  const a = [...items];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
 export default function PathwayExplorer({ pathway, isDark }: { pathway: Pathway; isDark: boolean }) {
-  const steps = pathway.steps ?? [];
+  const steps = useMemo(() => pathway.steps ?? [], [pathway.steps]);
+  // Reaction numbering: only real reaction steps get a number, so "step 3" in a
+  // description or overview table matches the number shown in the list.
+  // Overview / note / diagram / summary cards stay unnumbered.
+  const reactionNumbers = useMemo(() => {
+    let n = 0;
+    return steps.map((s) => (s.specialContent ? null : ++n));
+  }, [steps]);
+  const reactionTotal = reactionNumbers.filter((n) => n !== null).length;
   const stepIndex = useAppStore((s) => s.stepIndex);
   const quizMode = useAppStore((s) => s.quizMode);
   const revealed = useAppStore((s) => s.revealed);
@@ -97,14 +116,26 @@ export default function PathwayExplorer({ pathway, isDark }: { pathway: Pathway;
   // guessed as one combined answer.
   const productOptions = useMemo(() => {
     if (!step || step.products.length === 0) return [];
-    const distractors = steps
-      .filter((s) => !s.specialContent && s.id !== step.id && s.products.length > 0)
-      .sort(() => Math.random() - 0.5)
+    // Distractors must have a label different from the correct answer (and
+    // from each other) — several pathways reuse the same product in more
+    // than one step (e.g. G3P in glycolysis), which would otherwise produce
+    // two identical-looking options.
+    const seen = new Set([productLabel(step, lang)]);
+    const distractors = shuffle(
+      steps.filter((s) => !s.specialContent && s.id !== step.id && s.products.length > 0)
+    )
+      .filter((s) => {
+        const label = productLabel(s, lang);
+        if (seen.has(label)) return false;
+        seen.add(label);
+        return true;
+      })
       .slice(0, 2);
-    const options = [step, ...distractors];
-    return options
-      .sort(() => Math.random() - 0.5)
-      .map((s) => ({ key: s.id, correct: s.id === step.id, label: productLabel(s, lang) }));
+    return shuffle([step, ...distractors]).map((s) => ({
+      key: s.id,
+      correct: s.id === step.id,
+      label: productLabel(s, lang),
+    }));
   }, [step, steps, lang]);
 
   if (!step) return null;
@@ -134,7 +165,7 @@ export default function PathwayExplorer({ pathway, isDark }: { pathway: Pathway;
               }`}
             >
               <span className="font-mono text-[0.68rem] mr-1.5 text-substrate dark:text-substrate-dark">
-                {String(i + 1).padStart(2, "0")}
+                {reactionNumbers[i] !== null ? String(reactionNumbers[i]).padStart(2, "0") : "··"}
               </span>
               <span className="block leading-snug">{lStepName(s, lang)}</span>
             </button>
@@ -154,7 +185,9 @@ export default function PathwayExplorer({ pathway, isDark }: { pathway: Pathway;
             />
           </div>
           <span className="font-mono text-xs text-parchment-soft dark:text-chalkboard-soft">
-            {t(lang, "step")} {stepIndex + 1}/{steps.length}
+            {reactionNumbers[stepIndex] !== null
+              ? `${t(lang, "step")} ${reactionNumbers[stepIndex]}/${reactionTotal}`
+              : ""}
           </span>
         </div>
 
