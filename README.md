@@ -53,8 +53,10 @@ npm run dev
 Then open the printed local URL (typically `http://localhost:5173`).
 
 ```bash
-npm run build     # type-check + production build to /dist
-npm run preview   # preview the production build locally
+npm run build          # type-check + production build to /dist
+npm run preview        # preview the production build locally
+npm run validate:data  # structural checks on src/data (see "Data checks")
+npm run check          # validate:data + lint + build — what CI runs
 ```
 
 ## Project structure
@@ -106,7 +108,21 @@ src/
   App.tsx
   main.tsx
   index.css
+scripts/
+  validate-data.mjs        # structural checks for src/data, run by CI
+.github/workflows/ci.yml   # npm ci → validate:data → lint → build
 ```
+
+`dev-dist/` (the service worker `vite-plugin-pwa` generates in dev mode) and `vite.config.js` / `vite.config.d.ts` are generated files and are git-ignored; don't commit them. (If a stray `vite.config.js` sits next to `vite.config.ts`, Vite loads the `.js` and silently ignores the `.ts` — including the PWA plugin.)
+
+## Step numbering
+
+Two different numbers exist, on purpose:
+
+- **Step `id`** (in the JSON, and what `RegulationFact.stepIds` refers to) — unique per pathway and *includes* the overview/note/diagram cards, so in most pathways the first reaction has id 2.
+- **Reaction number** — what students see in the step list, in the "Step n/N" counter, and what descriptions and overview tables mean by "step 3". Only real reaction steps are numbered (the overview, note, diagram and summary cards show `··`), so the first reaction is always 1.
+
+When writing a description that refers to another step, use the reaction number. This matches the `n` column in every `*Overview.tsx` table.
 
 ## Molecular structures
 
@@ -149,11 +165,27 @@ The whole point of the data-driven architecture: adding a new pathway takes a fe
 
    Each entry in `substrates`/`products` needs a `name` and a `smiles` string; add an optional `multiplier` (e.g. `2`) for species that appear more than once per turn of the pathway, and an optional `nadph_change` on a step if it produces/consumes NADPH.
 
+   Species should be the form that actually reacts at physiological pH: bicarbonate (`OC(=O)[O-]`) rather than CO₂ for carboxylases (pyruvate carboxylase, ACC, CPS-I), ammonium (`[NH4+]`) rather than NH₃. Where a step spends or makes GTP (PEPCK, succinyl-CoA synthetase) or cleaves ATP to AMP + PPi, set `atpBadgeOverride` so the badges show the real nucleotide; `atp_change` keeps the ATP-equivalent count for the running tally. Reductions that use NADPH (fatty acid synthesis) should set `nadph_change: -1` so the NADPH → NADP⁺ badges appear, even when the pathway hides the energy tracker.
+
 2. In `src/data/pathways.ts`, import the new JSON file and add it to `PATHWAYS`, setting `"active": true`.
 
 3. (Optional, but used by every pathway so far) Add a `"<pathwayId>Overview"` value to the `specialContent` union in `src/types/pathway.ts`, build a `<PathwayName>Overview.tsx` component (copy `GlycolysisOverview.tsx` or `PentosePhosphateOverview.tsx` as a starting point), lazy-import it in `PathwayExplorer.tsx`, and add a matching branch to the `specialContent` switch there. Reference it from the first step of your pathway's JSON with `"specialContent": "<pathwayId>Overview"`.
 
+4. Run `npm run validate:data` (see below) before committing.
+
 `Home.tsx` and `PathwayExplorer.tsx` pick up new pathways automatically — the home screen renders a card for it, and clicking through opens the same step-by-step / quiz-mode / energy-tracker experience already built for every other pathway.
+
+## Data checks
+
+`npm run validate:data` (also run by CI) reads every file in `src/data` and fails on:
+
+- invalid JSON, duplicate pathway or step ids, a pathway JSON that isn't registered in `pathways.ts`;
+- a reaction step with no enzyme, substrates/products, SMILES, or Spanish translation (`name_es`, `enzyme_es`, `description_es`), or a `description_es` identical to the English text;
+- non-integer `atp_change` outside oxidative phosphorylation, and malformed `atpBadgeOverride`;
+- a `RegulationFact` whose `pathwayId` doesn't exist or whose `stepIds` point at a missing step or a non-reaction card;
+- a molecule whose `multiplier` changes between two consecutive steps without being listed in `MULTIPLIER_CHANGE_OK` (e.g. 3-phosphoglycerate being ×2 in one step and ×1 in the next).
+
+What it does **not** check is the biochemistry itself: atom/charge balance, correct cofactor, thermodynamics, enzyme names. Those still need review by someone who knows the pathway; the SMILES are parseable with RDKit, so an atom-balance check is a natural next step.
 
 ## Search
 
@@ -174,7 +206,7 @@ Each fact links back to its actual pathway (by `pathwayId`, matching a `Pathway.
 
 To add a new regulation fact: add an entry to the `REGULATION_FACTS` array in `src/data/regulation.ts` — no component changes needed, same data-driven shape as the rest of the app.
 
-**In-context chips.** A `RegulationFact` can optionally carry `stepIds` — the id(s) of the specific step(s) in that pathway's own JSON it attaches to (e.g. PFK-1's facts point at glycolysis step 4). Wherever a fact has `stepIds`, `PathwayExplorer.tsx` shows a small "Regulation:" chip row right under that step's enzyme name (`RegulationChips.tsx`) — tapping a chip expands its one-sentence mechanism inline, with a link back to the full RegulationScreen. Facts describing an overall/composite flux rather than one exact modeled reaction (e.g. "muscle proteolysis" in amino acid catabolism) simply omit `stepIds` — they still show up in the full cross-pathway screen, just without an in-context chip anywhere.
+**In-context chips.** A `RegulationFact` can optionally carry `stepIds` — the id(s) of the specific step(s) in that pathway's own JSON it attaches to (e.g. PFK-1's facts point at glycolysis step id 4, which is reaction 3 — see [Step numbering](#step-numbering)). Wherever a fact has `stepIds`, `PathwayExplorer.tsx` shows a small "Regulation:" chip row right under that step's enzyme name (`RegulationChips.tsx`) — tapping a chip expands its one-sentence mechanism inline, with a link back to the full RegulationScreen. Facts describing an overall/composite flux rather than one exact modeled reaction (e.g. "muscle proteolysis" in amino acid catabolism) simply omit `stepIds` — they still show up in the full cross-pathway screen, just without an in-context chip anywhere.
 
 ## PWA (installable, offline-capable)
 
