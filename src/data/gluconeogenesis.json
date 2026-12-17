@@ -57,6 +57,15 @@
           "carbons": 4,
           "multiplier": 2
         }
+      ],
+      "ec": "6.4.1.1",
+      "compartment": "matrix",
+      "clinical": "Pyruvate carboxylase deficiency: lactic acidosis and hypoglycaemia; biotin / biotinidase deficiency impairs it secondarily.",
+      "clinical_es": "Déficit de piruvato carboxilasa: acidosis láctica e hipoglucemia; el déficit de biotina / biotinidasa lo afecta de forma secundaria.",
+      "refs": [
+        "lehninger-8e-14",
+        "lehninger-8e-23",
+        "ommbid"
       ]
     },
     {
@@ -89,9 +98,28 @@
         }
       ],
       "atpBadgeOverride": {
-        "substrates": [{ "label": "GTP", "multiplier": 2 }],
-        "products": [{ "label": "GDP", "multiplier": 2 }]
-      }
+        "substrates": [
+          {
+            "label": "GTP",
+            "multiplier": 2
+          }
+        ],
+        "products": [
+          {
+            "label": "GDP",
+            "multiplier": 2
+          }
+        ]
+      },
+      "ec": "4.1.1.32",
+      "compartment": "cytosol",
+      "clinical": "Cytosolic PEPCK (PCK1) deficiency: fasting hypoglycaemia, lactic acidosis and hepatic steatosis. Mitochondrial (PCK2) and cytosolic isoforms both exist in human liver.",
+      "clinical_es": "Déficit de PEPCK citosólica (PCK1): hipoglucemia en ayuno, acidosis láctica y esteatosis hepática. En el hígado humano existen la isoforma mitocondrial (PCK2) y la citosólica.",
+      "refs": [
+        "lehninger-8e-14",
+        "lehninger-8e-23",
+        "ommbid"
+      ]
     },
     {
       "id": 4,
@@ -121,7 +149,11 @@
           "carbons": 3,
           "multiplier": 2
         }
-      ]
+      ],
+      "ec": "4.2.1.11",
+      "compartment": "cytosol",
+      "dG0prime": -7.5,
+      "dG_source": "Lehninger 8e, Ch. 14"
     },
     {
       "id": 5,
@@ -151,7 +183,11 @@
           "carbons": 3,
           "multiplier": 2
         }
-      ]
+      ],
+      "ec": "5.4.2.11",
+      "compartment": "cytosol",
+      "dG0prime": -4.4,
+      "dG_source": "Lehninger 8e, Ch. 14"
     },
     {
       "id": 6,
@@ -181,7 +217,11 @@
           "carbons": 3,
           "multiplier": 2
         }
-      ]
+      ],
+      "ec": "2.7.2.3",
+      "compartment": "cytosol",
+      "dG0prime": 18.8,
+      "dG_source": "Lehninger 8e, Ch. 14"
     },
     {
       "id": 7,
@@ -211,7 +251,11 @@
           "carbons": 3,
           "multiplier": 2
         }
-      ]
+      ],
+      "ec": "1.2.1.12",
+      "compartment": "cytosol",
+      "dG0prime": -6.3,
+      "dG_source": "Lehninger 8e, Ch. 14"
     },
     {
       "id": 8,
@@ -239,7 +283,11 @@
           "smiles": "O=P(O)(O)OCC(=O)CO",
           "carbons": 3
         }
-      ]
+      ],
+      "ec": "5.3.1.1",
+      "compartment": "cytosol",
+      "dG0prime": -7.5,
+      "dG_source": "Lehninger 8e, Ch. 14"
     },
     {
       "id": 9,
@@ -273,7 +321,11 @@
           "smiles": "O=P(O)(O)OCC1(O)C(O)C(O)C(COP(=O)(O)O)O1",
           "carbons": 6
         }
-      ]
+      ],
+      "ec": "4.1.2.13",
+      "compartment": "cytosol",
+      "dG0prime": -23.8,
+      "dG_source": "Lehninger 8e, Ch. 14"
     },
     {
       "id": 10,
@@ -301,6 +353,17 @@
           "smiles": "OCC1(O)C(O)C(O)C(COP(=O)(O)O)O1",
           "carbons": 6
         }
+      ],
+      "ec": "3.1.3.11",
+      "compartment": "cytosol",
+      "dG0prime": -16.3,
+      "dG_source": "Lehninger 8e, Ch. 14",
+      "clinical": "Fructose-1,6-bisphosphatase deficiency: fasting hypoglycaemia with lactic acidosis, because gluconeogenesis is blocked.",
+      "clinical_es": "Déficit de fructosa-1,6-bisfosfatasa: hipoglucemia en ayuno con acidosis láctica, porque la gluconeogénesis queda bloqueada.",
+      "refs": [
+        "lehninger-8e-14",
+        "lehninger-8e-23",
+        "ommbid"
       ]
     },
     {
@@ -329,7 +392,11 @@
           "smiles": "OC1C(O)C(O)C(O)C(COP(=O)(O)O)O1",
           "carbons": 6
         }
-      ]
+      ],
+      "ec": "5.3.1.9",
+      "compartment": "cytosol",
+      "dG0prime": -1.7,
+      "dG_source": "Lehninger 8e, Ch. 14"
     },
     {
       "id": 12,
@@ -357,7 +424,22 @@
           "smiles": "OC1C(O)C(O)C(O)C(CO)O1",
           "carbons": 6
         }
+      ],
+      "ec": "3.1.3.9",
+      "compartment": "er_lumen",
+      "dG0prime": -13.8,
+      "dG_source": "Lehninger 8e, Ch. 14",
+      "clinical": "Glucose-6-phosphatase (G6PC) deficiency is glycogen storage disease Ia (von Gierke): severe fasting hypoglycaemia, hepatomegaly, lactic acidosis, hyperuricaemia, hyperlipidaemia. Type Ib is the G6P transporter (SLC37A4).",
+      "clinical_es": "El déficit de glucosa-6-fosfatasa (G6PC) es la glucogenosis Ia (von Gierke): hipoglucemia grave en ayuno, hepatomegalia, acidosis láctica, hiperuricemia e hiperlipidemia. El tipo Ib es el transportador de G6P (SLC37A4).",
+      "refs": [
+        "lehninger-8e-14",
+        "lehninger-8e-23",
+        "ommbid"
       ]
     }
+  ],
+  "refs": [
+    "lehninger-8e-14",
+    "lehninger-8e-23"
   ]
 }

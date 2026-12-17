@@ -24,3 +24,7 @@ export function lDescription(s: PathwayStep, lang: Lang): string {
 export function lMoleculeName(m: Molecule, lang: Lang): string {
   return (lang === "es" && m.name_es) || m.name;
 }
+
+export function lClinical(s: PathwayStep, lang: Lang): string | undefined {
+  return (lang === "es" && s.clinical_es) || s.clinical;
+}

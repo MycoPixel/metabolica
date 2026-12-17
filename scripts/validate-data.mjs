@@ -32,6 +32,14 @@ const MULTIPLIER_CHANGE_OK = new Set([
   "gluconeogenesis:8:Glyceraldehyde-3-phosphate", // only one of the two G3P is isomerised to DHAP
 ]);
 
+// Allowed compartments and reference keys are read from the TS sources so the
+// validator can't drift from what the UI knows about.
+const compartmentSrc = readFileSync(join(root, "src", "lib", "compartments.ts"), "utf8");
+const COMPARTMENTS = new Set([...compartmentSrc.matchAll(/^\s{2}(\w+):\s*\{\s*en:/gm)].map((m) => m[1]));
+const referenceSrc = readFileSync(join(dataDir, "references.ts"), "utf8");
+const REFERENCE_KEYS = new Set([...referenceSrc.matchAll(/^\s{2}"?([\w-]+)"?:\s*\{/gm)].map((m) => m[1]));
+const EC_RE = /^\d{1,2}\.\d{1,2}\.\d{1,2}\.(\d{1,3}|-)$/;
+
 const files = readdirSync(dataDir).filter((f) => f.endsWith(".json")).sort();
 const pathways = new Map();
 for (const f of files) {
@@ -63,6 +71,7 @@ for (const [file, p] of pathways) {
     err(file, "no steps");
     continue;
   }
+  for (const r of p.refs ?? []) if (!REFERENCE_KEYS.has(r)) err(file, `unknown reference key "${r}"`);
   const ids = new Set();
   let prev = null; // previous reaction step
   for (const s of p.steps) {
@@ -91,6 +100,24 @@ for (const [file, p] of pathways) {
         if (m.multiplier !== undefined && (!Number.isInteger(m.multiplier) || m.multiplier < 1)) err(at(s), `${side}: "${m.name}" has an invalid multiplier`);
       }
     }
+    // traceability and context fields
+    if (s.transport) {
+      if (s.ec !== undefined) err(at(s), "transport steps carry no EC number");
+    } else if (s.ec === undefined) {
+      err(at(s), "missing EC number (\"ec\")");
+    }
+    for (const ec of s.ec === undefined ? [] : [].concat(s.ec)) if (!EC_RE.test(ec)) err(at(s), `malformed EC number "${ec}"`);
+    if (!s.compartment) err(at(s), 'missing "compartment"');
+    else if (!COMPARTMENTS.has(s.compartment)) err(at(s), `unknown compartment "${s.compartment}"`);
+    if (Boolean(s.clinical) !== Boolean(s.clinical_es)) err(at(s), "clinical and clinical_es must come as a pair");
+    if (s.clinical && s.clinical === s.clinical_es) err(at(s), "clinical_es is identical to clinical (untranslated?)");
+    for (const k of ["dG0prime", "dG_cell"]) {
+      if (s[k] !== undefined && (typeof s[k] !== "number" || Math.abs(s[k]) > 120)) err(at(s), `"${k}" must be a number in kJ/mol (|x| ≤ 120)`);
+    }
+    if ((s.dG0prime !== undefined || s.dG_cell !== undefined) && !s.dG_source) err(at(s), "ΔG value without a dG_source");
+    if (s.dG_source && s.dG0prime === undefined && s.dG_cell === undefined) err(at(s), "dG_source without any ΔG value");
+    for (const r of s.refs ?? []) if (!REFERENCE_KEYS.has(r)) err(at(s), `unknown reference key "${r}"`);
+    if (!s.refs && !(p.refs && p.refs.length)) warn(at(s), "no refs on the step or the pathway");
     if (!Number.isInteger(s.atp_change) && !FRACTIONAL_ATP_OK.has(p.id)) err(at(s), `fractional atp_change (${s.atp_change})`);
     if (s.atpBadgeOverride) {
       if (s.atp_change === 0) err(at(s), "atpBadgeOverride on a step with atp_change 0");

@@ -47,7 +47,15 @@
       ],
       "name_es": "Reacción del Complejo I",
       "enzyme_es": "NADH deshidrogenasa (Complejo I)",
-      "description_es": "El NADH mitocondrial — del ciclo de Krebs, la piruvato deshidrogenasa y la β-oxidación — dona sus electrones al Complejo I, que los transfiere a la ubiquinona y bombea **cuatro** H⁺ hacia el espacio intermembrana — el primer paso para construir el gradiente de protones que impulsará a la ATP sintasa. El NADH que la glucólisis produce en el citosol no puede cruzar la membrana interna; sus electrones entran mediante las lanzaderas malato-aspartato o glicerol-3-fosfato."
+      "description_es": "El NADH mitocondrial — del ciclo de Krebs, la piruvato deshidrogenasa y la β-oxidación — dona sus electrones al Complejo I, que los transfiere a la ubiquinona y bombea **cuatro** H⁺ hacia el espacio intermembrana — el primer paso para construir el gradiente de protones que impulsará a la ATP sintasa. El NADH que la glucólisis produce en el citosol no puede cruzar la membrana interna; sus electrones entran mediante las lanzaderas malato-aspartato o glicerol-3-fosfato.",
+      "ec": "7.1.1.2",
+      "compartment": "inner_membrane",
+      "clinical": "Rotenone and amobarbital block electron transfer to ubiquinone. Complex I defects (e.g. MT-ND genes) cause Leber hereditary optic neuropathy and Leigh syndrome; metformin is a mild complex I inhibitor.",
+      "clinical_es": "La rotenona y el amobarbital bloquean el paso de electrones a la ubiquinona. Los defectos del complejo I (p. ej. genes MT-ND) causan la neuropatía óptica hereditaria de Leber y el síndrome de Leigh; la metformina es un inhibidor leve del complejo I.",
+      "refs": [
+        "lehninger-8e-19",
+        "ommbid"
+      ]
     },
     {
       "id": 3,
@@ -75,7 +83,15 @@
       ],
       "name_es": "Reacción del Complejo II",
       "enzyme_es": "Succinato deshidrogenasa (Complejo II)",
-      "description_es": "Esta es la misma enzima unida a la membrana que oxidó el succinato en el ciclo de Krebs. También transfiere esos electrones a la ubiquinona, pero el Complejo II **no bombea protones** en absoluto — la razón por la que cada FADH₂ rinde menos ATP que cada NADH."
+      "description_es": "Esta es la misma enzima unida a la membrana que oxidó el succinato en el ciclo de Krebs. También transfiere esos electrones a la ubiquinona, pero el Complejo II **no bombea protones** en absoluto — la razón por la que cada FADH₂ rinde menos ATP que cada NADH.",
+      "ec": "1.3.5.1",
+      "compartment": "inner_membrane",
+      "clinical": "Same enzyme as TCA's succinate dehydrogenase. It pumps no protons, which is why FADH₂ yields less ATP than NADH. Inhibited by malonate and carboxin.",
+      "clinical_es": "Es la misma enzima que la succinato deshidrogenasa del ciclo de Krebs. No bombea protones, por eso el FADH₂ rinde menos ATP que el NADH. La inhiben el malonato y la carboxina.",
+      "refs": [
+        "lehninger-8e-19",
+        "ommbid"
+      ]
     },
     {
       "id": 4,
@@ -103,7 +119,15 @@
       ],
       "name_es": "Reacción del Complejo III",
       "enzyme_es": "Complejo citocromo bc₁ (Complejo III)",
-      "description_es": "El ubiquinol se reoxida de nuevo a ubiquinona a través del ciclo Q, entregando sus electrones de uno en uno al citocromo c — una pequeña proteína hemo que los transporta — mientras bombea **cuatro más** H⁺ a través de la membrana."
+      "description_es": "El ubiquinol se reoxida de nuevo a ubiquinona a través del ciclo Q, entregando sus electrones de uno en uno al citocromo c — una pequeña proteína hemo que los transporta — mientras bombea **cuatro más** H⁺ a través de la membrana.",
+      "ec": "7.1.1.8",
+      "compartment": "inner_membrane",
+      "clinical": "Antimycin A blocks the Qi site. Atovaquone (antimalarial) selectively inhibits the parasite's cytochrome bc₁.",
+      "clinical_es": "La antimicina A bloquea el sitio Qi. La atovacuona (antipalúdico) inhibe de forma selectiva el citocromo bc₁ del parásito.",
+      "refs": [
+        "lehninger-8e-19",
+        "ommbid"
+      ]
     },
     {
       "id": 5,
@@ -130,7 +154,15 @@
       ],
       "name_es": "Reacción del Complejo IV",
       "enzyme_es": "Citocromo c oxidasa (Complejo IV)",
-      "description_es": "El citocromo c entrega sus electrones al aceptor final de la cadena: el oxígeno molecular, reducido a agua. Esta es la reacción que hace que el oxígeno sea esencial para la vida aeróbica. El Complejo IV bombea **dos más** H⁺ a través de la membrana, completando el gradiente."
+      "description_es": "El citocromo c entrega sus electrones al aceptor final de la cadena: el oxígeno molecular, reducido a agua. Esta es la reacción que hace que el oxígeno sea esencial para la vida aeróbica. El Complejo IV bombea **dos más** H⁺ a través de la membrana, completando el gradiente.",
+      "ec": "7.1.1.9",
+      "compartment": "inner_membrane",
+      "clinical": "Cyanide, azide and carbon monoxide bind the haem a₃–Cu_B site and stop all respiration. Cytochrome c oxidase deficiency is a cause of Leigh syndrome.",
+      "clinical_es": "El cianuro, la azida y el monóxido de carbono se unen al sitio hemo a₃–Cu_B y detienen toda la respiración. El déficit de citocromo c oxidasa es causa de síndrome de Leigh.",
+      "refs": [
+        "lehninger-8e-19",
+        "ommbid"
+      ]
     },
     {
       "id": 6,
@@ -156,7 +188,15 @@
       ],
       "name_es": "Reacción de la ATP sintasa",
       "enzyme_es": "ATP sintasa (Complejo V)",
-      "description_es": "Los protones regresan a favor de su gradiente a través del rotor de la ATP sintasa, y ese giro mecánico impulsa la unión de ADP + Pi para formar ATP — la quimiósmosis, el proceso que propuso Peter Mitchell y por el cual ganó después el Premio Nobel. Los electrones de cada NADH rinden así aproximadamente 2.5 ATP; como el FADH₂ se salta el bombeo de protones del Complejo I, rinde solo alrededor de 1.5."
+      "description_es": "Los protones regresan a favor de su gradiente a través del rotor de la ATP sintasa, y ese giro mecánico impulsa la unión de ADP + Pi para formar ATP — la quimiósmosis, el proceso que propuso Peter Mitchell y por el cual ganó después el Premio Nobel. Los electrones de cada NADH rinden así aproximadamente 2.5 ATP; como el FADH₂ se salta el bombeo de protones del Complejo I, rinde solo alrededor de 1.5.",
+      "ec": "7.1.2.2",
+      "compartment": "inner_membrane",
+      "clinical": "Oligomycin blocks the F₀ proton channel. Uncouplers (2,4-dinitrophenol, or UCP1 in brown fat) dissipate the gradient: oxygen use rises, ATP synthesis falls, heat is released. MT-ATP6 variants cause NARP / Leigh syndrome.",
+      "clinical_es": "La oligomicina bloquea el canal de protones F₀. Los desacoplantes (2,4-dinitrofenol, o UCP1 en grasa parda) disipan el gradiente: sube el consumo de O₂, baja la síntesis de ATP y se libera calor. Las variantes de MT-ATP6 causan NARP / síndrome de Leigh.",
+      "refs": [
+        "lehninger-8e-19",
+        "ommbid"
+      ]
     },
     {
       "id": 7,
@@ -175,5 +215,8 @@
     }
   ],
   "name_es": "Fosforilación Oxidativa",
-  "subtitle_es": "NADH / FADH₂ → ATP"
+  "subtitle_es": "NADH / FADH₂ → ATP",
+  "refs": [
+    "lehninger-8e-19"
+  ]
 }

@@ -58,7 +58,15 @@
       ],
       "name_es": "Reacción de la alanina transaminasa",
       "enzyme_es": "Alanina transaminasa (ALT)",
-      "description_es": "La transaminación es cómo casi todos los aminoácidos comienzan su degradación: una transaminasa dependiente de PLP (vitamina B6) intercambia el grupo amino del aminoácido hacia el α-cetoglutarato, produciendo glutamato y dejando el esqueleto de carbono del aminoácido original como su α-cetoácido correspondiente. Aquí, la ALT convierte la alanina en piruvato — una reacción tan reversible y tan activa en el hígado y el músculo que los niveles sanguíneos de ALT son un marcador clínico estándar de daño hepático."
+      "description_es": "La transaminación es cómo casi todos los aminoácidos comienzan su degradación: una transaminasa dependiente de PLP (vitamina B6) intercambia el grupo amino del aminoácido hacia el α-cetoglutarato, produciendo glutamato y dejando el esqueleto de carbono del aminoácido original como su α-cetoácido correspondiente. Aquí, la ALT convierte la alanina en piruvato — una reacción tan reversible y tan activa en el hígado y el músculo que los niveles sanguíneos de ALT son un marcador clínico estándar de daño hepático.",
+      "ec": "2.6.1.2",
+      "compartment": "cytosol",
+      "clinical": "Serum ALT and AST rise with hepatocellular injury; ALT is the more liver-specific of the two. AST also comes from heart and muscle, and an AST:ALT ratio above 2 suggests alcoholic liver disease.",
+      "clinical_es": "La ALT y la AST séricas suben en el daño hepatocelular; la ALT es más específica del hígado. La AST también proviene de corazón y músculo, y una razón AST:ALT mayor a 2 sugiere hepatopatía alcohólica.",
+      "refs": [
+        "lehninger-8e-18",
+        "ommbid"
+      ]
     },
     {
       "id": 3,
@@ -98,7 +106,15 @@
       ],
       "name_es": "Reacción de la aspartato transaminasa",
       "enzyme_es": "Aspartato transaminasa (AST)",
-      "description_es": "Una segunda transaminasa, la misma idea: la AST cede el grupo amino del aspartato al α-cetoglutarato, produciendo más glutamato y dejando oxalacetato — un intermediario del ciclo de Krebs — como esqueleto de carbono. Entre ambas, la ALT y la AST (más más de una docena de otras transaminasas para el resto de los aminoácidos) canalizan el nitrógeno de casi los veinte aminoácidos hacia este único fondo compartido de glutamato, lo que convierte al glutamato en el eje central de la vía."
+      "description_es": "Una segunda transaminasa, la misma idea: la AST cede el grupo amino del aspartato al α-cetoglutarato, produciendo más glutamato y dejando oxalacetato — un intermediario del ciclo de Krebs — como esqueleto de carbono. Entre ambas, la ALT y la AST (más más de una docena de otras transaminasas para el resto de los aminoácidos) canalizan el nitrógeno de casi los veinte aminoácidos hacia este único fondo compartido de glutamato, lo que convierte al glutamato en el eje central de la vía.",
+      "ec": "2.6.1.1",
+      "compartment": "cytosol",
+      "clinical": "Serum ALT and AST rise with hepatocellular injury; ALT is the more liver-specific of the two. AST also comes from heart and muscle, and an AST:ALT ratio above 2 suggests alcoholic liver disease.",
+      "clinical_es": "La ALT y la AST séricas suben en el daño hepatocelular; la ALT es más específica del hígado. La AST también proviene de corazón y músculo, y una razón AST:ALT mayor a 2 sugiere hepatopatía alcohólica.",
+      "refs": [
+        "lehninger-8e-18",
+        "ommbid"
+      ]
     },
     {
       "id": 4,
@@ -131,7 +147,15 @@
       ],
       "name_es": "Reacción de la glutamato deshidrogenasa",
       "enzyme_es": "Glutamato deshidrogenasa (GDH)",
-      "description_es": "A diferencia de la transaminación, este paso realmente elimina nitrógeno del fondo de aminoácidos en lugar de solo transferirlo. En la matriz mitocondrial, la glutamato deshidrogenasa desamina oxidativamente al glutamato de vuelta a α-cetoglutarato, liberando amoniaco libre (NH₄⁺) y reduciendo NAD⁺ a NADH. Ese amoniaco alimenta directamente a la carbamoil fosfato sintetasa I, el primer paso del ciclo de la urea — y el α-cetoglutarato regenerado aquí es el mismo transportador que los pasos 1 y 2 usaron para aceptar nitrógeno en primer lugar, así que puede volver directamente al trabajo."
+      "description_es": "A diferencia de la transaminación, este paso realmente elimina nitrógeno del fondo de aminoácidos en lugar de solo transferirlo. En la matriz mitocondrial, la glutamato deshidrogenasa desamina oxidativamente al glutamato de vuelta a α-cetoglutarato, liberando amoniaco libre (NH₄⁺) y reduciendo NAD⁺ a NADH. Ese amoniaco alimenta directamente a la carbamoil fosfato sintetasa I, el primer paso del ciclo de la urea — y el α-cetoglutarato regenerado aquí es el mismo transportador que los pasos 1 y 2 usaron para aceptar nitrógeno en primer lugar, así que puede volver directamente al trabajo.",
+      "ec": "1.4.1.3",
+      "compartment": "matrix",
+      "clinical": "Activating GLUD1 mutations (loss of GTP inhibition) cause hyperinsulinism–hyperammonaemia syndrome: leucine-sensitive hypoglycaemia plus mildly raised ammonia.",
+      "clinical_es": "Las mutaciones activantes de GLUD1 (pérdida de la inhibición por GTP) causan el síndrome de hiperinsulinismo–hiperamonemia: hipoglucemia sensible a leucina con amonio levemente elevado.",
+      "refs": [
+        "lehninger-8e-18",
+        "ommbid"
+      ]
     },
     {
       "id": 5,
@@ -150,5 +174,8 @@
     }
   ],
   "name_es": "Catabolismo de Aminoácidos",
-  "subtitle_es": "Aminoácidos → Intermediarios del ciclo de Krebs"
+  "subtitle_es": "Aminoácidos → Intermediarios del ciclo de Krebs",
+  "refs": [
+    "lehninger-8e-18"
+  ]
 }

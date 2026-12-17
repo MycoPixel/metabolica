@@ -46,7 +46,9 @@
       ],
       "name_es": "Reacción de la D-β-hidroxibutirato deshidrogenasa",
       "enzyme_es": "D-β-Hidroxibutirato deshidrogenasa",
-      "description_es": "La misma enzima libremente reversible de la cetogénesis, ahora funcionando en sentido contrario en la mitocondria de un tejido periférico: el D-β-hidroxibutirato se oxida de vuelta a acetoacetato, reduciendo NAD⁺ a NADH."
+      "description_es": "La misma enzima libremente reversible de la cetogénesis, ahora funcionando en sentido contrario en la mitocondria de un tejido periférico: el D-β-hidroxibutirato se oxida de vuelta a acetoacetato, reduciendo NAD⁺ a NADH.",
+      "ec": "1.1.1.30",
+      "compartment": "inner_membrane"
     },
     {
       "id": 3,
@@ -89,7 +91,15 @@
       ],
       "name_es": "Reacción de la succinil-CoA:3-cetoácido CoA transferasa",
       "enzyme_es": "Succinil-CoA:3-cetoácido CoA transferasa (SCOT / tioforasa)",
-      "description_es": "La SCOT cede un grupo CoA de la succinil-CoA — extraída directamente del ciclo de Krebs — hacia el acetoacetato, activándolo como acetoacetil-CoA y liberando succinato. Este es el paso que a las mitocondrias hepáticas les falta por completo: sin SCOT, el hígado puede fabricar cuerpos cetónicos pero nunca puede degradarlos de vuelta, que es exactamente la razón por la que los exporta en lugar de quemarlos él mismo. Esto significa que la cetólisis, a diferencia de la glucólisis o la beta-oxidación, no gasta un equivalente de ATP para activar su sustrato — en cambio, lo toma prestado de un intermediario del ciclo de Krebs."
+      "description_es": "La SCOT cede un grupo CoA de la succinil-CoA — extraída directamente del ciclo de Krebs — hacia el acetoacetato, activándolo como acetoacetil-CoA y liberando succinato. Este es el paso que a las mitocondrias hepáticas les falta por completo: sin SCOT, el hígado puede fabricar cuerpos cetónicos pero nunca puede degradarlos de vuelta, que es exactamente la razón por la que los exporta en lugar de quemarlos él mismo. Esto significa que la cetólisis, a diferencia de la glucólisis o la beta-oxidación, no gasta un equivalente de ATP para activar su sustrato — en cambio, lo toma prestado de un intermediario del ciclo de Krebs.",
+      "ec": "2.8.3.5",
+      "compartment": "matrix",
+      "clinical": "SCOT (OXCT1) deficiency: severe, recurrent ketoacidosis with persistent ketosis, because ketone bodies cannot be reactivated in extrahepatic tissues.",
+      "clinical_es": "Déficit de SCOT (OXCT1): cetoacidosis grave y recurrente con cetosis persistente, porque los cuerpos cetónicos no pueden reactivarse en los tejidos extrahepáticos.",
+      "refs": [
+        "lehninger-8e-17",
+        "ommbid"
+      ]
     },
     {
       "id": 4,
@@ -122,7 +132,15 @@
       ],
       "name_es": "Reacción de la tiolasa",
       "enzyme_es": "Tiolasa (acetil-CoA acetiltransferasa)",
-      "description_es": "La misma reacción de tiolasa que abre la cetogénesis, ahora funcionando en la dirección en la que habitualmente funciona en cualquier otro tejido: el acetoacetil-CoA se divide por una CoA-SH nueva en dos acetil-CoA, ambos listos para entrar al ciclo de Krebs para su oxidación completa."
+      "description_es": "La misma reacción de tiolasa que abre la cetogénesis, ahora funcionando en la dirección en la que habitualmente funciona en cualquier otro tejido: el acetoacetil-CoA se divide por una CoA-SH nueva en dos acetil-CoA, ambos listos para entrar al ciclo de Krebs para su oxidación completa.",
+      "ec": "2.3.1.9",
+      "compartment": "matrix",
+      "clinical": "Mitochondrial acetoacetyl-CoA thiolase (ACAT1, T2) deficiency: ketoacidotic episodes, and a defect in isoleucine breakdown.",
+      "clinical_es": "Déficit de acetoacetil-CoA tiolasa mitocondrial (ACAT1, T2): episodios de cetoacidosis y defecto en la degradación de isoleucina.",
+      "refs": [
+        "lehninger-8e-17",
+        "ommbid"
+      ]
     },
     {
       "id": 5,
@@ -141,5 +159,8 @@
     }
   ],
   "name_es": "Cetólisis",
-  "subtitle_es": "Cuerpos Cetónicos → Acetil-CoA"
+  "subtitle_es": "Cuerpos Cetónicos → Acetil-CoA",
+  "refs": [
+    "lehninger-8e-17"
+  ]
 }

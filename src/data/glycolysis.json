@@ -46,7 +46,18 @@
       ],
       "name_es": "Reacción de la hexoquinasa",
       "enzyme_es": "Hexoquinasa",
-      "description_es": "La glucosa se fosforila usando ATP, quedando atrapada dentro de la célula y preparándose para su degradación posterior."
+      "description_es": "La glucosa se fosforila usando ATP, quedando atrapada dentro de la célula y preparándose para su degradación posterior.",
+      "ec": "2.7.1.1",
+      "compartment": "cytosol",
+      "dG0prime": -16.7,
+      "dG_cell": -33.4,
+      "dG_source": "Lehninger 8e, Ch. 14 (ΔG in erythrocytes)",
+      "clinical": "Hexokinase IV (glucokinase, GCK) is the liver/β-cell isoform: inactivating GCK mutations cause MODY2, activating ones cause hyperinsulinaemic hypoglycaemia.",
+      "clinical_es": "La hexoquinasa IV (glucoquinasa, GCK) es la isoforma del hígado y de la célula β: las mutaciones inactivantes causan MODY2 y las activantes, hipoglucemia hiperinsulinémica.",
+      "refs": [
+        "lehninger-8e-14",
+        "ommbid"
+      ]
     },
     {
       "id": 3,
@@ -74,7 +85,17 @@
       ],
       "name_es": "Fosfoglucosa isomerasa",
       "enzyme_es": "Fosfoglucosa isomerasa",
-      "description_es": "Una aldosa se isomeriza a una cetosa, colocando la molécula en posición para una segunda fosforilación."
+      "description_es": "Una aldosa se isomeriza a una cetosa, colocando la molécula en posición para una segunda fosforilación.",
+      "ec": "5.3.1.9",
+      "compartment": "cytosol",
+      "dG0prime": 1.7,
+      "dG_source": "Lehninger 8e, Ch. 14",
+      "clinical": "Glucose-6-phosphate isomerase deficiency is a rare cause of non-spherocytic haemolytic anaemia (after pyruvate kinase, one of the more frequent glycolytic enzymopathies).",
+      "clinical_es": "El déficit de glucosa-6-fosfato isomerasa es una causa poco frecuente de anemia hemolítica no esferocítica.",
+      "refs": [
+        "lehninger-8e-14",
+        "ommbid"
+      ]
     },
     {
       "id": 4,
@@ -102,7 +123,18 @@
       ],
       "name_es": "Fosfofructoquinasa-1",
       "enzyme_es": "Fosfofructoquinasa-1 (PFK-1)",
-      "description_es": "El paso comprometido y limitante de la velocidad. Se invierte un segundo ATP; la PFK-1 es el principal punto de regulación de la vía."
+      "description_es": "El paso comprometido y limitante de la velocidad. Se invierte un segundo ATP; la PFK-1 es el principal punto de regulación de la vía.",
+      "ec": "2.7.1.11",
+      "compartment": "cytosol",
+      "dG0prime": -14.2,
+      "dG_cell": -22.2,
+      "dG_source": "Lehninger 8e, Ch. 14 (ΔG in erythrocytes)",
+      "clinical": "Muscle PFK-1 deficiency (PFKM) is Tarui disease, glycogen storage disease VII: exercise intolerance, muscle cramps and a compensated haemolysis.",
+      "clinical_es": "El déficit de PFK-1 muscular (PFKM) es la enfermedad de Tarui, glucogenosis tipo VII: intolerancia al ejercicio, calambres y hemólisis compensada.",
+      "refs": [
+        "lehninger-8e-14",
+        "ommbid"
+      ]
     },
     {
       "id": 5,
@@ -136,7 +168,17 @@
       ],
       "name_es": "Escisión de la aldolasa",
       "enzyme_es": "Aldolasa",
-      "description_es": "El azúcar de seis carbonos se divide en dos moléculas de tres carbonos: DHAP y G3P."
+      "description_es": "El azúcar de seis carbonos se divide en dos moléculas de tres carbonos: DHAP y G3P.",
+      "ec": "4.1.2.13",
+      "compartment": "cytosol",
+      "dG0prime": 23.8,
+      "dG_source": "Lehninger 8e, Ch. 14",
+      "clinical": "Aldolase A deficiency is a rare haemolytic anaemia with myopathy. (Hereditary fructose intolerance is aldolase B, the liver isoform, acting on fructose-1-phosphate.)",
+      "clinical_es": "El déficit de aldolasa A es una anemia hemolítica rara con miopatía. (La intolerancia hereditaria a la fructosa es de la aldolasa B, la isoforma hepática, sobre fructosa-1-fosfato.)",
+      "refs": [
+        "lehninger-8e-14",
+        "ommbid"
+      ]
     },
     {
       "id": 6,
@@ -164,7 +206,17 @@
       ],
       "name_es": "Triosa fosfato isomerasa",
       "enzyme_es": "Triosa fosfato isomerasa",
-      "description_es": "La triosa fosfato isomerasa isomeriza la DHAP a G3P, de modo que ambos fragmentos de tres carbonos continúan ahora por la misma vía, duplicando cada paso a partir de aquí."
+      "description_es": "La triosa fosfato isomerasa isomeriza la DHAP a G3P, de modo que ambos fragmentos de tres carbonos continúan ahora por la misma vía, duplicando cada paso a partir de aquí.",
+      "ec": "5.3.1.1",
+      "compartment": "cytosol",
+      "dG0prime": 7.5,
+      "dG_source": "Lehninger 8e, Ch. 14",
+      "clinical": "Triose phosphate isomerase deficiency: haemolytic anaemia with severe, progressive neurological disease from early childhood.",
+      "clinical_es": "Déficit de triosa fosfato isomerasa: anemia hemolítica con enfermedad neurológica grave y progresiva desde la infancia.",
+      "refs": [
+        "lehninger-8e-14",
+        "ommbid"
+      ]
     },
     {
       "id": 7,
@@ -194,7 +246,17 @@
       ],
       "name_es": "G3P deshidrogenasa",
       "enzyme_es": "Gliceraldehído-3-fosfato deshidrogenasa",
-      "description_es": "Oxidación y fosforilación en un solo paso. El NAD+ se reduce a NADH — el primer beneficio energético de la vía, duplicado para ambas triosas."
+      "description_es": "Oxidación y fosforilación en un solo paso. El NAD+ se reduce a NADH — el primer beneficio energético de la vía, duplicado para ambas triosas.",
+      "ec": "1.2.1.12",
+      "compartment": "cytosol",
+      "dG0prime": 6.3,
+      "dG_source": "Lehninger 8e, Ch. 14",
+      "clinical": "Arsenate replaces phosphate, forming 1-arseno-3-phosphoglycerate, which hydrolyses spontaneously: glycolysis continues but the next step's ATP is lost. Iodoacetate alkylates the catalytic cysteine.",
+      "clinical_es": "El arseniato reemplaza al fosfato y forma 1-arseno-3-fosfoglicerato, que se hidroliza espontáneamente: la glucólisis continúa pero se pierde el ATP del paso siguiente. El yodoacetato alquila la cisteína catalítica.",
+      "refs": [
+        "lehninger-8e-14",
+        "ommbid"
+      ]
     },
     {
       "id": 8,
@@ -224,7 +286,17 @@
       ],
       "name_es": "Fosfoglicerato quinasa",
       "enzyme_es": "Fosfoglicerato quinasa",
-      "description_es": "La primera fosforilación a nivel de sustrato. El enlace acil-fosfato del 1,3-BPG tiene un ΔG° de hidrólisis muy negativo, por lo que el grupo fosforilo se transfiere directamente al ADP, produciendo ATP."
+      "description_es": "La primera fosforilación a nivel de sustrato. El enlace acil-fosfato del 1,3-BPG tiene un ΔG° de hidrólisis muy negativo, por lo que el grupo fosforilo se transfiere directamente al ADP, produciendo ATP.",
+      "ec": "2.7.2.3",
+      "compartment": "cytosol",
+      "dG0prime": -18.8,
+      "dG_source": "Lehninger 8e, Ch. 14",
+      "clinical": "PGK1 deficiency (X-linked): haemolytic anaemia, often with myopathy and/or neurological involvement.",
+      "clinical_es": "Déficit de PGK1 (ligado al X): anemia hemolítica, a menudo con miopatía y/o compromiso neurológico.",
+      "refs": [
+        "lehninger-8e-14",
+        "ommbid"
+      ]
     },
     {
       "id": 9,
@@ -254,7 +326,17 @@
       ],
       "name_es": "Fosfoglicerato mutasa",
       "enzyme_es": "Fosfoglicerato mutasa",
-      "description_es": "El grupo fosfato se reubica dentro de la molécula, preparando el fosfoenol del siguiente paso — un enlace cuya hidrólisis tiene un ΔG° muy negativo."
+      "description_es": "El grupo fosfato se reubica dentro de la molécula, preparando el fosfoenol del siguiente paso — un enlace cuya hidrólisis tiene un ΔG° muy negativo.",
+      "ec": "5.4.2.11",
+      "compartment": "cytosol",
+      "dG0prime": 4.4,
+      "dG_source": "Lehninger 8e, Ch. 14",
+      "clinical": "Muscle phosphoglycerate mutase (PGAM2) deficiency is a rare myopathy, glycogen storage disease X.",
+      "clinical_es": "El déficit de fosfoglicerato mutasa muscular (PGAM2) es una miopatía rara, glucogenosis tipo X.",
+      "refs": [
+        "lehninger-8e-14",
+        "ommbid"
+      ]
     },
     {
       "id": 10,
@@ -284,7 +366,17 @@
       ],
       "name_es": "Enolasa",
       "enzyme_es": "Enolasa",
-      "description_es": "La deshidratación crea el PEP, una molécula con un potencial de transferencia de fosfato muy alto."
+      "description_es": "La deshidratación crea el PEP, una molécula con un potencial de transferencia de fosfato muy alto.",
+      "ec": "4.2.1.11",
+      "compartment": "cytosol",
+      "dG0prime": 7.5,
+      "dG_source": "Lehninger 8e, Ch. 14",
+      "clinical": "Fluoride, with phosphate, inhibits enolase, which is why blood-glucose samples are collected in sodium fluoride tubes (it stops red cells from consuming glucose).",
+      "clinical_es": "El fluoruro, junto con el fosfato, inhibe la enolasa; por eso la glicemia se toma en tubos con fluoruro de sodio (evita que los glóbulos rojos consuman glucosa).",
+      "refs": [
+        "lehninger-8e-14",
+        "ommbid"
+      ]
     },
     {
       "id": 11,
@@ -314,9 +406,23 @@
       ],
       "name_es": "Piruvato quinasa",
       "enzyme_es": "Piruvato quinasa",
-      "description_es": "La segunda fosforilación a nivel de sustrato. Este paso irreversible compromete los carbonos hacia el piruvato y produce el ATP final de la vía."
+      "description_es": "La segunda fosforilación a nivel de sustrato. Este paso irreversible compromete los carbonos hacia el piruvato y produce el ATP final de la vía.",
+      "ec": "2.7.1.40",
+      "compartment": "cytosol",
+      "dG0prime": -31.4,
+      "dG_cell": -16.7,
+      "dG_source": "Lehninger 8e, Ch. 14 (ΔG in erythrocytes)",
+      "clinical": "Pyruvate kinase deficiency (PKLR) is the most common glycolytic enzymopathy: red cells make too little ATP and haemolyse, while 2,3-BPG rises.",
+      "clinical_es": "El déficit de piruvato quinasa (PKLR) es la enzimopatía glucolítica más común: el glóbulo rojo produce poco ATP y se hemoliza, y sube el 2,3-BPG.",
+      "refs": [
+        "lehninger-8e-14",
+        "ommbid"
+      ]
     }
   ],
   "name_es": "Glucólisis",
-  "subtitle_es": "Glucosa → 2 Piruvato"
+  "subtitle_es": "Glucosa → 2 Piruvato",
+  "refs": [
+    "lehninger-8e-14"
+  ]
 }

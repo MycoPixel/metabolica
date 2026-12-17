@@ -52,7 +52,15 @@
       ],
       "name_es": "Reacción de la carbamoil fosfato sintetasa I",
       "enzyme_es": "Carbamoil fosfato sintetasa I",
-      "description_es": "Dentro de la matriz mitocondrial, el amonio libre (NH₄⁺) — proveniente mayormente de la degradación de aminoácidos — se combina con bicarbonato (HCO₃⁻) para formar carbamoil fosfato, y la enzima solo funciona mientras está unido su activador alostérico, el N-acetilglutamato. Este es el paso comprometido y limitante de la velocidad del ciclo, y es costoso: consume **dos** ATP para impulsar la reacción."
+      "description_es": "Dentro de la matriz mitocondrial, el amonio libre (NH₄⁺) — proveniente mayormente de la degradación de aminoácidos — se combina con bicarbonato (HCO₃⁻) para formar carbamoil fosfato, y la enzima solo funciona mientras está unido su activador alostérico, el N-acetilglutamato. Este es el paso comprometido y limitante de la velocidad del ciclo, y es costoso: consume **dos** ATP para impulsar la reacción.",
+      "ec": "6.3.4.16",
+      "compartment": "matrix",
+      "clinical": "CPS-I deficiency causes severe neonatal hyperammonaemia. NAGS deficiency (no N-acetylglutamate activator) looks identical and is treated with carglumic acid, a NAG analogue.",
+      "clinical_es": "El déficit de CPS-I causa hiperamonemia neonatal grave. El déficit de NAGS (sin el activador N-acetilglutamato) es clínicamente idéntico y se trata con ácido carglúmico, un análogo del NAG.",
+      "refs": [
+        "lehninger-8e-18",
+        "ommbid"
+      ]
     },
     {
       "id": 3,
@@ -86,7 +94,15 @@
       ],
       "name_es": "Reacción de la ornitina transcarbamilasa",
       "enzyme_es": "Ornitina transcarbamilasa",
-      "description_es": "El carbamoil fosfato transfiere su grupo carbamoilo a la ornitina, formando citrulina y liberando Pi. La citrulina es transportada entonces fuera de la mitocondria hacia el citosol, donde ocurre el resto del ciclo."
+      "description_es": "El carbamoil fosfato transfiere su grupo carbamoilo a la ornitina, formando citrulina y liberando Pi. La citrulina es transportada entonces fuera de la mitocondria hacia el citosol, donde ocurre el resto del ciclo.",
+      "ec": "2.1.3.3",
+      "compartment": "matrix",
+      "clinical": "OTC deficiency (X-linked) is the most common urea-cycle disorder: hyperammonaemia, low citrulline and high urinary orotic acid (carbamoyl phosphate spills into pyrimidine synthesis).",
+      "clinical_es": "El déficit de OTC (ligado al X) es el trastorno más común del ciclo de la urea: hiperamonemia, citrulina baja y ácido orótico urinario alto (el carbamoil fosfato se desvía a la síntesis de pirimidinas).",
+      "refs": [
+        "lehninger-8e-18",
+        "ommbid"
+      ]
     },
     {
       "id": 4,
@@ -96,10 +112,21 @@
       "nadh_change": 0,
       "fadh2_change": 0,
       "atpBadgeOverride": {
-        "substrates": [{ "label": "ATP", "multiplier": 1 }],
+        "substrates": [
+          {
+            "label": "ATP",
+            "multiplier": 1
+          }
+        ],
         "products": [
-          { "label": "AMP", "multiplier": 1 },
-          { "label": "PPi", "multiplier": 1 }
+          {
+            "label": "AMP",
+            "multiplier": 1
+          },
+          {
+            "label": "PPi",
+            "multiplier": 1
+          }
         ]
       },
       "description": "Aspartate donates the cycle's second nitrogen atom, condensing with citrulline to form argininosuccinate. ATP is cleaved all the way to AMP and pyrophosphate (PPi) here rather than to ADP, and pulling that reaction forward by hydrolyzing PPi costs the equivalent of **two** ATP, not one.",
@@ -127,7 +154,15 @@
       ],
       "name_es": "Reacción de la argininosuccinato sintetasa",
       "enzyme_es": "Argininosuccinato sintetasa",
-      "description_es": "El aspartato aporta el segundo átomo de nitrógeno del ciclo, condensándose con la citrulina para formar argininosuccinato. Aquí el ATP se escinde completamente en AMP y pirofosfato (PPi) en lugar de ADP, y para impulsar esa reacción hidrolizando el PPi se gasta el equivalente de **dos** ATP, no uno."
+      "description_es": "El aspartato aporta el segundo átomo de nitrógeno del ciclo, condensándose con la citrulina para formar argininosuccinato. Aquí el ATP se escinde completamente en AMP y pirofosfato (PPi) en lugar de ADP, y para impulsar esa reacción hidrolizando el PPi se gasta el equivalente de **dos** ATP, no uno.",
+      "ec": "6.3.4.5",
+      "compartment": "cytosol",
+      "clinical": "Argininosuccinate synthetase deficiency is classic citrullinaemia (type I): very high plasma citrulline.",
+      "clinical_es": "El déficit de argininosuccinato sintetasa es la citrulinemia clásica (tipo I): citrulina plasmática muy elevada.",
+      "refs": [
+        "lehninger-8e-18",
+        "ommbid"
+      ]
     },
     {
       "id": 5,
@@ -161,7 +196,15 @@
       ],
       "name_es": "Reacción de la argininosuccinato liasa",
       "enzyme_es": "Argininosuccinato liasa",
-      "description_es": "El argininosuccinato se escinde en arginina y fumarato — en este paso no se pierde ningún átomo, solo se reorganizan. Ese fumarato no es un callejón sin salida: se reincorpora directamente al ciclo de Krebs, uno de los enlaces físicos directos entre estas dos vías."
+      "description_es": "El argininosuccinato se escinde en arginina y fumarato — en este paso no se pierde ningún átomo, solo se reorganizan. Ese fumarato no es un callejón sin salida: se reincorpora directamente al ciclo de Krebs, uno de los enlaces físicos directos entre estas dos vías.",
+      "ec": "4.3.2.1",
+      "compartment": "cytosol",
+      "clinical": "Argininosuccinate lyase deficiency (argininosuccinic aciduria): argininosuccinate accumulates; also brittle hair (trichorrhexis nodosa) and chronic liver disease.",
+      "clinical_es": "El déficit de argininosuccinato liasa (aciduria argininosuccínica): se acumula argininosuccinato; además cabello quebradizo (tricorrexis nodosa) y hepatopatía crónica.",
+      "refs": [
+        "lehninger-8e-18",
+        "ommbid"
+      ]
     },
     {
       "id": 6,
@@ -195,9 +238,20 @@
       ],
       "name_es": "Reacción de la arginasa",
       "enzyme_es": "Arginasa",
-      "description_es": "La arginasa hidroliza la arginina en urea — la molécula que transporta los dos nitrógenos de desecho hacia los riñones para su excreción — y ornitina, que es transportada de vuelta a la mitocondria para reiniciar el ciclo. En total, construir una molécula de urea cuesta el equivalente de **cuatro** ATP."
+      "description_es": "La arginasa hidroliza la arginina en urea — la molécula que transporta los dos nitrógenos de desecho hacia los riñones para su excreción — y ornitina, que es transportada de vuelta a la mitocondria para reiniciar el ciclo. En total, construir una molécula de urea cuesta el equivalente de **cuatro** ATP.",
+      "ec": "3.5.3.1",
+      "compartment": "cytosol",
+      "clinical": "Arginase-1 deficiency (hyperargininaemia) presents as progressive spastic paraparesis rather than neonatal crisis; ammonia is usually only mildly raised.",
+      "clinical_es": "El déficit de arginasa-1 (hiperargininemia) se presenta como paraparesia espástica progresiva más que como crisis neonatal; el amonio suele estar solo levemente elevado.",
+      "refs": [
+        "lehninger-8e-18",
+        "ommbid"
+      ]
     }
   ],
   "name_es": "Ciclo de la Urea",
-  "subtitle_es": "NH₃ → Urea"
+  "subtitle_es": "NH₃ → Urea",
+  "refs": [
+    "lehninger-8e-18"
+  ]
 }

@@ -61,7 +61,17 @@
       ],
       "name_es": "Reacción de la glucógeno fosforilasa",
       "enzyme_es": "Glucógeno fosforilasa",
-      "description_es": "La glucógeno fosforilasa rompe el enlace α-1,4 en el extremo no reductor de una cadena usando fosfato como grupo atacante — fosforólisis, no hidrólisis, lo cual es lo que permite que el azúcar liberado salga ya fosforilado, sin gasto de ATP. Este es el paso limitante y regulado hormonalmente de la vía: se activa por el glucagón y la epinefrina (mediante fosforilación) y, en el músculo, por el calcio y el AMP que inundan la célula durante la contracción."
+      "description_es": "La glucógeno fosforilasa rompe el enlace α-1,4 en el extremo no reductor de una cadena usando fosfato como grupo atacante — fosforólisis, no hidrólisis, lo cual es lo que permite que el azúcar liberado salga ya fosforilado, sin gasto de ATP. Este es el paso limitante y regulado hormonalmente de la vía: se activa por el glucagón y la epinefrina (mediante fosforilación) y, en el músculo, por el calcio y el AMP que inundan la célula durante la contracción.",
+      "ec": "2.4.1.1",
+      "compartment": "cytosol",
+      "dG0prime": 3.1,
+      "dG_source": "Lehninger 8e, Ch. 15",
+      "clinical": "Muscle glycogen phosphorylase (PYGM) deficiency is McArdle disease (GSD V): exercise intolerance, 'second wind', myoglobinuria, and no lactate rise in the ischaemic forearm test. Liver phosphorylase (PYGL) deficiency is Hers disease (GSD VI), milder.",
+      "clinical_es": "El déficit de glucógeno fosforilasa muscular (PYGM) es la enfermedad de McArdle (GSD V): intolerancia al ejercicio, «segundo aliento», mioglobinuria y ausencia de alza de lactato en la prueba de antebrazo isquémico. El de la fosforilasa hepática (PYGL) es la enfermedad de Hers (GSD VI), más leve.",
+      "refs": [
+        "lehninger-8e-15",
+        "ommbid"
+      ]
     },
     {
       "id": 3,
@@ -114,7 +124,18 @@
       ],
       "name_es": "Reacción de la enzima desramificante",
       "enzyme_es": "Enzima desramificante del glucógeno",
-      "description_es": "Una única enzima bifuncional despeja el punto de ramificación en dos pasos. Su actividad de transferasa mueve un bloque de tres residuos de glucosa desde la ramificación hacia el extremo de una cadena cercana, reuniéndolos mediante un nuevo enlace α-1,4 — extendiendo esa cadena para que la fosforilasa pueda reanudar su trabajo en ella. Eso deja una sola glucosa sola sobre el enlace α-1,6; la actividad de glucosidasa de la enzima hidroliza ese enlace directamente, liberándola como **glucosa libre** en lugar de glucosa-1-fosfato. Como solo alrededor de uno de cada diez residuos de glucógeno se encuentra en un punto de ramificación, aproximadamente el 90% del glucógeno movilizado sale como glucosa-1-fosfato y cerca del 10% como glucosa libre."
+      "description_es": "Una única enzima bifuncional despeja el punto de ramificación en dos pasos. Su actividad de transferasa mueve un bloque de tres residuos de glucosa desde la ramificación hacia el extremo de una cadena cercana, reuniéndolos mediante un nuevo enlace α-1,4 — extendiendo esa cadena para que la fosforilasa pueda reanudar su trabajo en ella. Eso deja una sola glucosa sola sobre el enlace α-1,6; la actividad de glucosidasa de la enzima hidroliza ese enlace directamente, liberándola como **glucosa libre** en lugar de glucosa-1-fosfato. Como solo alrededor de uno de cada diez residuos de glucógeno se encuentra en un punto de ramificación, aproximadamente el 90% del glucógeno movilizado sale como glucosa-1-fosfato y cerca del 10% como glucosa libre.",
+      "ec": [
+        "2.4.1.25",
+        "3.2.1.33"
+      ],
+      "compartment": "cytosol",
+      "clinical": "Debranching-enzyme (AGL) deficiency is Cori–Forbes disease (GSD III): limit dextrin accumulates; hepatomegaly, fasting hypoglycaemia and, in type IIIa, myopathy.",
+      "clinical_es": "El déficit de enzima desramificante (AGL) es la enfermedad de Cori–Forbes (GSD III): se acumula dextrina límite; hepatomegalia, hipoglucemia en ayuno y, en el tipo IIIa, miopatía.",
+      "refs": [
+        "lehninger-8e-15",
+        "ommbid"
+      ]
     },
     {
       "id": 5,
@@ -142,7 +163,11 @@
       ],
       "name_es": "Reacción de la fosfoglucomutasa",
       "enzyme_es": "Fosfoglucomutasa",
-      "description_es": "La misma enzima reversible de la glucogénesis, ahora funcionando en sentido contrario: traslada el fosfato del carbono 1 al carbono 6, convirtiendo la mayor parte de la glucosa movilizada en glucosa-6-fosfato — lista para entrar directamente a la glucólisis."
+      "description_es": "La misma enzima reversible de la glucogénesis, ahora funcionando en sentido contrario: traslada el fosfato del carbono 1 al carbono 6, convirtiendo la mayor parte de la glucosa movilizada en glucosa-6-fosfato — lista para entrar directamente a la glucólisis.",
+      "ec": "5.4.2.2",
+      "compartment": "cytosol",
+      "dG0prime": -7.3,
+      "dG_source": "Lehninger 8e, Ch. 15"
     },
     {
       "id": 6,
@@ -161,5 +186,8 @@
     }
   ],
   "name_es": "Glucogenólisis",
-  "subtitle_es": "Glucógeno → Glucosa-6-P"
+  "subtitle_es": "Glucógeno → Glucosa-6-P",
+  "refs": [
+    "lehninger-8e-15"
+  ]
 }

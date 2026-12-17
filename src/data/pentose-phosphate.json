@@ -47,7 +47,15 @@
       ],
       "name_es": "Reacción de la glucosa-6-fosfato deshidrogenasa",
       "enzyme_es": "Glucosa-6-fosfato deshidrogenasa (G6PD)",
-      "description_es": "El paso comprometido y limitante de la velocidad de toda la vía. La G6PD oxida el carbono anomérico del azúcar, reduciendo el NADP+ a NADPH. Este es el principal punto de regulación de la vía y el paso alterado en la deficiencia de G6PD, una causa frecuente de anemia hemolítica desencadenada por estrés oxidativo."
+      "description_es": "El paso comprometido y limitante de la velocidad de toda la vía. La G6PD oxida el carbono anomérico del azúcar, reduciendo el NADP+ a NADPH. Este es el principal punto de regulación de la vía y el paso alterado en la deficiencia de G6PD, una causa frecuente de anemia hemolítica desencadenada por estrés oxidativo.",
+      "ec": "1.1.1.49",
+      "compartment": "cytosol",
+      "clinical": "G6PD deficiency (X-linked) is the most common enzymopathy: oxidative stress (fava beans, primaquine, sulfonamides, infection) depletes NADPH and glutathione, causing haemolysis with Heinz bodies and bite cells. It also confers some protection against malaria.",
+      "clinical_es": "El déficit de G6PD (ligado al X) es la enzimopatía más común: el estrés oxidativo (habas, primaquina, sulfonamidas, infecciones) agota NADPH y glutatión y causa hemólisis con cuerpos de Heinz y células mordidas. También confiere cierta protección contra la malaria.",
+      "refs": [
+        "lehninger-8e-14",
+        "ommbid"
+      ]
     },
     {
       "id": 3,
@@ -75,7 +83,9 @@
       ],
       "name_es": "Reacción de la 6-fosfogluconolactonasa",
       "enzyme_es": "6-Fosfogluconolactonasa",
-      "description_es": "El anillo de lactona se hidroliza, abriéndose en un ácido azucarado lineal. Este paso también puede ocurrir de forma no enzimática, pero la enzima lo acelera considerablemente."
+      "description_es": "El anillo de lactona se hidroliza, abriéndose en un ácido azucarado lineal. Este paso también puede ocurrir de forma no enzimática, pero la enzima lo acelera considerablemente.",
+      "ec": "3.1.1.31",
+      "compartment": "cytosol"
     },
     {
       "id": 4,
@@ -104,7 +114,9 @@
       ],
       "name_es": "Reacción de la 6-fosfogluconato deshidrogenasa",
       "enzyme_es": "6-Fosfogluconato deshidrogenasa",
-      "description_es": "Una descarboxilación oxidativa: el azúcar se oxida, reduciendo un segundo NADP+ a NADPH, y pierde su carbono carboxílico como CO₂ — cerrando la fase oxidativa con una cetosa de cinco carbonos."
+      "description_es": "Una descarboxilación oxidativa: el azúcar se oxida, reduciendo un segundo NADP+ a NADPH, y pierde su carbono carboxílico como CO₂ — cerrando la fase oxidativa con una cetosa de cinco carbonos.",
+      "ec": "1.1.1.44",
+      "compartment": "cytosol"
     },
     {
       "id": 5,
@@ -132,7 +144,9 @@
       ],
       "name_es": "Reacción de la ribulosa-5-fosfato isomerasa",
       "enzyme_es": "Ribulosa-5-fosfato isomerasa",
-      "description_es": "La ribulosa-5-fosfato se isomeriza a ribosa-5-fosfato, el precursor usado directamente en la síntesis de nucleótidos y ácidos nucleicos. Cuando la célula necesita más ribosa que NADPH, la vía puede detenerse efectivamente aquí."
+      "description_es": "La ribulosa-5-fosfato se isomeriza a ribosa-5-fosfato, el precursor usado directamente en la síntesis de nucleótidos y ácidos nucleicos. Cuando la célula necesita más ribosa que NADPH, la vía puede detenerse efectivamente aquí.",
+      "ec": "5.3.1.6",
+      "compartment": "cytosol"
     },
     {
       "id": 6,
@@ -160,7 +174,9 @@
       ],
       "name_es": "Reacción de la ribulosa-5-fosfato 3-epimerasa",
       "enzyme_es": "Ribulosa-5-fosfato 3-epimerasa",
-      "description_es": "Una ribulosa-5-fosfato distinta se epimeriza en C3 a xilulosa-5-fosfato. En esta vista simplificada, sin estereoquímica, se ve idéntica a la ribulosa-5-fosfato; ambas difieren solo en la disposición espacial de un carbono. Tanto el producto de la isomerasa como el de la epimerasa alimentan la reorganización no oxidativa que sigue."
+      "description_es": "Una ribulosa-5-fosfato distinta se epimeriza en C3 a xilulosa-5-fosfato. En esta vista simplificada, sin estereoquímica, se ve idéntica a la ribulosa-5-fosfato; ambas difieren solo en la disposición espacial de un carbono. Tanto el producto de la isomerasa como el de la epimerasa alimentan la reorganización no oxidativa que sigue.",
+      "ec": "5.1.3.1",
+      "compartment": "cytosol"
     },
     {
       "id": 7,
@@ -200,7 +216,15 @@
       ],
       "name_es": "Reacción de la transcetolasa (primera)",
       "enzyme_es": "Transcetolasa",
-      "description_es": "La transcetolasa transfiere una unidad de dos carbonos desde la xilulosa-5-fosfato hacia la ribosa-5-fosfato, usando un cofactor de pirofosfato de tiamina. Esto produce una cetosa de siete carbonos y cede los tres carbonos restantes como gliceraldehído-3-fosfato — la misma molécula que aparece a mitad de la glucólisis."
+      "description_es": "La transcetolasa transfiere una unidad de dos carbonos desde la xilulosa-5-fosfato hacia la ribosa-5-fosfato, usando un cofactor de pirofosfato de tiamina. Esto produce una cetosa de siete carbonos y cede los tres carbonos restantes como gliceraldehído-3-fosfato — la misma molécula que aparece a mitad de la glucólisis.",
+      "ec": "2.2.1.1",
+      "compartment": "cytosol",
+      "clinical": "Transketolase needs thiamine pyrophosphate. Erythrocyte transketolase activity (and its stimulation by added TPP) is a functional test for thiamine deficiency, as in Wernicke–Korsakoff syndrome.",
+      "clinical_es": "La transcetolasa requiere pirofosfato de tiamina. La actividad de transcetolasa eritrocitaria (y su estímulo al añadir TPP) es una prueba funcional del déficit de tiamina, como en el síndrome de Wernicke–Korsakoff.",
+      "refs": [
+        "lehninger-8e-14",
+        "ommbid"
+      ]
     },
     {
       "id": 8,
@@ -240,7 +264,9 @@
       ],
       "name_es": "Reacción de la transaldolasa",
       "enzyme_es": "Transaldolasa",
-      "description_es": "La transaldolasa transfiere una unidad de tres carbonos desde la sedoheptulosa-7-fosfato hacia el gliceraldehído-3-fosfato, produciendo fructosa-6-fosfato — que puede entrar directamente a la glucólisis — y el azúcar de cuatro carbonos eritrosa-4-fosfato."
+      "description_es": "La transaldolasa transfiere una unidad de tres carbonos desde la sedoheptulosa-7-fosfato hacia el gliceraldehído-3-fosfato, produciendo fructosa-6-fosfato — que puede entrar directamente a la glucólisis — y el azúcar de cuatro carbonos eritrosa-4-fosfato.",
+      "ec": "2.2.1.2",
+      "compartment": "cytosol"
     },
     {
       "id": 9,
@@ -280,9 +306,14 @@
       ],
       "name_es": "Reacción de la transcetolasa (segunda)",
       "enzyme_es": "Transcetolasa",
-      "description_es": "Una segunda reacción de transcetolasa transfiere una unidad de dos carbonos desde la xilulosa-5-fosfato restante hacia la eritrosa-4-fosfato, produciendo una segunda fructosa-6-fosfato y otro gliceraldehído-3-fosfato. En conjunto, tres pentosas fosfato se convierten en dos fructosa-6-fosfato y un gliceraldehído-3-fosfato — ambos procesables directamente por la glucólisis."
+      "description_es": "Una segunda reacción de transcetolasa transfiere una unidad de dos carbonos desde la xilulosa-5-fosfato restante hacia la eritrosa-4-fosfato, produciendo una segunda fructosa-6-fosfato y otro gliceraldehído-3-fosfato. En conjunto, tres pentosas fosfato se convierten en dos fructosa-6-fosfato y un gliceraldehído-3-fosfato — ambos procesables directamente por la glucólisis.",
+      "ec": "2.2.1.1",
+      "compartment": "cytosol"
     }
   ],
   "name_es": "Vía de las pentosas fosfato",
-  "subtitle_es": "Glucosa-6-P → Ribulosa-5-P + NADPH"
+  "subtitle_es": "Glucosa-6-P → Ribulosa-5-P + NADPH",
+  "refs": [
+    "lehninger-8e-14"
+  ]
 }

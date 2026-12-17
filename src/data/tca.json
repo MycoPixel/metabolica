@@ -54,7 +54,11 @@
       ],
       "name_es": "Reacción de la citrato sintasa",
       "enzyme_es": "Citrato sintasa",
-      "description_es": "El grupo acetilo de dos carbonos de la acetil-CoA se condensa con el oxaloacetato, liberando CoA-SH e incorporando los carbonos al ciclo."
+      "description_es": "El grupo acetilo de dos carbonos de la acetil-CoA se condensa con el oxaloacetato, liberando CoA-SH e incorporando los carbonos al ciclo.",
+      "ec": "2.3.3.1",
+      "compartment": "matrix",
+      "dG0prime": -32.2,
+      "dG_source": "Lehninger 8e, Ch. 16"
     },
     {
       "id": 3,
@@ -82,7 +86,15 @@
       ],
       "name_es": "Reacción de la aconitasa",
       "enzyme_es": "Aconitasa",
-      "description_es": "El citrato se isomeriza a isocitrato a través de un intermediario, el cis-aconitato, desplazando el grupo hidroxilo a una posición donde puede oxidarse."
+      "description_es": "El citrato se isomeriza a isocitrato a través de un intermediario, el cis-aconitato, desplazando el grupo hidroxilo a una posición donde puede oxidarse.",
+      "ec": "4.2.1.3",
+      "compartment": "matrix",
+      "clinical": "Fluoroacetate (rodenticide) is converted to fluorocitrate, which inhibits aconitase and blocks the cycle ('lethal synthesis').",
+      "clinical_es": "El fluoroacetato (raticida) se convierte en fluorocitrato, que inhibe la aconitasa y detiene el ciclo («síntesis letal»).",
+      "refs": [
+        "lehninger-8e-16",
+        "ommbid"
+      ]
     },
     {
       "id": 4,
@@ -110,7 +122,15 @@
       ],
       "name_es": "Reacción de la isocitrato deshidrogenasa",
       "enzyme_es": "Isocitrato deshidrogenasa",
-      "description_es": "La primera descarboxilación oxidativa del ciclo. El isocitrato se oxida y pierde un carbono como CO₂, reduciendo el NAD+ a NADH."
+      "description_es": "La primera descarboxilación oxidativa del ciclo. El isocitrato se oxida y pierde un carbono como CO₂, reduciendo el NAD+ a NADH.",
+      "ec": "1.1.1.41",
+      "compartment": "matrix",
+      "clinical": "This is the NAD⁺-dependent mitochondrial isozyme (IDH3). The NADP⁺-dependent isozymes IDH1/IDH2 are mutated in gliomas and AML, where the mutant enzyme makes the oncometabolite D-2-hydroxyglutarate.",
+      "clinical_es": "Esta es la isoenzima mitocondrial dependiente de NAD⁺ (IDH3). Las isoenzimas dependientes de NADP⁺, IDH1/IDH2, están mutadas en gliomas y LMA; la enzima mutante produce el oncometabolito D-2-hidroxiglutarato.",
+      "refs": [
+        "lehninger-8e-16",
+        "ommbid"
+      ]
     },
     {
       "id": 5,
@@ -140,7 +160,15 @@
       ],
       "name_es": "Reacción de la α-cetoglutarato deshidrogenasa",
       "enzyme_es": "α-Cetoglutarato deshidrogenasa",
-      "description_es": "Una segunda descarboxilación oxidativa, químicamente similar a la reacción de la piruvato deshidrogenasa, libera el último CO₂ de esta vuelta y añade CoA."
+      "description_es": "Una segunda descarboxilación oxidativa, químicamente similar a la reacción de la piruvato deshidrogenasa, libera el último CO₂ de esta vuelta y añade CoA.",
+      "ec": "1.2.4.2",
+      "compartment": "matrix",
+      "clinical": "Thiamine (vitamin B₁) is a cofactor of this complex: deficiency (beriberi, Wernicke–Korsakoff) impairs it and PDH. Arsenite inactivates the lipoamide of E2.",
+      "clinical_es": "La tiamina (vitamina B₁) es cofactor de este complejo: su déficit (beriberi, Wernicke–Korsakoff) lo afecta, igual que a la PDH. El arsenito inactiva el lipoamida de E2.",
+      "refs": [
+        "lehninger-8e-16",
+        "ommbid"
+      ]
     },
     {
       "id": 6,
@@ -150,8 +178,18 @@
       "nadh_change": 0,
       "fadh2_change": 0,
       "atpBadgeOverride": {
-        "substrates": [{ "label": "GDP", "multiplier": 1 }],
-        "products": [{ "label": "GTP", "multiplier": 1 }]
+        "substrates": [
+          {
+            "label": "GDP",
+            "multiplier": 1
+          }
+        ],
+        "products": [
+          {
+            "label": "GTP",
+            "multiplier": 1
+          }
+        ]
       },
       "description": "The cycle's only substrate-level phosphorylation. Succinyl-CoA's thioester bond has a large negative ΔG° of hydrolysis, and that free energy drives GDP → GTP, which is energetically equivalent to ATP.",
       "substrates": [
@@ -174,7 +212,15 @@
       ],
       "name_es": "Reacción de la succinil-CoA sintetasa",
       "enzyme_es": "Succinil-CoA sintetasa",
-      "description_es": "La única fosforilación a nivel de sustrato del ciclo. El enlace tioéster del succinil-CoA tiene un ΔG° de hidrólisis muy negativo, y esa energía libre impulsa la conversión de GDP a GTP, energéticamente equivalente al ATP."
+      "description_es": "La única fosforilación a nivel de sustrato del ciclo. El enlace tioéster del succinil-CoA tiene un ΔG° de hidrólisis muy negativo, y esa energía libre impulsa la conversión de GDP a GTP, energéticamente equivalente al ATP.",
+      "ec": "6.2.1.4",
+      "compartment": "matrix",
+      "clinical": "SUCLA2 / SUCLG1 deficiency: mitochondrial DNA-depletion syndrome with encephalomyopathy and methylmalonic aciduria.",
+      "clinical_es": "Déficit de SUCLA2 / SUCLG1: síndrome de depleción del ADN mitocondrial con encefalomiopatía y aciduria metilmalónica.",
+      "refs": [
+        "lehninger-8e-16",
+        "ommbid"
+      ]
     },
     {
       "id": 7,
@@ -202,7 +248,15 @@
       ],
       "name_es": "Reacción de la succinato deshidrogenasa",
       "enzyme_es": "Succinato deshidrogenasa",
-      "description_es": "El succinato se oxida a fumarato. Esta enzima está incrustada en la membrana mitocondrial interna y transfiere electrones al FAD, formando FADH₂, que pasa directamente a la cadena de transporte de electrones."
+      "description_es": "El succinato se oxida a fumarato. Esta enzima está incrustada en la membrana mitocondrial interna y transfiere electrones al FAD, formando FADH₂, que pasa directamente a la cadena de transporte de electrones.",
+      "ec": "1.3.5.1",
+      "compartment": "inner_membrane",
+      "clinical": "Malonate is the classic competitive inhibitor. Loss-of-function SDHx mutations cause hereditary paraganglioma / phaeochromocytoma: succinate accumulates and stabilises HIF (pseudohypoxia).",
+      "clinical_es": "El malonato es el inhibidor competitivo clásico. Las mutaciones de pérdida de función en SDHx causan paraganglioma / feocromocitoma hereditarios: se acumula succinato y se estabiliza HIF (pseudohipoxia).",
+      "refs": [
+        "lehninger-8e-16",
+        "ommbid"
+      ]
     },
     {
       "id": 8,
@@ -230,7 +284,17 @@
       ],
       "name_es": "Reacción de la fumarasa",
       "enzyme_es": "Fumarasa",
-      "description_es": "Se añade agua al doble enlace del fumarato, preparando la oxidación final del ciclo."
+      "description_es": "Se añade agua al doble enlace del fumarato, preparando la oxidación final del ciclo.",
+      "ec": "4.2.1.2",
+      "compartment": "matrix",
+      "dG0prime": -3.8,
+      "dG_source": "Lehninger 8e, Ch. 16",
+      "clinical": "Fumarase deficiency causes severe early encephalopathy; heterozygous FH mutations cause hereditary leiomyomatosis and renal cell cancer (HLRCC).",
+      "clinical_es": "El déficit de fumarasa causa encefalopatía grave de inicio precoz; las mutaciones heterocigotas de FH causan leiomiomatosis hereditaria y cáncer renal (HLRCC).",
+      "refs": [
+        "lehninger-8e-16",
+        "ommbid"
+      ]
     },
     {
       "id": 9,
@@ -258,9 +322,16 @@
       ],
       "name_es": "Reacción de la malato deshidrogenasa",
       "enzyme_es": "Malato deshidrogenasa",
-      "description_es": "El malato se oxida de nuevo a oxaloacetato, reduciendo un último NAD+ a NADH y regenerando la molécula inicial para aceptar la siguiente acetil-CoA."
+      "description_es": "El malato se oxida de nuevo a oxaloacetato, reduciendo un último NAD+ a NADH y regenerando la molécula inicial para aceptar la siguiente acetil-CoA.",
+      "ec": "1.1.1.37",
+      "compartment": "matrix",
+      "dG0prime": 29.7,
+      "dG_source": "Lehninger 8e, Ch. 16"
     }
   ],
   "name_es": "Ciclo de Krebs",
-  "subtitle_es": "Acetil-CoA → 2 CO₂"
+  "subtitle_es": "Acetil-CoA → 2 CO₂",
+  "refs": [
+    "lehninger-8e-16"
+  ]
 }

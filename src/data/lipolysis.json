@@ -54,6 +54,15 @@
           "smiles": "CCCCCCCCCCCCCCCC(=O)O",
           "carbons": 16
         }
+      ],
+      "ec": "3.1.1.3",
+      "compartment": "lipid_droplet",
+      "clinical": "ATGL (PNPLA2) mutations cause neutral lipid storage disease with myopathy: triacylglycerol accumulates in muscle and leukocytes.",
+      "clinical_es": "Las mutaciones de ATGL (PNPLA2) causan la enfermedad por depósito de lípidos neutros con miopatía: se acumulan triacilgliceroles en músculo y leucocitos.",
+      "refs": [
+        "lehninger-8e-17",
+        "lehninger-8e-23",
+        "ommbid"
       ]
     },
     {
@@ -88,7 +97,9 @@
           "smiles": "CCCCCCCCCCCCCCCC(=O)O",
           "carbons": 16
         }
-      ]
+      ],
+      "ec": "3.1.1.79",
+      "compartment": "lipid_droplet"
     },
     {
       "id": 4,
@@ -122,7 +133,9 @@
           "smiles": "CCCCCCCCCCCCCCCC(=O)O",
           "carbons": 16
         }
-      ]
+      ],
+      "ec": "3.1.1.23",
+      "compartment": "lipid_droplet"
     },
     {
       "id": 5,
@@ -138,5 +151,9 @@
       "substrates": [],
       "products": []
     }
+  ],
+  "refs": [
+    "lehninger-8e-17",
+    "lehninger-8e-23"
   ]
 }

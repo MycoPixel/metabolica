@@ -14,6 +14,8 @@ export interface SearchableStep {
   enzyme_es: string;
   moleculeNames_en: string[];
   moleculeNames_es: string[];
+  /** EC number(s), so "2.7.1.11" finds PFK-1. */
+  ec: string[];
 }
 
 function isRealReactionStep(step: PathwayStep): boolean {
@@ -33,6 +35,7 @@ export const SEARCH_INDEX: SearchableStep[] = PATHWAYS.flatMap((pathway) => {
       enzyme_es: step.enzyme_es ?? step.enzyme,
       moleculeNames_en: [...step.substrates, ...step.products].map((m) => m.name),
       moleculeNames_es: [...step.substrates, ...step.products].map((m) => m.name_es ?? m.name),
+      ec: step.ec === undefined ? [] : Array.isArray(step.ec) ? step.ec : [step.ec],
     }));
 });
 
@@ -61,7 +64,7 @@ export function searchSteps(query: string): SearchResult[] {
   const results: SearchResult[] = [];
 
   for (const entry of SEARCH_INDEX) {
-    const candidates = [entry.enzyme_en, entry.enzyme_es, ...entry.moleculeNames_en, ...entry.moleculeNames_es];
+    const candidates = [entry.enzyme_en, entry.enzyme_es, ...entry.moleculeNames_en, ...entry.moleculeNames_es, ...entry.ec];
     const match = candidates.find((c) => c && normalizeSearchText(c).includes(q));
     if (match) {
       results.push({ entry, matchedTerm: match });

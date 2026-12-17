@@ -12,6 +12,8 @@ import Delta from "./Delta";
 import EnergyPanel from "./EnergyPanel";
 import RichText from "./RichText";
 import RegulationChips from "./RegulationChips";
+import StepMeta from "./StepMeta";
+import StepNotes from "./StepNotes";
 import { REGULATION_FACTS } from "../data/regulation";
 
 const ElectronTransportDiagram = lazy(() => import("./ElectronTransportDiagram"));
@@ -456,6 +458,8 @@ export default function PathwayExplorer({ pathway, isDark }: { pathway: Pathway;
                   </span>
                 </div>
 
+                <StepMeta step={step} lang={lang} />
+
                 <RegulationChips facts={stepRegulationFacts} lang={lang} />
 
                 {revealed && guessResult && (
@@ -474,6 +478,8 @@ export default function PathwayExplorer({ pathway, isDark }: { pathway: Pathway;
                     <RichText text={lDescription(step, lang)} />
                   </p>
                 )}
+
+                {(!quizMode || revealed) && <StepNotes step={step} pathway={pathway} lang={lang} />}
 
                 {!pathway.hideEnergyTracker && (
                   <div className="flex gap-4 mt-4 pt-4 border-t border-parchment-border dark:border-chalkboard-border">

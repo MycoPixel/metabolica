@@ -59,7 +59,9 @@
           "carbons": 3,
           "approximateCarbons": true
         }
-      ]
+      ],
+      "ec": "6.4.1.2",
+      "compartment": "cytosol"
     },
     {
       "id": 3,
@@ -91,7 +93,9 @@
           "carbons": 2,
           "approximateCarbons": true
         }
-      ]
+      ],
+      "ec": "2.3.1.38",
+      "compartment": "cytosol"
     },
     {
       "id": 4,
@@ -123,7 +127,9 @@
           "carbons": 3,
           "approximateCarbons": true
         }
-      ]
+      ],
+      "ec": "2.3.1.39",
+      "compartment": "cytosol"
     },
     {
       "id": 5,
@@ -169,7 +175,9 @@
           "smiles": "O=C=O",
           "carbons": 1
         }
-      ]
+      ],
+      "ec": "2.3.1.41",
+      "compartment": "cytosol"
     },
     {
       "id": 6,
@@ -202,7 +210,9 @@
           "carbons": 4,
           "approximateCarbons": true
         }
-      ]
+      ],
+      "ec": "1.1.1.100",
+      "compartment": "cytosol"
     },
     {
       "id": 7,
@@ -234,7 +244,9 @@
           "carbons": 4,
           "approximateCarbons": true
         }
-      ]
+      ],
+      "ec": "4.2.1.59",
+      "compartment": "cytosol"
     },
     {
       "id": 8,
@@ -267,7 +279,9 @@
           "carbons": 4,
           "approximateCarbons": true
         }
-      ]
+      ],
+      "ec": "1.3.1.39",
+      "compartment": "cytosol"
     },
     {
       "id": 9,
@@ -311,7 +325,12 @@
           "smiles": "CCCCCCCCCCCCCCCC(=O)O",
           "carbons": 16
         }
-      ]
+      ],
+      "ec": "3.1.2.14",
+      "compartment": "cytosol"
     }
+  ],
+  "refs": [
+    "lehninger-8e-21"
   ]
 }

@@ -51,7 +51,9 @@
       ],
       "name_es": "Reacción de la tiolasa",
       "enzyme_es": "Tiolasa (acetil-CoA acetiltransferasa)",
-      "description_es": "Dos moléculas de acetil-CoA se condensan cabeza con cola, liberando una CoA-SH y formando acetoacetil-CoA. Esta es exactamente la reacción inversa de la última reacción de la vuelta final de la beta-oxidación — la misma clase de enzima, solo que funcionando en sentido contrario porque ahora el acetil-CoA es abundante en lugar de escaso."
+      "description_es": "Dos moléculas de acetil-CoA se condensan cabeza con cola, liberando una CoA-SH y formando acetoacetil-CoA. Esta es exactamente la reacción inversa de la última reacción de la vuelta final de la beta-oxidación — la misma clase de enzima, solo que funcionando en sentido contrario porque ahora el acetil-CoA es abundante en lugar de escaso.",
+      "ec": "2.3.1.9",
+      "compartment": "matrix"
     },
     {
       "id": 3,
@@ -91,7 +93,15 @@
       ],
       "name_es": "Reacción de la HMG-CoA sintasa",
       "enzyme_es": "HMG-CoA sintasa mitocondrial",
-      "description_es": "El paso comprometido y limitante de la velocidad de la vía. Un tercer acetil-CoA se condensa sobre el acetoacetil-CoA y se añade agua, produciendo HMG-CoA (3-hidroxi-3-metilglutaril-CoA) y liberando otra CoA-SH. Esta enzima es mitocondrial y específica de la cetogénesis — una HMG-CoA sintasa citosólica distinta alimenta en cambio la síntesis de colesterol, así que las dos vías nunca compiten por el mismo fondo de enzima."
+      "description_es": "El paso comprometido y limitante de la velocidad de la vía. Un tercer acetil-CoA se condensa sobre el acetoacetil-CoA y se añade agua, produciendo HMG-CoA (3-hidroxi-3-metilglutaril-CoA) y liberando otra CoA-SH. Esta enzima es mitocondrial y específica de la cetogénesis — una HMG-CoA sintasa citosólica distinta alimenta en cambio la síntesis de colesterol, así que las dos vías nunca compiten por el mismo fondo de enzima.",
+      "ec": "2.3.3.10",
+      "compartment": "matrix",
+      "clinical": "Mitochondrial HMG-CoA synthase (HMGCS2) deficiency: fasting hypoketotic hypoglycaemia, because the liver cannot make ketone bodies.",
+      "clinical_es": "El déficit de HMG-CoA sintasa mitocondrial (HMGCS2): hipoglucemia hipocetósica en ayuno, porque el hígado no puede producir cuerpos cetónicos.",
+      "refs": [
+        "lehninger-8e-17",
+        "ommbid"
+      ]
     },
     {
       "id": 4,
@@ -129,7 +139,15 @@
       ],
       "name_es": "Reacción de la HMG-CoA liasa",
       "enzyme_es": "HMG-CoA liasa",
-      "description_es": "El HMG-CoA se escinde para liberar acetil-CoA y acetoacetato — el primer cuerpo cetónico verdadero, y el punto de ramificación desde el cual se producen los otros dos. Resultado neto de los pasos 1 a 3: entran tres acetil-CoA, salen un acetil-CoA y un acetoacetato, para un costo neto de dos acetil-CoA por cada acetoacetato producido."
+      "description_es": "El HMG-CoA se escinde para liberar acetil-CoA y acetoacetato — el primer cuerpo cetónico verdadero, y el punto de ramificación desde el cual se producen los otros dos. Resultado neto de los pasos 1 a 3: entran tres acetil-CoA, salen un acetil-CoA y un acetoacetato, para un costo neto de dos acetil-CoA por cada acetoacetato producido.",
+      "ec": "4.1.3.4",
+      "compartment": "matrix",
+      "clinical": "HMG-CoA lyase deficiency: hypoketotic hypoglycaemia with metabolic acidosis, since the enzyme also serves leucine breakdown.",
+      "clinical_es": "Déficit de HMG-CoA liasa: hipoglucemia hipocetósica con acidosis metabólica, porque la enzima también participa en la degradación de leucina.",
+      "refs": [
+        "lehninger-8e-17",
+        "ommbid"
+      ]
     },
     {
       "id": 5,
@@ -172,9 +190,14 @@
       ],
       "name_es": "Reacción de la D-β-hidroxibutirato deshidrogenasa",
       "enzyme_es": "D-β-Hidroxibutirato deshidrogenasa",
-      "description_es": "El acetoacetato se reduce a D-β-hidroxibutirato, gastando un NADH. Como la beta-oxidación genera NADH en abundancia durante precisamente los estados de ayuno que impulsan la cetogénesis, este poder reductor está fácilmente disponible — y la reacción es libremente reversible, que es exactamente lo que permite a los tejidos periféricos hacerla funcionar en reversa durante la cetólisis."
+      "description_es": "El acetoacetato se reduce a D-β-hidroxibutirato, gastando un NADH. Como la beta-oxidación genera NADH en abundancia durante precisamente los estados de ayuno que impulsan la cetogénesis, este poder reductor está fácilmente disponible — y la reacción es libremente reversible, que es exactamente lo que permite a los tejidos periféricos hacerla funcionar en reversa durante la cetólisis.",
+      "ec": "1.1.1.30",
+      "compartment": "inner_membrane"
     }
   ],
   "name_es": "Cetogénesis",
-  "subtitle_es": "Acetil-CoA → Cuerpos Cetónicos"
+  "subtitle_es": "Acetil-CoA → Cuerpos Cetónicos",
+  "refs": [
+    "lehninger-8e-17"
+  ]
 }

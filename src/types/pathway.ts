@@ -23,6 +23,21 @@ export interface Molecule {
   approximateCarbons?: boolean;
 }
 
+/**
+ * Where in the cell the reaction (or the transport event) happens. Kept as
+ * data rather than prose so the UI can show it as a chip and the validator
+ * can check it. Display names live in src/lib/compartments.ts.
+ */
+export type Compartment =
+  | "cytosol"
+  | "matrix"
+  | "inner_membrane"
+  | "outer_membrane"
+  | "intermembrane_space"
+  | "er_lumen"
+  | "lipid_droplet"
+  | "peroxisome";
+
 export interface PathwayStep {
   id: number;
   name: string;
@@ -61,6 +76,34 @@ export interface PathwayStep {
   description: string;
   /** Spanish translation of `description`. Supports the same "**bold**" markup. Falls back to `description` if omitted. */
   description_es?: string;
+  /**
+   * Enzyme Commission number(s), e.g. "2.7.1.11". Use an array when the step
+   * lumps several enzymes or isozymes with different EC numbers (e.g. the
+   * debranching enzyme's two activities). Required on every non-transport
+   * reaction step; checked by validate:data.
+   */
+  ec?: string | string[];
+  /** Cellular compartment where this step takes place. */
+  compartment?: Compartment;
+  /**
+   * True for a carrier/translocase step: the molecule is moved across a
+   * membrane but not chemically changed. Transport steps are numbered like
+   * reactions, are exempt from the atom-balance check (which instead
+   * requires the substrate and product to be the same species), and need no
+   * EC number (TCDB / SLC names go in `enzyme`).
+   */
+  transport?: boolean;
+  /** Standard transformed Gibbs energy change, ΔG°′ in kJ/mol (pH 7, 25 °C, 1 M). Per mole of the reaction as drawn. Only set when a source gives a value. */
+  dG0prime?: number;
+  /** Actual in-cell ΔG in kJ/mol (e.g. measured in erythrocytes), when a source gives one. */
+  dG_cell?: number;
+  /** Where the ΔG values come from, e.g. "Lehninger 8e, Ch. 14". Required whenever dG0prime or dG_cell is set. */
+  dG_source?: string;
+  /** Short clinical note: a disease, deficiency, toxin or drug that acts at this step. Always paired with `clinical_es`. */
+  clinical?: string;
+  clinical_es?: string;
+  /** Keys into REFERENCES (src/data/references.ts). Falls back to the pathway's own `refs`. */
+  refs?: string[];
   /**
    * Marks a non-reaction step that shows explanatory content instead of a
    * molecule flow and enzyme quiz — "diagram" for a static overview figure,
@@ -109,4 +152,6 @@ export interface Pathway {
   steps?: PathwayStep[];
   /** Hides the running ATP/NADH/FADH2 energy tracker for this pathway — e.g. oxidative phosphorylation, where a single cumulative ATP number is misleading since NADH and FADH2 have different yields. */
   hideEnergyTracker?: boolean;
+  /** Default reference keys (see REFERENCES) shown on every step of this pathway that has no `refs` of its own. */
+  refs?: string[];
 }
