@@ -9,12 +9,13 @@ only species that the data deliberately leaves implicit:
   * the phosphoryl group moved by ATP <-> ADP (from `atp_change`),
   * ATP -> AMP + PPi (when `atpBadgeOverride` names AMP/PPi: no net phosphoryl transfer; GTP/GDP
     overrides still move a phosphoryl group),
-  * H2O, Pi, PPi, CO2, NH3 and the thiol of CoA-SH / ACP-SH (the wildcard groups "*" that stand for
+  * H2O, Pi, PPi, NH3 and the thiol of CoA-SH / ACP-SH (the wildcard groups "*" that stand for
     the rest of CoA, ACP, UDP… are not counted; a thiol may be gained or lost only as often as the
     number of wildcard groups differs between the two sides).
 
 Steps flagged `transport` must have identical substrate and product sets.
-Free Pi / PPi may be released but not taken up, except in the few steps where phosphate really is a
+CO2 must be drawn explicitly (it carries a carbon students trace), so a step that only balances by
+an invisible CO2 is an error. Free Pi / PPi may be released but not taken up, except in the few steps where phosphate really is a
 substrate (listed under "phosphate_as_substrate" in scripts/balance-known.json): otherwise a
 phosphorylation with a forgotten ATP would balance through free Pi.
 Anything that cannot be closed is an error unless it is listed under "exceptions" in that file
@@ -154,11 +155,12 @@ def check(data_dir, known, pi_substrate=()):
                     diff, wild_diff = residual(step)
                     sol = close(diff, wild_diff, key in pi_substrate)
                     if sol is None:
-                        problem = "cannot be balanced by H2O/Pi/PPi/CO2/NH3/phosphoryl transfer/CoA-SH; residual " + str(
+                        problem = "cannot be balanced by H2O/Pi/PPi/NH3/phosphoryl transfer/CoA-SH; residual " + str(
                             {k: v for k, v in diff.items() if v}
                         )
                     elif sol.get("CO2"):
-                        warnings.append(f"{key} ({step['name']}): CO2 {'released' if sol['CO2'] > 0 else 'consumed'} x{abs(sol['CO2'])} is not drawn as a molecule")
+                        # CO2 (or bicarbonate) is a carbon atom students are asked to track: draw it.
+                        problem = f"CO2 {'released' if sol['CO2'] > 0 else 'consumed'} x{abs(sol['CO2'])} is not drawn as a molecule"
             except ValueError as e:
                 problem = str(e)
             if problem:
@@ -175,12 +177,9 @@ def main():
     kp = ROOT / "scripts" / "balance-known.json"
     cfg = json.loads(kp.read_text()) if kp.exists() else {}
     errors, warnings, checked, used = check(DATA, cfg.get("exceptions", {}), cfg.get("phosphate_as_substrate", {}))
-    if "--report" in sys.argv:
-        for w in warnings:
-            print("warning ", w)
     for e in errors:
         print("error   ", e)
-    print(f"balance: checked {checked} steps, {len(errors)} error(s), {len(warnings)} implicit-CO2 note(s), {len(used)} known exception(s)")
+    print(f"balance: checked {checked} steps, {len(errors)} error(s), {len(used)} known exception(s)")
     return 1 if errors else 0
 
 

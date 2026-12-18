@@ -89,6 +89,14 @@ class BalanceTests(unittest.TestCase):
         self.assertEqual(len(errors), 1)
         self.assertIn("remove it", errors[0])
 
+    def test_invisible_co2_is_an_error_until_drawn(self):
+        decarb = {"id": 8, "name": "Decarboxylase", "substrates": [M("Isocitrate-like", "OC(=O)CC(=O)C(=O)O")], "products": [M("Pyruvate", "CC(=O)C(=O)O")], "atp_change": 0}
+        errors, _, _, _ = run([decarb])
+        self.assertEqual(len(errors), 1)
+        self.assertIn("CO2", errors[0])
+        decarb["products"].append(M("CO2", "O=C=O"))
+        self.assertEqual(run([decarb])[0], [])
+
     def test_phosphate_uptake_needs_an_explicit_allowance(self):
         bad = copy.deepcopy(HK)
         bad["atp_change"] = 0

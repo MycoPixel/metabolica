@@ -110,6 +110,12 @@
           "smiles": "OCC(=O)C(O)C(O)COP(=O)(O)O",
           "carbons": 5,
           "name_es": "Ribulosa-5-fosfato"
+        },
+        {
+          "name": "CO₂",
+          "smiles": "O=C=O",
+          "carbons": 1,
+          "name_es": "CO₂"
         }
       ],
       "name_es": "Reacción de la 6-fosfogluconato deshidrogenasa",
