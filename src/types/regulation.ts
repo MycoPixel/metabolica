@@ -35,3 +35,28 @@ export interface RegulationFact {
   mechanism: string;
   mechanism_es: string;
 }
+
+/**
+ * What kind of signal a non-hormonal control responds to:
+ *  - "energy": the cell's energy charge or redox state (ATP, ADP, AMP, NADH, NADPH)
+ *  - "metabolite": a substrate, product or intermediate acting as feedback or feed-forward (citrate, acetyl-CoA, G6P, fructose-2,6-bisphosphate…)
+ *  - "covalent": reversible modification by a kinase or phosphatase that is not itself a hormone receptor (AMPK, PDK, PKA on a target)
+ */
+export type AllostericSignal = "energy" | "metabolite" | "covalent";
+
+/** A control that comes from the cell's own metabolites rather than from a circulating hormone. */
+export interface AllostericFact {
+  id: string;
+  pathwayId: string;
+  enzyme: string;
+  enzyme_es: string;
+  /** The molecule or kinase that does the regulating, e.g. "AMP", "Citrate", "AMPK". */
+  regulator: string;
+  regulator_es: string;
+  effect: RegulationEffect;
+  signal: AllostericSignal;
+  /** Step id(s) in that pathway's JSON (same rule as RegulationFact.stepIds). */
+  stepIds?: number[];
+  mechanism: string;
+  mechanism_es: string;
+}

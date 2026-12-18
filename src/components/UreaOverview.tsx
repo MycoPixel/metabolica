@@ -1,6 +1,6 @@
 import type { Lang } from "../store/useAppStore";
 
-// One-page overview shown before step 1 of the urea cycle: all five
+// One-page overview shown before step 1 of the urea cycle: all six
 // reactions, their enzymes, the one committed/rate-limiting step, and the
 // ATP cost of disposing of two waste nitrogens as one urea molecule.
 
@@ -17,37 +17,39 @@ const STEPS: Record<Lang, StepRow[]> = {
   en: [
     { n: 1, enzyme: "Carbamoyl phosphate synthetase I", from: "NH₄⁺ + HCO₃⁻", to: "Carbamoyl phosphate", committed: true, atp: -2 },
     { n: 2, enzyme: "Ornithine transcarbamylase", from: "Carbamoyl-P + Ornithine", to: "Citrulline", committed: false, atp: 0 },
-    { n: 3, enzyme: "Argininosuccinate synthetase", from: "Citrulline + Aspartate", to: "Argininosuccinate", committed: false, atp: -2 },
-    { n: 4, enzyme: "Argininosuccinate lyase", from: "Argininosuccinate", to: "Arginine + Fumarate", committed: false, atp: 0 },
-    { n: 5, enzyme: "Arginase", from: "Arginine", to: "Urea + Ornithine", committed: false, atp: 0 },
+    { n: 3, enzyme: "Ornithine–citrulline carrier (ORNT1)", from: "Citrulline (matrix) ⇄ Ornithine (cytosol)", to: "Citrulline (cytosol) + Ornithine (matrix)", committed: false, atp: 0 },
+    { n: 4, enzyme: "Argininosuccinate synthetase", from: "Citrulline + Aspartate", to: "Argininosuccinate", committed: false, atp: -2 },
+    { n: 5, enzyme: "Argininosuccinate lyase", from: "Argininosuccinate", to: "Arginine + Fumarate", committed: false, atp: 0 },
+    { n: 6, enzyme: "Arginase", from: "Arginine", to: "Urea + Ornithine", committed: false, atp: 0 },
   ],
   es: [
     { n: 1, enzyme: "Carbamoil fosfato sintetasa I", from: "NH₄⁺ + HCO₃⁻", to: "Carbamoil fosfato", committed: true, atp: -2 },
     { n: 2, enzyme: "Ornitina transcarbamilasa", from: "Carbamoil-P + Ornitina", to: "Citrulina", committed: false, atp: 0 },
-    { n: 3, enzyme: "Argininosuccinato sintetasa", from: "Citrulina + Aspartato", to: "Argininosuccinato", committed: false, atp: -2 },
-    { n: 4, enzyme: "Argininosuccinato liasa", from: "Argininosuccinato", to: "Arginina + Fumarato", committed: false, atp: 0 },
-    { n: 5, enzyme: "Arginasa", from: "Arginina", to: "Urea + Ornitina", committed: false, atp: 0 },
+    { n: 3, enzyme: "Transportador ornitina–citrulina (ORNT1)", from: "Citrulina (matriz) ⇄ Ornitina (citosol)", to: "Citrulina (citosol) + Ornitina (matriz)", committed: false, atp: 0 },
+    { n: 4, enzyme: "Argininosuccinato sintetasa", from: "Citrulina + Aspartato", to: "Argininosuccinato", committed: false, atp: -2 },
+    { n: 5, enzyme: "Argininosuccinato liasa", from: "Argininosuccinato", to: "Arginina + Fumarato", committed: false, atp: 0 },
+    { n: 6, enzyme: "Arginasa", from: "Arginina", to: "Urea + Ornitina", committed: false, atp: 0 },
   ],
 };
 
 const TXT: Record<Lang, Record<string, string>> = {
   en: {
-    heading: "NH₃ to urea, all five steps",
-    note: "The first two steps happen in the mitochondrion; ornithine transcarbamylase's product, citrulline, is shuttled to the cytosol for the rest",
+    heading: "NH₃ to urea, all six steps",
+    note: "The first two steps happen in the mitochondrial matrix; the ornithine–citrulline carrier (step 3) moves citrulline out to the cytosol for the rest",
     committedTag: "Committed",
     costHeading: "Total cost, per urea",
-    atpSpent: "ATP spent (steps 1 & 3)",
+    atpSpent: "ATP spent (steps 1 & 4)",
     nitrogenIn: "Nitrogen atoms incorporated",
-    footnote: "CPS I is the cycle's single committed, rate-limiting step. The fumarate released in step 4 isn't a dead end — it feeds directly into the TCA cycle, one of the direct physical links between these two pathways. Ornithine regenerated in step 5 returns to the mitochondrion to start the cycle again.",
+    footnote: "CPS I is the cycle's single committed, rate-limiting step. The fumarate released in step 5 isn't a dead end — it feeds directly into the TCA cycle, one of the direct physical links between these two pathways. Ornithine regenerated in step 6 returns to the mitochondrion through the carrier in step 3 to start the cycle again.",
   },
   es: {
-    heading: "De NH₃ a urea, los cinco pasos",
-    note: "Los dos primeros pasos ocurren en la mitocondria; el producto de la ornitina transcarbamilasa, la citrulina, se transporta al citosol para el resto",
+    heading: "De NH₃ a urea, los seis pasos",
+    note: "Los dos primeros pasos ocurren en la matriz mitocondrial; el transportador ornitina–citrulina (paso 3) lleva la citrulina al citosol para el resto",
     committedTag: "Comprometido",
     costHeading: "Costo total, por urea",
-    atpSpent: "ATP gastado (pasos 1 y 3)",
+    atpSpent: "ATP gastado (pasos 1 y 4)",
     nitrogenIn: "Átomos de nitrógeno incorporados",
-    footnote: "La CPS I es el único paso comprometido y limitante de la velocidad del ciclo. El fumarato liberado en el paso 4 no es un callejón sin salida — se reincorpora directamente al ciclo de Krebs, uno de los enlaces físicos directos entre estas dos vías. La ornitina regenerada en el paso 5 regresa a la mitocondria para reiniciar el ciclo.",
+    footnote: "La CPS I es el único paso comprometido y limitante de la velocidad del ciclo. El fumarato liberado en el paso 5 no es un callejón sin salida — se reincorpora directamente al ciclo de Krebs, uno de los enlaces físicos directos entre estas dos vías. La ornitina regenerada en el paso 6 regresa a la mitocondria por el transportador del paso 3 para reiniciar el ciclo.",
   },
 };
 

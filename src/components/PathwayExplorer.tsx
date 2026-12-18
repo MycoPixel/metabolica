@@ -12,9 +12,11 @@ import Delta from "./Delta";
 import EnergyPanel from "./EnergyPanel";
 import RichText from "./RichText";
 import RegulationChips from "./RegulationChips";
+import AllostericChips from "./AllostericChips";
 import StepMeta from "./StepMeta";
 import StepNotes from "./StepNotes";
 import { REGULATION_FACTS } from "../data/regulation";
+import { ALLOSTERIC_FACTS } from "../data/allosteric";
 
 const ElectronTransportDiagram = lazy(() => import("./ElectronTransportDiagram"));
 const ATPYieldSummary = lazy(() => import("./ATPYieldSummary"));
@@ -108,6 +110,12 @@ export default function PathwayExplorer({ pathway, isDark }: { pathway: Pathway;
   const stepRegulationFacts = useMemo(() => {
     if (!step) return [];
     return REGULATION_FACTS.filter((f) => f.pathwayId === pathway.id && f.stepIds?.includes(step.id));
+  }, [pathway.id, step]);
+
+  // Metabolite / energy-charge controls (src/data/allosteric.ts), matched the same way.
+  const stepAllostericFacts = useMemo(() => {
+    if (!step) return [];
+    return ALLOSTERIC_FACTS.filter((f) => f.pathwayId === pathway.id && f.stepIds?.includes(step.id));
   }, [pathway.id, step]);
 
   // Three multiple-choice options for quiz mode: the correct product set
@@ -461,6 +469,8 @@ export default function PathwayExplorer({ pathway, isDark }: { pathway: Pathway;
                 <StepMeta step={step} lang={lang} />
 
                 <RegulationChips facts={stepRegulationFacts} lang={lang} />
+
+                <AllostericChips facts={stepAllostericFacts} lang={lang} />
 
                 {revealed && guessResult && (
                   <div

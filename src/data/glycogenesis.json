@@ -13,12 +13,12 @@
       "nadh_change": 0,
       "fadh2_change": 0,
       "specialContent": "glycogenesisOverview",
-      "description": "Glycogenesis builds the branched glucose polymer that liver and muscle use to store glucose for later. It starts from glucose-6-phosphate — the same molecule that opens glycolysis — and takes only four enzymes to reach a growing glycogen chain: two to activate the sugar as **UDP-glucose**, one to attach it to the chain, and one to carve out the branch points that make glycogen easy to mobilize quickly. The whole pathway costs the energetic equivalent of **one ATP** per glucose added (spent as UTP), which is why it only runs when the cell has fuel to spare — driven by insulin after a meal.",
+      "description": "Glycogenesis builds the branched glucose polymer that liver and muscle use to store glucose for later. It starts from glucose-6-phosphate — the same molecule that opens glycolysis — and takes only five enzymes to reach a growing glycogen chain: two to activate the sugar as **UDP-glucose**, glycogenin to build the first primer, one to attach more glucose to the chain, and one to carve out the branch points that make glycogen easy to mobilize quickly. The whole pathway costs the energetic equivalent of **one ATP** per glucose added (spent as UTP), which is why it only runs when the cell has fuel to spare — driven by insulin after a meal.",
       "substrates": [],
       "products": [],
       "name_es": "De la glucosa-6-P al glucógeno, de un vistazo",
       "enzyme_es": "",
-      "description_es": "La glucogénesis construye el polímero ramificado de glucosa que el hígado y el músculo usan para almacenar glucosa para más tarde. Comienza a partir de la glucosa-6-fosfato — la misma molécula con la que abre la glucólisis — y necesita solo cuatro enzimas para llegar a una cadena de glucógeno en crecimiento: dos para activar el azúcar como **UDP-glucosa**, una para unirla a la cadena, y una para tallar los puntos de ramificación que hacen que el glucógeno sea fácil de movilizar rápidamente. Toda la vía cuesta el equivalente energético de **un ATP** por cada glucosa añadida (gastado como UTP), razón por la cual solo funciona cuando la célula tiene combustible de sobra — impulsada por la insulina después de una comida."
+      "description_es": "La glucogénesis construye el polímero ramificado de glucosa que el hígado y el músculo usan para almacenar glucosa para más tarde. Comienza a partir de la glucosa-6-fosfato — la misma molécula con la que abre la glucólisis — y necesita solo cinco enzimas para llegar a una cadena de glucógeno en crecimiento: dos para activar el azúcar como **UDP-glucosa**, la glucogenina para construir el primer cebador, una para añadir más glucosa a la cadena, y una para tallar los puntos de ramificación que hacen que el glucógeno sea fácil de movilizar rápidamente. Toda la vía cuesta el equivalente energético de **un ATP** por cada glucosa añadida (gastado como UTP), razón por la cual solo funciona cuando la célula tiene combustible de sobra — impulsada por la insulina después de una comida."
     },
     {
       "id": 2,
@@ -100,6 +100,48 @@
     },
     {
       "id": 4,
+      "name": "Glycogenin reaction",
+      "name_es": "Reacción de la glucogenina",
+      "enzyme": "Glycogenin (self-glucosylating primer)",
+      "enzyme_es": "Glucogenina (cebador autoglucosilante)",
+      "atp_change": 0,
+      "nadh_change": 0,
+      "fadh2_change": 0,
+      "description": "Glycogen synthase cannot start a chain from nothing. The protein **glycogenin** first attaches a glucose from UDP-glucose to the hydroxyl of its own Tyr195, then extends it to a chain of about eight α-1,4-linked glucoses, glucosylating itself. This little oligosaccharide is the primer that glycogen synthase then lengthens. It happens once per new granule, not once per glucose added.",
+      "description_es": "La glucógeno sintasa no puede iniciar una cadena desde cero. La proteína **glucogenina** une primero una glucosa de la UDP-glucosa al hidroxilo de su propia Tyr195 y luego la extiende hasta una cadena de unas ocho glucosas unidas por enlaces α-1,4, glucosilándose a sí misma. Este pequeño oligosacárido es el cebador que la glucógeno sintasa alarga después. Ocurre una vez por cada gránulo nuevo, no una vez por cada glucosa añadida.",
+      "substrates": [
+        {
+          "name": "UDP-glucose",
+          "smiles": "*OC1C(O)C(O)C(O)C(CO)O1",
+          "groupLabel": "UDP",
+          "carbons": 6,
+          "approximateCarbons": true,
+          "name_es": "UDP-glucosa"
+        },
+        {
+          "name": "Glycogenin (Tyr-195)",
+          "smiles": "O*",
+          "groupLabel": "Glycogenin",
+          "name_es": "Glucogenina (Tyr-195)"
+        }
+      ],
+      "products": [
+        {
+          "name": "Glycogenin primer (~8 glucose residues)",
+          "smiles": "*OC1C(O)C(O)C(O)C(CO)O1",
+          "groupLabel": "α-1,4",
+          "carbons": 6,
+          "approximateCarbons": true,
+          "name_es": "Cebador de glucogenina (~8 residuos de glucosa)"
+        }
+      ],
+      "ec": "2.4.1.186",
+      "compartment": "cytosol",
+      "clinical": "GYG1 mutations cause glycogen storage disease XV: polyglucosan-body myopathy, sometimes with cardiomyopathy.",
+      "clinical_es": "Las mutaciones de GYG1 causan la glucogenosis XV: miopatía con cuerpos de poliglucosano, a veces con miocardiopatía."
+    },
+    {
+      "id": 5,
       "name": "Glycogen synthase reaction",
       "enzyme": "Glycogen synthase",
       "atp_change": 0,
@@ -147,22 +189,22 @@
       ]
     },
     {
-      "id": 5,
+      "id": 6,
       "name": "Round and round, one glucose at a time",
       "enzyme": "",
       "atp_change": 0,
       "nadh_change": 0,
       "fadh2_change": 0,
       "specialContent": "note",
-      "description": "Steps 1 through 3 repeat over and over, one glucose-6-phosphate at a time, extending the chain by a single residue with each turn — a single glycogen granule can end up with tens of thousands of glucose units. Left unchecked, though, glycogen synthase can only ever make long, unbranched chains with a single non-reducing end. That's a problem: branching is what lets the next pathway, glycogenolysis, pull glucose off many ends of the molecule simultaneously.",
+      "description": "Steps 1, 2 and 4 repeat over and over, one glucose-6-phosphate at a time, extending the chain by a single residue with each turn — a single glycogen granule can end up with tens of thousands of glucose units. Left unchecked, though, glycogen synthase can only ever make long, unbranched chains with a single non-reducing end. That's a problem: branching is what lets the next pathway, glycogenolysis, pull glucose off many ends of the molecule simultaneously.",
       "substrates": [],
       "products": [],
       "name_es": "Vuelta tras vuelta, una glucosa a la vez",
       "enzyme_es": "",
-      "description_es": "Los pasos 1 a 3 se repiten una y otra vez, una glucosa-6-fosfato a la vez, extendiendo la cadena en un residuo con cada vuelta — un solo gránulo de glucógeno puede terminar con decenas de miles de unidades de glucosa. Sin embargo, sin control, la glucógeno sintasa solo puede formar cadenas largas y sin ramificar, con un único extremo no reductor. Eso es un problema: la ramificación es lo que permite que la siguiente vía, la glucogenólisis, extraiga glucosa de muchos extremos de la molécula a la vez."
+      "description_es": "Los pasos 1, 2 y 4 se repiten una y otra vez, una glucosa-6-fosfato a la vez, extendiendo la cadena en un residuo con cada vuelta — un solo gránulo de glucógeno puede terminar con decenas de miles de unidades de glucosa. Sin embargo, sin control, la glucógeno sintasa solo puede formar cadenas largas y sin ramificar, con un único extremo no reductor. Eso es un problema: la ramificación es lo que permite que la siguiente vía, la glucogenólisis, extraiga glucosa de muchos extremos de la molécula a la vez."
     },
     {
-      "id": 6,
+      "id": 7,
       "name": "Branching enzyme reaction",
       "enzyme": "Glycogen branching enzyme (amylo-(1,4→1,6)-transglycosylase)",
       "atp_change": 0,

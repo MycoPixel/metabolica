@@ -19,51 +19,55 @@ interface StepRow {
 
 const STEPS: Record<Lang, StepRow[]> = {
   en: [
-    { n: 1, enzyme: "Acetyl-CoA carboxylase (ACC)", from: "Acetyl-CoA + HCO₃⁻", to: "Malonyl-CoA", committed: true, note: "−1 ATP" },
-    { n: 2, enzyme: "Acetyl-CoA-ACP transacylase", from: "Acetyl-CoA", to: "Acetyl-ACP", committed: false },
-    { n: 3, enzyme: "Malonyl-CoA-ACP transacylase", from: "Malonyl-CoA", to: "Malonyl-ACP", committed: false },
-    { n: 4, enzyme: "β-Ketoacyl-ACP synthase (KS)", from: "Acetyl-ACP + Malonyl-ACP", to: "Acetoacetyl-ACP + CO₂", committed: false },
-    { n: 5, enzyme: "β-Ketoacyl-ACP reductase", from: "Acetoacetyl-ACP", to: "D-3-Hydroxybutyryl-ACP", committed: false, note: "uses NADPH" },
-    { n: 6, enzyme: "β-Hydroxyacyl-ACP dehydratase", from: "D-3-Hydroxybutyryl-ACP", to: "Crotonyl-ACP", committed: false },
-    { n: 7, enzyme: "Enoyl-ACP reductase", from: "Crotonyl-ACP", to: "Butyryl-ACP", committed: false, note: "uses NADPH" },
-    { n: 8, enzyme: "Thioesterase (TE)", from: "Palmitoyl-ACP", to: "Palmitate", committed: false },
+    { n: 1, enzyme: "Mitochondrial citrate carrier", from: "Citrate (matrix)", to: "Citrate (cytosol)", committed: false },
+    { n: 2, enzyme: "ATP-citrate lyase (ACLY)", from: "Citrate", to: "Acetyl-CoA + Oxaloacetate", committed: false, note: "−1 ATP" },
+    { n: 3, enzyme: "Acetyl-CoA carboxylase (ACC)", from: "Acetyl-CoA + HCO₃⁻", to: "Malonyl-CoA", committed: true, note: "−1 ATP" },
+    { n: 4, enzyme: "Acetyl-CoA-ACP transacylase", from: "Acetyl-CoA", to: "Acetyl-ACP", committed: false },
+    { n: 5, enzyme: "Malonyl-CoA-ACP transacylase", from: "Malonyl-CoA", to: "Malonyl-ACP", committed: false },
+    { n: 6, enzyme: "β-Ketoacyl-ACP synthase (KS)", from: "Acetyl-ACP + Malonyl-ACP", to: "Acetoacetyl-ACP + CO₂", committed: false },
+    { n: 7, enzyme: "β-Ketoacyl-ACP reductase", from: "Acetoacetyl-ACP", to: "D-3-Hydroxybutyryl-ACP", committed: false, note: "uses NADPH" },
+    { n: 8, enzyme: "β-Hydroxyacyl-ACP dehydratase", from: "D-3-Hydroxybutyryl-ACP", to: "Crotonyl-ACP", committed: false },
+    { n: 9, enzyme: "Enoyl-ACP reductase", from: "Crotonyl-ACP", to: "Butyryl-ACP", committed: false, note: "uses NADPH" },
+    { n: 10, enzyme: "Thioesterase (TE)", from: "Palmitoyl-ACP", to: "Palmitate", committed: false },
   ],
   es: [
-    { n: 1, enzyme: "Acetil-CoA carboxilasa (ACC)", from: "Acetil-CoA + HCO₃⁻", to: "Malonil-CoA", committed: true, note: "−1 ATP" },
-    { n: 2, enzyme: "Acetil-CoA-ACP transacilasa", from: "Acetil-CoA", to: "Acetil-ACP", committed: false },
-    { n: 3, enzyme: "Malonil-CoA-ACP transacilasa", from: "Malonil-CoA", to: "Malonil-ACP", committed: false },
-    { n: 4, enzyme: "β-Cetoacil-ACP sintasa (KS)", from: "Acetil-ACP + Malonil-ACP", to: "Acetoacetil-ACP + CO₂", committed: false },
-    { n: 5, enzyme: "β-Cetoacil-ACP reductasa", from: "Acetoacetil-ACP", to: "D-3-Hidroxibutiril-ACP", committed: false, note: "usa NADPH" },
-    { n: 6, enzyme: "β-Hidroxiacil-ACP deshidratasa", from: "D-3-Hidroxibutiril-ACP", to: "Crotonil-ACP", committed: false },
-    { n: 7, enzyme: "Enoil-ACP reductasa", from: "Crotonil-ACP", to: "Butiril-ACP", committed: false, note: "usa NADPH" },
-    { n: 8, enzyme: "Tioesterasa (TE)", from: "Palmitoil-ACP", to: "Palmitato", committed: false },
+    { n: 1, enzyme: "Transportador mitocondrial de citrato", from: "Citrato (matriz)", to: "Citrato (citosol)", committed: false },
+    { n: 2, enzyme: "ATP-citrato liasa (ACLY)", from: "Citrato", to: "Acetil-CoA + Oxalacetato", committed: false, note: "−1 ATP" },
+    { n: 3, enzyme: "Acetil-CoA carboxilasa (ACC)", from: "Acetil-CoA + HCO₃⁻", to: "Malonil-CoA", committed: true, note: "−1 ATP" },
+    { n: 4, enzyme: "Acetil-CoA-ACP transacilasa", from: "Acetil-CoA", to: "Acetil-ACP", committed: false },
+    { n: 5, enzyme: "Malonil-CoA-ACP transacilasa", from: "Malonil-CoA", to: "Malonil-ACP", committed: false },
+    { n: 6, enzyme: "β-Cetoacil-ACP sintasa (KS)", from: "Acetil-ACP + Malonil-ACP", to: "Acetoacetil-ACP + CO₂", committed: false },
+    { n: 7, enzyme: "β-Cetoacil-ACP reductasa", from: "Acetoacetil-ACP", to: "D-3-Hidroxibutiril-ACP", committed: false, note: "usa NADPH" },
+    { n: 8, enzyme: "β-Hidroxiacil-ACP deshidratasa", from: "D-3-Hidroxibutiril-ACP", to: "Crotonil-ACP", committed: false },
+    { n: 9, enzyme: "Enoil-ACP reductasa", from: "Crotonil-ACP", to: "Butiril-ACP", committed: false, note: "usa NADPH" },
+    { n: 10, enzyme: "Tioesterasa (TE)", from: "Palmitoil-ACP", to: "Palmitato", committed: false },
   ],
 };
 
 const TXT: Record<Lang, Record<string, string>> = {
   en: {
-    segmentA: "Committed step — step 1",
-    segmentANote: "Spends the pathway's only ATP; regulated by citrate/insulin (on) and palmitoyl-CoA/glucagon (off)",
-    segmentB: "One elongation round, repeats seven times — steps 2–7",
-    segmentBNote: "Load, condense, and reduce twice with NADPH; butyryl-ACP from step 7 goes right back in as the acetyl-ACP for the next round",
-    segmentC: "Termination — step 8",
+    segmentA: "Getting acetyl-CoA out and the committed step — steps 1–3",
+    segmentANote: "ATP-citrate lyase spends 1 ATP per acetyl-CoA, and ACC spends 1 more per malonyl-CoA; ACC is regulated by citrate/insulin (on) and palmitoyl-CoA/glucagon (off)",
+    segmentB: "One elongation round, repeats seven times — steps 4–9",
+    segmentBNote: "Load, condense, and reduce twice with NADPH; butyryl-ACP from step 9 goes right back in as the acetyl-ACP for the next round",
+    segmentC: "Termination — step 10",
     segmentCNote: "Once the chain hits 16 carbons it's cut free as palmitate",
     committedTag: "Committed",
     costHeading: "Total cost, per palmitate",
-    atpSpent: "ATP spent (7 rounds × step 1)",
+    atpSpent: "ATP spent (7 × step 3 + 8 × step 2)",
     nadphSpent: "NADPH spent (7 rounds × 2)",
     footnote: "This pathway runs on NADPH, not NADH — a separate reducing pool built mostly by the pentose phosphate pathway and malic enzyme — which is why the app's usual ATP/NADH/FADH₂ tracker is hidden here rather than showing misleading numbers.",
   },
   es: {
-    segmentA: "Paso comprometido — paso 1",
-    segmentANote: "Gasta el único ATP de la vía; regulado por citrato/insulina (activan) y palmitoil-CoA/glucagón (inactivan)",
-    segmentB: "Una vuelta de elongación, se repite siete veces — pasos 2–7",
-    segmentBNote: "Cargar, condensar y reducir dos veces con NADPH; el butiril-ACP del paso 7 regresa directamente como el acetil-ACP de la siguiente vuelta",
-    segmentC: "Terminación — paso 8",
+    segmentA: "Sacar el acetil-CoA y paso comprometido — pasos 1–3",
+    segmentANote: "La ATP-citrato liasa gasta 1 ATP por acetil-CoA y la ACC gasta 1 más por malonil-CoA; la ACC se regula por citrato/insulina (activan) y palmitoil-CoA/glucagón (inactivan)",
+    segmentB: "Una vuelta de elongación, se repite siete veces — pasos 4–9",
+    segmentBNote: "Cargar, condensar y reducir dos veces con NADPH; el butiril-ACP del paso 9 regresa directamente como el acetil-ACP de la siguiente vuelta",
+    segmentC: "Terminación — paso 10",
     segmentCNote: "Una vez que la cadena alcanza los 16 carbonos, se libera como palmitato",
     committedTag: "Comprometido",
     costHeading: "Costo total, por palmitato",
-    atpSpent: "ATP gastado (7 vueltas × paso 1)",
+    atpSpent: "ATP gastado (7 × paso 3 + 8 × paso 2)",
     nadphSpent: "NADPH gastado (7 vueltas × 2)",
     footnote: "Esta vía funciona con NADPH, no con NADH — un depósito reductor separado, construido principalmente por la vía de las pentosas fosfato y la enzima málica — razón por la cual el rastreador habitual de ATP/NADH/FADH₂ de la aplicación está oculto aquí en lugar de mostrar cifras engañosas.",
   },
@@ -99,9 +103,9 @@ function StepRowView({ row, committedTag }: { row: StepRow; committedTag: string
 
 export default function FattyAcidSynthesisOverview({ lang }: { lang: Lang }) {
   const rows = STEPS[lang];
-  const committed = rows.slice(0, 1);
-  const cycle = rows.slice(1, 7);
-  const termination = rows.slice(7, 8);
+  const committed = rows.slice(0, 3);
+  const cycle = rows.slice(3, 9);
+  const termination = rows.slice(9, 10);
   const txt = TXT[lang];
 
   return (
@@ -157,7 +161,7 @@ export default function FattyAcidSynthesisOverview({ lang }: { lang: Lang }) {
         <div className="grid grid-cols-2 gap-2">
           <div className="px-3 py-3 rounded-xl border-2 border-atp dark:border-atp-dark">
             <div className="text-[0.65rem] text-parchment-soft dark:text-chalkboard-soft">{txt.atpSpent}</div>
-            <div className="font-mono text-lg font-bold text-atp dark:text-atp-dark">−7 ATP</div>
+            <div className="font-mono text-lg font-bold text-atp dark:text-atp-dark">−15 ATP</div>
           </div>
           <div className="px-3 py-3 rounded-xl border-2 border-fadh2 dark:border-fadh2-dark">
             <div className="text-[0.65rem] text-parchment-soft dark:text-chalkboard-soft">{txt.nadphSpent}</div>

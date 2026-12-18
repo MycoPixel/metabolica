@@ -17,8 +17,8 @@
       "nadh_change": 0,
       "fadh2_change": 0,
       "specialContent": "gluconeogenesisOverview",
-      "description": "Before working through each reaction in detail, here's the whole pathway on one page: all eleven steps, their enzymes, and where the energy goes. Gluconeogenesis is essentially glycolysis run backward, but it can't just reverse glycolysis's three irreversible steps — instead it routes around them with **three bypass reactions**, carried out by four enzymes: pyruvate carboxylase and PEP carboxykinase together bypass pyruvate kinase, fructose-1,6-bisphosphatase bypasses PFK-1, and glucose-6-phosphatase bypasses hexokinase. Unlike glycolysis, there's no payoff phase here — every step either costs energy or is free, for a total investment of **6 ATP-equivalents and 2 NADH** per glucose rebuilt.",
-      "description_es": "Antes de recorrer cada reacción en detalle, aquí está toda la vía en una sola página: los once pasos, sus enzimas, y hacia dónde va la energía. La gluconeogénesis es esencialmente la glucólisis ejecutada en reversa, pero no puede simplemente invertir los tres pasos irreversibles de la glucólisis — en su lugar, los evade con **tres reacciones de bypass**, realizadas por cuatro enzimas: la piruvato carboxilasa y la PEP carboxiquinasa juntas evitan la piruvato quinasa, la fructosa-1,6-bisfosfatasa evita la PFK-1, y la glucosa-6-fosfatasa evita la hexoquinasa. A diferencia de la glucólisis, aquí no hay fase de beneficio — cada paso o cuesta energía o es gratuito, para una inversión total de **6 equivalentes de ATP y 2 NADH** por cada glucosa reconstruida.",
+      "description": "Before working through each reaction in detail, here's the whole pathway on one page: all fourteen steps, including the three that carry oxaloacetate out of the mitochondrion,, their enzymes, and where the energy goes. Gluconeogenesis is essentially glycolysis run backward, but it can't just reverse glycolysis's three irreversible steps — instead it routes around them with **three bypass reactions**, carried out by four enzymes: pyruvate carboxylase and PEP carboxykinase together bypass pyruvate kinase, fructose-1,6-bisphosphatase bypasses PFK-1, and glucose-6-phosphatase bypasses hexokinase. Unlike glycolysis, there's no payoff phase here — every step either costs energy or is free, for a total investment of **6 ATP-equivalents and 2 NADH** per glucose rebuilt.",
+      "description_es": "Antes de recorrer cada reacción en detalle, aquí está toda la vía en una sola página: los catorce pasos, incluidos los tres que sacan el oxaloacetato de la mitocondria,, sus enzimas, y hacia dónde va la energía. La gluconeogénesis es esencialmente la glucólisis ejecutada en reversa, pero no puede simplemente invertir los tres pasos irreversibles de la glucólisis — en su lugar, los evade con **tres reacciones de bypass**, realizadas por cuatro enzimas: la piruvato carboxilasa y la PEP carboxiquinasa juntas evitan la piruvato quinasa, la fructosa-1,6-bisfosfatasa evita la PFK-1, y la glucosa-6-fosfatasa evita la hexoquinasa. A diferencia de la glucólisis, aquí no hay fase de beneficio — cada paso o cuesta energía o es gratuito, para una inversión total de **6 equivalentes de ATP y 2 NADH** por cada glucosa reconstruida.",
       "substrates": [],
       "products": []
     },
@@ -31,8 +31,8 @@
       "atp_change": -2,
       "nadh_change": 0,
       "fadh2_change": 0,
-      "description": "Gluconeogenesis begins inside the mitochondrion. This biotin-dependent enzyme carboxylates pyruvate to oxaloacetate using bicarbonate (HCO₃⁻) as the carbon source, and is allosterically activated by acetyl-CoA — the first of three bypass reactions that route around glycolysis's irreversible steps. Each carboxylation costs one ATP, so **two** are spent making enough oxaloacetate for one glucose.",
-      "description_es": "La gluconeogénesis comienza dentro de la mitocondria. Esta enzima dependiente de biotina carboxila el piruvato a oxaloacetato usando bicarbonato (HCO₃⁻) como fuente de carbono, y se activa alostéricamente por acetil-CoA — la primera de tres reacciones de bypass que evitan los pasos irreversibles de la glucólisis. Cada carboxilación cuesta un ATP, así que se gastan **dos** para producir suficiente oxaloacetato para una glucosa.",
+      "description": "Gluconeogenesis begins inside the mitochondrion. This biotin-dependent enzyme carboxylates pyruvate to oxaloacetate using bicarbonate (HCO₃⁻) as the carbon source (oxaloacetate cannot leave the mitochondrion itself, so the next three steps carry it out as malate), and is allosterically activated by acetyl-CoA — the first of three bypass reactions that route around glycolysis's irreversible steps. Each carboxylation costs one ATP, so **two** are spent making enough oxaloacetate for one glucose.",
+      "description_es": "La gluconeogénesis comienza dentro de la mitocondria. Esta enzima dependiente de biotina carboxila el piruvato a oxaloacetato usando bicarbonato (HCO₃⁻) como fuente de carbono (el oxaloacetato no puede salir de la mitocondria por sí mismo, así que los tres pasos siguientes lo sacan como malato), y se activa alostéricamente por acetil-CoA — la primera de tres reacciones de bypass que evitan los pasos irreversibles de la glucólisis. Cada carboxilación cuesta un ATP, así que se gastan **dos** para producir suficiente oxaloacetato para una glucosa.",
       "substrates": [
         {
           "name": "Pyruvate",
@@ -66,10 +66,117 @@
         "lehninger-8e-14",
         "lehninger-8e-23",
         "ommbid"
+      ],
+      "cofactors": [
+        {
+          "name": "Biotin",
+          "name_es": "Biotina",
+          "vitamin": "B₇"
+        }
       ]
     },
     {
       "id": 3,
+      "name": "Mitochondrial malate dehydrogenase reaction",
+      "name_es": "Reacción de la malato deshidrogenasa mitocondrial",
+      "enzyme": "Malate dehydrogenase, mitochondrial (MDH2)",
+      "enzyme_es": "Malato deshidrogenasa mitocondrial (MDH2)",
+      "atp_change": 0,
+      "nadh_change": -2,
+      "fadh2_change": 0,
+      "description": "Oxaloacetate cannot cross the inner mitochondrial membrane, so before leaving it is reduced to malate by the mitochondrial MDH, using NADH. This is the TCA cycle's last step run backwards, which works here because the matrix NADH/NAD⁺ ratio is high.",
+      "description_es": "El oxaloacetato no puede cruzar la membrana mitocondrial interna, así que antes de salir se reduce a malato por la MDH mitocondrial, usando NADH. Es el último paso del ciclo de Krebs recorrido en sentido inverso, algo posible aquí porque la razón NADH/NAD⁺ de la matriz es alta.",
+      "substrates": [
+        {
+          "name": "Oxaloacetate (matrix)",
+          "smiles": "OC(=O)CC(=O)C(=O)O",
+          "carbons": 4,
+          "name_es": "Oxaloacetato (matriz)",
+          "multiplier": 2
+        }
+      ],
+      "products": [
+        {
+          "name": "Malate (matrix)",
+          "smiles": "OC(=O)C(O)CC(=O)O",
+          "carbons": 4,
+          "name_es": "Malato (matriz)",
+          "multiplier": 2
+        }
+      ],
+      "ec": "1.1.1.37",
+      "compartment": "matrix",
+      "dG0prime": -29.7,
+      "dG_source": "Lehninger 8e, Ch. 16 (reverse of the TCA step)"
+    },
+    {
+      "id": 4,
+      "name": "Mitochondrial malate carrier",
+      "name_es": "Transportador mitocondrial de malato",
+      "enzyme": "Dicarboxylate carrier (SLC25A10) / malate–α-ketoglutarate carrier (SLC25A11)",
+      "enzyme_es": "Transportador de dicarboxilatos (SLC25A10) / transportador malato–α-cetoglutarato (SLC25A11)",
+      "atp_change": 0,
+      "nadh_change": 0,
+      "fadh2_change": 0,
+      "description": "Malate leaves the matrix through an inner-membrane carrier, exchanged for phosphate or α-ketoglutarate. This is the route by which the carbon skeleton of pyruvate gets to the cytosol.",
+      "description_es": "El malato sale de la matriz por un transportador de la membrana interna, a cambio de fosfato o de α-cetoglutarato. Es la vía por la que el esqueleto carbonado del piruvato llega al citosol.",
+      "substrates": [
+        {
+          "name": "Malate (matrix)",
+          "smiles": "OC(=O)C(O)CC(=O)O",
+          "carbons": 4,
+          "name_es": "Malato (matriz)",
+          "multiplier": 2
+        }
+      ],
+      "products": [
+        {
+          "name": "Malate (cytosol)",
+          "smiles": "OC(=O)C(O)CC(=O)O",
+          "carbons": 4,
+          "name_es": "Malato (citosol)",
+          "multiplier": 2
+        }
+      ],
+      "transport": true,
+      "compartment": "inner_membrane"
+    },
+    {
+      "id": 5,
+      "name": "Cytosolic malate dehydrogenase reaction",
+      "name_es": "Reacción de la malato deshidrogenasa citosólica",
+      "enzyme": "Malate dehydrogenase, cytosolic (MDH1)",
+      "enzyme_es": "Malato deshidrogenasa citosólica (MDH1)",
+      "atp_change": 0,
+      "nadh_change": 2,
+      "fadh2_change": 0,
+      "description": "In the cytosol, MDH1 oxidises malate back to oxaloacetate and, in doing so, **makes cytosolic NADH**. That is exactly the reducing power the cytosolic GAPDH reaction needs later in the pathway, so the malate route carries both the carbon and the NADH out of the mitochondrion. (When lactate is the starting material, LDH already makes cytosolic NADH, so this requirement is met another way.)",
+      "description_es": "En el citosol, la MDH1 oxida el malato de vuelta a oxaloacetato y, al hacerlo, **produce NADH citosólico**. Es justamente el poder reductor que la reacción de la GAPDH citosólica necesita más adelante en la vía, así que la ruta del malato saca de la mitocondria tanto el carbono como el NADH. (Cuando el material de partida es lactato, la LDH ya genera NADH citosólico y ese requerimiento se cubre de otra forma.)",
+      "substrates": [
+        {
+          "name": "Malate (cytosol)",
+          "smiles": "OC(=O)C(O)CC(=O)O",
+          "carbons": 4,
+          "name_es": "Malato (citosol)",
+          "multiplier": 2
+        }
+      ],
+      "products": [
+        {
+          "name": "Oxaloacetate (cytosol)",
+          "smiles": "OC(=O)CC(=O)C(=O)O",
+          "carbons": 4,
+          "name_es": "Oxaloacetato (citosol)",
+          "multiplier": 2
+        }
+      ],
+      "ec": "1.1.1.37",
+      "compartment": "cytosol",
+      "dG0prime": 29.7,
+      "dG_source": "Lehninger 8e, Ch. 16"
+    },
+    {
+      "id": 6,
       "name": "PEP carboxykinase reaction",
       "name_es": "Reacción de la PEP carboxiquinasa",
       "enzyme": "Phosphoenolpyruvate carboxykinase (PEPCK)",
@@ -77,8 +184,8 @@
       "atp_change": -2,
       "nadh_change": 0,
       "fadh2_change": 0,
-      "description": "PEPCK immediately decarboxylates oxaloacetate again — releasing the very CO₂ that pyruvate carboxylase just added — while phosphorylating it with GTP to form phosphoenolpyruvate. That decarboxylation is what makes an otherwise costly reaction thermodynamically favorable. Counting the GTP as an ATP equivalent, this step spends **two** more.",
-      "description_es": "La PEPCK descarboxila de inmediato el oxaloacetato — liberando el mismo CO₂ que la piruvato carboxilasa acababa de añadir — mientras lo fosforila con GTP para formar fosfoenolpiruvato. Esa descarboxilación es lo que hace que una reacción, de otro modo costosa, sea termodinámicamente favorable. Contando el GTP como un equivalente de ATP, este paso gasta **dos** más.",
+      "description": "In the cytosol, PEPCK decarboxylates that oxaloacetate again — releasing the very CO₂ that pyruvate carboxylase just added — while phosphorylating it with GTP to form phosphoenolpyruvate. That decarboxylation is what makes an otherwise costly reaction thermodynamically favorable. Counting the GTP as an ATP equivalent, this step spends **two** more.",
+      "description_es": "En el citosol, la PEPCK vuelve a descarboxilar ese oxaloacetato — liberando el mismo CO₂ que la piruvato carboxilasa acababa de añadir — mientras lo fosforila con GTP para formar fosfoenolpiruvato. Esa descarboxilación es lo que hace que una reacción, de otro modo costosa, sea termodinámicamente favorable. Contando el GTP como un equivalente de ATP, este paso gasta **dos** más.",
       "substrates": [
         {
           "name": "Oxaloacetate",
@@ -122,7 +229,7 @@
       ]
     },
     {
-      "id": 4,
+      "id": 7,
       "name": "Enolase (reversed)",
       "name_es": "Enolasa (en reversa)",
       "enzyme": "Enolase",
@@ -156,7 +263,7 @@
       "dG_source": "Lehninger 8e, Ch. 14"
     },
     {
-      "id": 5,
+      "id": 8,
       "name": "Phosphoglycerate mutase (reversed)",
       "name_es": "Fosfoglicerato mutasa (en reversa)",
       "enzyme": "Phosphoglycerate mutase",
@@ -190,7 +297,7 @@
       "dG_source": "Lehninger 8e, Ch. 14"
     },
     {
-      "id": 6,
+      "id": 9,
       "name": "Phosphoglycerate kinase (reversed)",
       "name_es": "Fosfoglicerato quinasa (en reversa)",
       "enzyme": "Phosphoglycerate kinase",
@@ -224,7 +331,7 @@
       "dG_source": "Lehninger 8e, Ch. 14"
     },
     {
-      "id": 7,
+      "id": 10,
       "name": "GAPDH reaction (reversed)",
       "name_es": "Reacción de la GAPDH (en reversa)",
       "enzyme": "Glyceraldehyde-3-phosphate dehydrogenase",
@@ -258,7 +365,7 @@
       "dG_source": "Lehninger 8e, Ch. 14"
     },
     {
-      "id": 8,
+      "id": 11,
       "name": "Triose phosphate isomerase (reversed)",
       "name_es": "Triosa fosfato isomerasa (en reversa)",
       "enzyme": "Triose phosphate isomerase",
@@ -290,7 +397,7 @@
       "dG_source": "Lehninger 8e, Ch. 14"
     },
     {
-      "id": 9,
+      "id": 12,
       "name": "Aldolase condensation",
       "name_es": "Condensación de la aldolasa",
       "enzyme": "Aldolase",
@@ -328,7 +435,7 @@
       "dG_source": "Lehninger 8e, Ch. 14"
     },
     {
-      "id": 10,
+      "id": 13,
       "name": "Fructose-1,6-bisphosphatase reaction",
       "name_es": "Reacción de la fructosa-1,6-bisfosfatasa",
       "enzyme": "Fructose-1,6-bisphosphatase",
@@ -367,7 +474,7 @@
       ]
     },
     {
-      "id": 11,
+      "id": 14,
       "name": "Phosphoglucose isomerase (reversed)",
       "name_es": "Fosfoglucosa isomerasa (en reversa)",
       "enzyme": "Phosphoglucose isomerase",
@@ -399,7 +506,7 @@
       "dG_source": "Lehninger 8e, Ch. 14"
     },
     {
-      "id": 12,
+      "id": 15,
       "name": "Glucose-6-phosphatase reaction",
       "name_es": "Reacción de la glucosa-6-fosfatasa",
       "enzyme": "Glucose-6-phosphatase",

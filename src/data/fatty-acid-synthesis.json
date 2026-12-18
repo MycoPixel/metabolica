@@ -18,13 +18,83 @@
       "nadh_change": 0,
       "fadh2_change": 0,
       "specialContent": "fattyAcidSynthesisOverview",
-      "description": "Before working through each reaction, here's the whole pathway on one page: the committed step, the elongation cycle, and termination. Acetyl-CoA carboxylase spends the pathway's only ATP to make malonyl-CoA; the six-reaction elongation cycle that follows then repeats **seven** times, spending two **NADPH** per round, until the chain reaches palmitate's 16 carbons and a thioesterase cuts it free. Note that this pathway runs on NADPH rather than NADH, so the app's usual energy tracker is hidden here — the numbers below tell the real story instead.",
-      "description_es": "Antes de recorrer cada reacción, aquí está toda la vía en una sola página: el paso comprometido, el ciclo de elongación, y la terminación. La acetil-CoA carboxilasa gasta el único ATP de la vía para producir malonil-CoA; el ciclo de elongación de seis reacciones que sigue se repite entonces **siete** veces, gastando dos **NADPH** por vuelta, hasta que la cadena alcanza los 16 carbonos del palmitato y una tioesterasa la libera. Nótese que esta vía funciona con NADPH en lugar de NADH, así que el rastreador de energía habitual de la aplicación está oculto aquí — las cifras de abajo cuentan la historia real.",
+      "description": "Before working through each reaction, here's the whole pathway on one page: getting acetyl-CoA out of the mitochondrion, the committed step, the elongation cycle, and termination. ATP-citrate lyase spends one ATP per acetyl-CoA delivered, and acetyl-CoA carboxylase spends one more per malonyl-CoA; the six-reaction elongation cycle that follows then repeats **seven** times, spending two **NADPH** per round, until the chain reaches palmitate's 16 carbons and a thioesterase cuts it free. Note that this pathway runs on NADPH rather than NADH, so the app's usual energy tracker is hidden here — the numbers below tell the real story instead.",
+      "description_es": "Antes de recorrer cada reacción, aquí está toda la vía en una sola página: la salida del acetil-CoA de la mitocondria, el paso comprometido, el ciclo de elongación y la terminación. La ATP-citrato liasa gasta un ATP por cada acetil-CoA entregado, y la acetil-CoA carboxilasa gasta uno más por cada malonil-CoA; el ciclo de elongación de seis reacciones que sigue se repite entonces **siete** veces, gastando dos **NADPH** por vuelta, hasta que la cadena alcanza los 16 carbonos del palmitato y una tioesterasa la libera. Nótese que esta vía funciona con NADPH en lugar de NADH, así que el rastreador de energía habitual de la aplicación está oculto aquí — las cifras de abajo cuentan la historia real.",
       "substrates": [],
       "products": []
     },
     {
       "id": 2,
+      "name": "Mitochondrial citrate carrier",
+      "name_es": "Transportador mitocondrial de citrato",
+      "enzyme": "Mitochondrial citrate carrier (CIC, SLC25A1)",
+      "enzyme_es": "Transportador mitocondrial de citrato (CIC, SLC25A1)",
+      "atp_change": 0,
+      "nadh_change": 0,
+      "fadh2_change": 0,
+      "description": "Acetyl-CoA is made inside mitochondria (from pyruvate, amino acids or fatty acids) but fatty acids are built in the cytosol, and acetyl-CoA cannot cross the membrane. When the cell has plenty of fuel, citrate accumulates in the matrix and leaves through the citrate carrier (in exchange for malate), carrying the two-carbon unit with it.",
+      "description_es": "El acetil-CoA se produce dentro de la mitocondria (a partir de piruvato, aminoácidos o ácidos grasos), pero los ácidos grasos se construyen en el citosol y el acetil-CoA no puede cruzar la membrana. Cuando la célula tiene combustible de sobra, el citrato se acumula en la matriz y sale por el transportador de citrato (a cambio de malato), llevándose consigo la unidad de dos carbonos.",
+      "substrates": [
+        {
+          "name": "Citrate (matrix)",
+          "smiles": "OC(=O)CC(O)(C(=O)O)CC(=O)O",
+          "carbons": 6,
+          "name_es": "Citrato (matriz)"
+        }
+      ],
+      "products": [
+        {
+          "name": "Citrate (cytosol)",
+          "smiles": "OC(=O)CC(O)(C(=O)O)CC(=O)O",
+          "carbons": 6,
+          "name_es": "Citrato (citosol)"
+        }
+      ],
+      "transport": true,
+      "compartment": "inner_membrane"
+    },
+    {
+      "id": 3,
+      "name": "ATP-citrate lyase reaction",
+      "name_es": "Reacción de la ATP-citrato liasa",
+      "enzyme": "ATP-citrate lyase (ACLY)",
+      "enzyme_es": "ATP-citrato liasa (ACLY)",
+      "atp_change": -1,
+      "nadh_change": 0,
+      "fadh2_change": 0,
+      "description": "In the cytosol, ATP-citrate lyase splits citrate back into acetyl-CoA and oxaloacetate, spending **one ATP** (to ADP and Pi) per acetyl-CoA. This is the cost that is easy to miss: building palmitate takes eight acetyl-CoA, so this step is paid eight times on top of the seven ATP spent by acetyl-CoA carboxylase, **15 ATP in all** when the carbon comes from mitochondrial citrate. The oxaloacetate left over is reduced to malate and then decarboxylated by malic enzyme, which also produces NADPH.",
+      "description_es": "En el citosol, la ATP-citrato liasa divide el citrato en acetil-CoA y oxaloacetato, gastando **un ATP** (a ADP y Pi) por cada acetil-CoA. Es el costo que más fácil se pasa por alto: construir palmitato requiere ocho acetil-CoA, de modo que este paso se paga ocho veces además de los siete ATP que gasta la acetil-CoA carboxilasa, **15 ATP en total** cuando el carbono proviene de citrato mitocondrial. El oxaloacetato restante se reduce a malato y luego la enzima málica lo descarboxila, produciendo además NADPH.",
+      "substrates": [
+        {
+          "name": "Citrate (cytosol)",
+          "smiles": "OC(=O)CC(O)(C(=O)O)CC(=O)O",
+          "carbons": 6,
+          "name_es": "Citrato (citosol)"
+        }
+      ],
+      "products": [
+        {
+          "name": "Acetyl-CoA",
+          "smiles": "CC(=O)S*",
+          "groupLabel": "CoA",
+          "carbons": 2,
+          "approximateCarbons": true,
+          "name_es": "Acetil-CoA"
+        },
+        {
+          "name": "Oxaloacetate (cytosol)",
+          "smiles": "OC(=O)CC(=O)C(=O)O",
+          "carbons": 4,
+          "name_es": "Oxaloacetato (citosol)"
+        }
+      ],
+      "ec": "2.3.3.8",
+      "compartment": "cytosol",
+      "clinical": "ACLY is a target in cancer and lipid-lowering therapy: bempedoic acid is a prodrug activated in liver that inhibits it, lowering LDL cholesterol.",
+      "clinical_es": "La ACLY es una diana en cáncer y en terapia hipolipemiante: el ácido bempedoico es un profármaco activado en el hígado que la inhibe y reduce el colesterol LDL."
+    },
+    {
+      "id": 4,
       "name": "Acetyl-CoA carboxylase reaction",
       "name_es": "Reacción de la acetil-CoA carboxilasa",
       "enzyme": "Acetyl-CoA carboxylase (ACC)",
@@ -61,10 +131,17 @@
         }
       ],
       "ec": "6.4.1.2",
-      "compartment": "cytosol"
+      "compartment": "cytosol",
+      "cofactors": [
+        {
+          "name": "Biotin",
+          "name_es": "Biotina",
+          "vitamin": "B₇"
+        }
+      ]
     },
     {
-      "id": 3,
+      "id": 5,
       "name": "Acetyl transacylase reaction",
       "name_es": "Reacción de la acetil transacilasa",
       "enzyme": "Acetyl-CoA-ACP transacylase",
@@ -95,10 +172,17 @@
         }
       ],
       "ec": "2.3.1.38",
-      "compartment": "cytosol"
+      "compartment": "cytosol",
+      "cofactors": [
+        {
+          "name": "4′-Phosphopantetheine (ACP arm)",
+          "name_es": "4′-Fosfopanteteína (brazo de ACP)",
+          "vitamin": "B₅"
+        }
+      ]
     },
     {
-      "id": 4,
+      "id": 6,
       "name": "Malonyl transacylase reaction",
       "name_es": "Reacción de la malonil transacilasa",
       "enzyme": "Malonyl-CoA-ACP transacylase",
@@ -129,10 +213,17 @@
         }
       ],
       "ec": "2.3.1.39",
-      "compartment": "cytosol"
+      "compartment": "cytosol",
+      "cofactors": [
+        {
+          "name": "4′-Phosphopantetheine (ACP arm)",
+          "name_es": "4′-Fosfopanteteína (brazo de ACP)",
+          "vitamin": "B₅"
+        }
+      ]
     },
     {
-      "id": 5,
+      "id": 7,
       "name": "β-Ketoacyl-ACP synthase reaction",
       "name_es": "Reacción de la β-cetoacil-ACP sintasa",
       "enzyme": "β-Ketoacyl-ACP synthase (KS)",
@@ -177,10 +268,17 @@
         }
       ],
       "ec": "2.3.1.41",
-      "compartment": "cytosol"
+      "compartment": "cytosol",
+      "cofactors": [
+        {
+          "name": "4′-Phosphopantetheine (ACP arm)",
+          "name_es": "4′-Fosfopanteteína (brazo de ACP)",
+          "vitamin": "B₅"
+        }
+      ]
     },
     {
-      "id": 6,
+      "id": 8,
       "name": "β-Ketoacyl-ACP reductase reaction",
       "name_es": "Reacción de la β-cetoacil-ACP reductasa",
       "enzyme": "β-Ketoacyl-ACP reductase",
@@ -212,10 +310,17 @@
         }
       ],
       "ec": "1.1.1.100",
-      "compartment": "cytosol"
+      "compartment": "cytosol",
+      "cofactors": [
+        {
+          "name": "4′-Phosphopantetheine (ACP arm)",
+          "name_es": "4′-Fosfopanteteína (brazo de ACP)",
+          "vitamin": "B₅"
+        }
+      ]
     },
     {
-      "id": 7,
+      "id": 9,
       "name": "β-Hydroxyacyl-ACP dehydratase reaction",
       "name_es": "Reacción de la β-hidroxiacil-ACP deshidratasa",
       "enzyme": "β-Hydroxyacyl-ACP dehydratase",
@@ -246,10 +351,17 @@
         }
       ],
       "ec": "4.2.1.59",
-      "compartment": "cytosol"
+      "compartment": "cytosol",
+      "cofactors": [
+        {
+          "name": "4′-Phosphopantetheine (ACP arm)",
+          "name_es": "4′-Fosfopanteteína (brazo de ACP)",
+          "vitamin": "B₅"
+        }
+      ]
     },
     {
-      "id": 8,
+      "id": 10,
       "name": "Enoyl-ACP reductase reaction",
       "name_es": "Reacción de la enoil-ACP reductasa",
       "enzyme": "Enoyl-ACP reductase",
@@ -281,10 +393,17 @@
         }
       ],
       "ec": "1.3.1.39",
-      "compartment": "cytosol"
+      "compartment": "cytosol",
+      "cofactors": [
+        {
+          "name": "4′-Phosphopantetheine (ACP arm)",
+          "name_es": "4′-Fosfopanteteína (brazo de ACP)",
+          "vitamin": "B₅"
+        }
+      ]
     },
     {
-      "id": 9,
+      "id": 11,
       "name": "Seven rounds, start to finish",
       "name_es": "Siete vueltas, de principio a fin",
       "enzyme": "",
@@ -292,13 +411,13 @@
       "nadh_change": 0,
       "fadh2_change": 0,
       "specialContent": "note",
-      "description": "Steps 3 through 7 are one full round of elongation, and butyryl-ACP goes right back in as the acetyl-ACP of the next round, condensing with a fresh malonyl-ACP. It takes **seven** rounds in total to reach palmitate's 16 carbons. Each round spends one malonyl-CoA — so seven ATP across the whole pathway — and two NADPH, for **14 NADPH** total. That NADPH comes mostly from the pentose phosphate pathway and malic enzyme, not from the mitochondrial electron carriers tracked elsewhere in this app, which is why the energy tracker is hidden for this pathway.",
-      "description_es": "Los pasos 3 a 7 son una vuelta completa de elongación, y el butiril-ACP regresa directamente como el acetil-ACP de la siguiente vuelta, condensándose con un malonil-ACP nuevo. Se necesitan **siete** vueltas en total para alcanzar los 16 carbonos del palmitato. Cada vuelta gasta un malonil-CoA — es decir, siete ATP en toda la vía — y dos NADPH, para un total de **14 NADPH**. Ese NADPH proviene principalmente de la vía de las pentosas fosfato y de la enzima málica, no de los transportadores mitocondriales de electrones que se rastrean en otras partes de esta aplicación, razón por la cual el rastreador de energía está oculto en esta vía.",
+      "description": "Steps 5 through 9 are one full round of elongation, and butyryl-ACP goes right back in as the acetyl-ACP of the next round, condensing with a fresh malonyl-ACP. It takes **seven** rounds in total to reach palmitate's 16 carbons. Each round spends one malonyl-CoA — so seven ATP in acetyl-CoA carboxylase, plus eight in ATP-citrate lyase — and two NADPH, for **14 NADPH** total. That NADPH comes from the pentose phosphate pathway and from malic enzyme (one NADPH per acetyl-CoA exported as citrate, so up to eight of the fourteen), not from the mitochondrial electron carriers tracked elsewhere in this app, which is why the energy tracker is hidden for this pathway.",
+      "description_es": "Los pasos 5 a 9 son una vuelta completa de elongación, y el butiril-ACP regresa directamente como el acetil-ACP de la siguiente vuelta, condensándose con un malonil-ACP nuevo. Se necesitan **siete** vueltas en total para alcanzar los 16 carbonos del palmitato. Cada vuelta gasta un malonil-CoA — es decir, siete ATP en la acetil-CoA carboxilasa, más ocho en la ATP-citrato liasa — y dos NADPH, para un total de **14 NADPH**. Ese NADPH proviene de la vía de las pentosas fosfato y de la enzima málica (un NADPH por cada acetil-CoA exportado como citrato, hasta ocho de los catorce), no de los transportadores mitocondriales de electrones que se rastrean en otras partes de esta aplicación, razón por la cual el rastreador de energía está oculto en esta vía.",
       "substrates": [],
       "products": []
     },
     {
-      "id": 10,
+      "id": 12,
       "name": "Palmitoyl-ACP thioesterase reaction",
       "name_es": "Reacción de la palmitoil-ACP tioesterasa",
       "enzyme": "Thioesterase (TE)",
@@ -327,7 +446,14 @@
         }
       ],
       "ec": "3.1.2.14",
-      "compartment": "cytosol"
+      "compartment": "cytosol",
+      "cofactors": [
+        {
+          "name": "4′-Phosphopantetheine (ACP arm)",
+          "name_es": "4′-Fosfopanteteína (brazo de ACP)",
+          "vitamin": "B₅"
+        }
+      ]
     }
   ],
   "refs": [

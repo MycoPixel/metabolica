@@ -1,0 +1,385 @@
+{
+  "id": "nadh-shuttles",
+  "name": "NADH Shuttles",
+  "name_es": "Lanzaderas de NADH",
+  "subtitle": "Cytosolic NADH → mitochondrial electron transport",
+  "subtitle_es": "NADH citosólico → transporte de electrones mitocondrial",
+  "color": "#A21CAF",
+  "active": true,
+  "hideEnergyTracker": true,
+  "refs": [
+    "lehninger-8e-19"
+  ],
+  "steps": [
+    {
+      "id": 1,
+      "name": "Why shuttles?",
+      "name_es": "¿Por qué lanzaderas?",
+      "enzyme": "",
+      "enzyme_es": "",
+      "atp_change": 0,
+      "nadh_change": 0,
+      "fadh2_change": 0,
+      "specialContent": "note",
+      "description": "Glycolysis makes NADH in the cytosol, but the inner mitochondrial membrane is impermeable to NADH, so Complex I cannot reach it. Cells pass the **reducing equivalents** across instead, by two shuttles. The **malate–aspartate shuttle** (liver, heart, kidney) delivers them as NADH in the matrix. The **glycerol-3-phosphate shuttle** (skeletal muscle, brain, brown fat) delivers them as FADH₂-level electrons. That difference is why a cytosolic NADH yields about **2.5 ATP** by one shuttle and about **1.5 ATP** by the other, and why a glucose yields 32 or 30 ATP depending on the tissue.",
+      "description_es": "La glucólisis produce NADH en el citosol, pero la membrana mitocondrial interna es impermeable al NADH, así que el Complejo I no puede alcanzarlo. En su lugar, las células pasan los **equivalentes reductores** a través de la membrana mediante dos lanzaderas. La **lanzadera malato–aspartato** (hígado, corazón, riñón) los entrega como NADH en la matriz. La **lanzadera glicerol-3-fosfato** (músculo esquelético, cerebro, grasa parda) los entrega como electrones a nivel de FADH₂. Esa diferencia explica que un NADH citosólico rinda unos **2,5 ATP** por una lanzadera y unos **1,5 ATP** por la otra, y que una glucosa rinda 32 o 30 ATP según el tejido.",
+      "substrates": [],
+      "products": []
+    },
+    {
+      "id": 2,
+      "name": "Cytosolic malate dehydrogenase reaction",
+      "name_es": "Reacción de la malato deshidrogenasa citosólica",
+      "enzyme": "Malate dehydrogenase, cytosolic (MDH1)",
+      "enzyme_es": "Malato deshidrogenasa citosólica (MDH1)",
+      "atp_change": 0,
+      "nadh_change": -1,
+      "fadh2_change": 0,
+      "description": "The malate–aspartate shuttle starts in the cytosol: MDH1 reduces oxaloacetate to malate, taking the electrons from the glycolytic **NADH**. Malate, unlike NADH, can be carried across the membrane.",
+      "description_es": "La lanzadera malato–aspartato comienza en el citosol: la MDH1 reduce el oxaloacetato a malato, tomando los electrones del **NADH** glucolítico. El malato, a diferencia del NADH, sí puede cruzar la membrana.",
+      "substrates": [
+        {
+          "name": "Oxaloacetate (cytosol)",
+          "smiles": "OC(=O)CC(=O)C(=O)O",
+          "carbons": 4,
+          "name_es": "Oxaloacetato (citosol)"
+        }
+      ],
+      "products": [
+        {
+          "name": "Malate (cytosol)",
+          "smiles": "OC(=O)C(O)CC(=O)O",
+          "carbons": 4,
+          "name_es": "Malato (citosol)"
+        }
+      ],
+      "ec": "1.1.1.37",
+      "compartment": "cytosol",
+      "dG0prime": -29.7,
+      "dG_source": "Lehninger 8e, Ch. 16 (reverse of the TCA step)"
+    },
+    {
+      "id": 3,
+      "name": "Malate–α-ketoglutarate carrier",
+      "name_es": "Transportador malato–α-cetoglutarato",
+      "enzyme": "Malate–α-ketoglutarate carrier (OGC, SLC25A11)",
+      "enzyme_es": "Transportador malato–α-cetoglutarato (OGC, SLC25A11)",
+      "atp_change": 0,
+      "nadh_change": 0,
+      "fadh2_change": 0,
+      "description": "An inner-membrane antiporter swaps one malate going in for one α-ketoglutarate going out.",
+      "description_es": "Un antiportador de la membrana interna intercambia un malato que entra por un α-cetoglutarato que sale.",
+      "substrates": [
+        {
+          "name": "Malate (cytosol)",
+          "smiles": "OC(=O)C(O)CC(=O)O",
+          "carbons": 4,
+          "name_es": "Malato (citosol)"
+        },
+        {
+          "name": "α-Ketoglutarate (matrix)",
+          "smiles": "OC(=O)CCC(=O)C(=O)O",
+          "carbons": 5,
+          "name_es": "α-Cetoglutarato (matriz)"
+        }
+      ],
+      "products": [
+        {
+          "name": "Malate (matrix)",
+          "smiles": "OC(=O)C(O)CC(=O)O",
+          "carbons": 4,
+          "name_es": "Malato (matriz)"
+        },
+        {
+          "name": "α-Ketoglutarate (cytosol)",
+          "smiles": "OC(=O)CCC(=O)C(=O)O",
+          "carbons": 5,
+          "name_es": "α-Cetoglutarato (citosol)"
+        }
+      ],
+      "transport": true,
+      "compartment": "inner_membrane"
+    },
+    {
+      "id": 4,
+      "name": "Mitochondrial malate dehydrogenase reaction",
+      "name_es": "Reacción de la malato deshidrogenasa mitocondrial",
+      "enzyme": "Malate dehydrogenase, mitochondrial (MDH2)",
+      "enzyme_es": "Malato deshidrogenasa mitocondrial (MDH2)",
+      "atp_change": 0,
+      "nadh_change": 1,
+      "fadh2_change": 0,
+      "description": "In the matrix MDH2 runs the TCA cycle's last step: malate is oxidised to oxaloacetate and NAD⁺ becomes **NADH**, which now feeds Complex I. The electrons of the glycolytic NADH have crossed the membrane.",
+      "description_es": "En la matriz, la MDH2 ejecuta el último paso del ciclo de Krebs: el malato se oxida a oxaloacetato y el NAD⁺ se convierte en **NADH**, que ahora alimenta al Complejo I. Los electrones del NADH glucolítico han cruzado la membrana.",
+      "substrates": [
+        {
+          "name": "Malate (matrix)",
+          "smiles": "OC(=O)C(O)CC(=O)O",
+          "carbons": 4,
+          "name_es": "Malato (matriz)"
+        }
+      ],
+      "products": [
+        {
+          "name": "Oxaloacetate (matrix)",
+          "smiles": "OC(=O)CC(=O)C(=O)O",
+          "carbons": 4,
+          "name_es": "Oxaloacetato (matriz)"
+        }
+      ],
+      "ec": "1.1.1.37",
+      "compartment": "matrix",
+      "dG0prime": 29.7,
+      "dG_source": "Lehninger 8e, Ch. 16"
+    },
+    {
+      "id": 5,
+      "name": "Mitochondrial aspartate transaminase reaction",
+      "name_es": "Reacción de la aspartato transaminasa mitocondrial",
+      "enzyme": "Aspartate transaminase, mitochondrial (GOT2)",
+      "enzyme_es": "Aspartato transaminasa mitocondrial (GOT2)",
+      "atp_change": 0,
+      "nadh_change": 0,
+      "fadh2_change": 0,
+      "description": "Oxaloacetate cannot leave the matrix, so it is transaminated with glutamate to **aspartate** and α-ketoglutarate. The α-ketoglutarate goes out through the carrier in step 2, which keeps the loop supplied.",
+      "description_es": "El oxaloacetato no puede salir de la matriz, así que se transamina con glutamato a **aspartato** y α-cetoglutarato. El α-cetoglutarato sale por el transportador del paso 2, lo que mantiene abastecido el ciclo.",
+      "substrates": [
+        {
+          "name": "Oxaloacetate (matrix)",
+          "smiles": "OC(=O)CC(=O)C(=O)O",
+          "carbons": 4,
+          "name_es": "Oxaloacetato (matriz)"
+        },
+        {
+          "name": "Glutamate (matrix)",
+          "smiles": "NC(CCC(=O)O)C(=O)O",
+          "carbons": 5,
+          "name_es": "Glutamato (matriz)"
+        }
+      ],
+      "products": [
+        {
+          "name": "Aspartate (matrix)",
+          "smiles": "NC(CC(=O)O)C(=O)O",
+          "carbons": 4,
+          "name_es": "Aspartato (matriz)"
+        },
+        {
+          "name": "α-Ketoglutarate (matrix)",
+          "smiles": "OC(=O)CCC(=O)C(=O)O",
+          "carbons": 5,
+          "name_es": "α-Cetoglutarato (matriz)"
+        }
+      ],
+      "ec": "2.6.1.1",
+      "compartment": "matrix",
+      "cofactors": [
+        {
+          "name": "Pyridoxal phosphate (PLP)",
+          "name_es": "Piridoxal fosfato (PLP)",
+          "vitamin": "B₆"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "name": "Glutamate–aspartate carrier",
+      "name_es": "Transportador glutamato–aspartato",
+      "enzyme": "Glutamate–aspartate carrier (AGC1/aralar SLC25A12, AGC2/citrin SLC25A13)",
+      "enzyme_es": "Transportador glutamato–aspartato (AGC1/aralar SLC25A12, AGC2/citrina SLC25A13)",
+      "atp_change": 0,
+      "nadh_change": 0,
+      "fadh2_change": 0,
+      "description": "Aspartate leaves and glutamate enters. This carrier is electrogenic: glutamate comes in with a proton, so the exchange is driven by the membrane potential and cannot run backwards. That is what makes the whole shuttle one-way and costs about one proton per NADH.",
+      "description_es": "El aspartato sale y el glutamato entra. Este transportador es electrogénico: el glutamato entra con un protón, de modo que el intercambio lo impulsa el potencial de membrana y no puede ir en sentido inverso. Eso hace que toda la lanzadera sea unidireccional y cuesta alrededor de un protón por NADH.",
+      "substrates": [
+        {
+          "name": "Glutamate (cytosol)",
+          "smiles": "NC(CCC(=O)O)C(=O)O",
+          "carbons": 5,
+          "name_es": "Glutamato (citosol)"
+        },
+        {
+          "name": "Aspartate (matrix)",
+          "smiles": "NC(CC(=O)O)C(=O)O",
+          "carbons": 4,
+          "name_es": "Aspartato (matriz)"
+        }
+      ],
+      "products": [
+        {
+          "name": "Glutamate (matrix)",
+          "smiles": "NC(CCC(=O)O)C(=O)O",
+          "carbons": 5,
+          "name_es": "Glutamato (matriz)"
+        },
+        {
+          "name": "Aspartate (cytosol)",
+          "smiles": "NC(CC(=O)O)C(=O)O",
+          "carbons": 4,
+          "name_es": "Aspartato (citosol)"
+        }
+      ],
+      "transport": true,
+      "compartment": "inner_membrane",
+      "clinical": "AGC1 deficiency causes an early-onset epileptic encephalopathy. Citrin (AGC2) deficiency causes adult-onset type II citrullinaemia and neonatal intrahepatic cholestasis.",
+      "clinical_es": "El déficit de AGC1 causa una encefalopatía epiléptica de inicio precoz. El déficit de citrina (AGC2) causa citrulinemia tipo II del adulto y colestasis intrahepática neonatal.",
+      "refs": [
+        "lehninger-8e-19",
+        "ommbid"
+      ]
+    },
+    {
+      "id": 7,
+      "name": "Cytosolic aspartate transaminase reaction",
+      "name_es": "Reacción de la aspartato transaminasa citosólica",
+      "enzyme": "Aspartate transaminase, cytosolic (GOT1)",
+      "enzyme_es": "Aspartato transaminasa citosólica (GOT1)",
+      "atp_change": 0,
+      "nadh_change": 0,
+      "fadh2_change": 0,
+      "description": "Back in the cytosol the transaminase reverses step 4: aspartate and α-ketoglutarate give oxaloacetate and glutamate. Oxaloacetate is ready for MDH1 again, and glutamate for the carrier in step 5, so the cycle closes.",
+      "description_es": "De vuelta en el citosol, la transaminasa revierte el paso 4: aspartato y α-cetoglutarato dan oxaloacetato y glutamato. El oxaloacetato queda listo para la MDH1 otra vez y el glutamato para el transportador del paso 5, de modo que el ciclo se cierra.",
+      "substrates": [
+        {
+          "name": "Aspartate (cytosol)",
+          "smiles": "NC(CC(=O)O)C(=O)O",
+          "carbons": 4,
+          "name_es": "Aspartato (citosol)"
+        },
+        {
+          "name": "α-Ketoglutarate (cytosol)",
+          "smiles": "OC(=O)CCC(=O)C(=O)O",
+          "carbons": 5,
+          "name_es": "α-Cetoglutarato (citosol)"
+        }
+      ],
+      "products": [
+        {
+          "name": "Oxaloacetate (cytosol)",
+          "smiles": "OC(=O)CC(=O)C(=O)O",
+          "carbons": 4,
+          "name_es": "Oxaloacetato (citosol)"
+        },
+        {
+          "name": "Glutamate (cytosol)",
+          "smiles": "NC(CCC(=O)O)C(=O)O",
+          "carbons": 5,
+          "name_es": "Glutamato (citosol)"
+        }
+      ],
+      "ec": "2.6.1.1",
+      "compartment": "cytosol",
+      "cofactors": [
+        {
+          "name": "Pyridoxal phosphate (PLP)",
+          "name_es": "Piridoxal fosfato (PLP)",
+          "vitamin": "B₆"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "name": "Net result of the malate–aspartate shuttle",
+      "name_es": "Resultado neto de la lanzadera malato–aspartato",
+      "enzyme": "",
+      "enzyme_es": "",
+      "atp_change": 0,
+      "nadh_change": 0,
+      "fadh2_change": 0,
+      "specialContent": "note",
+      "description": "Nothing is consumed: the net effect is to move the reducing power of one cytosolic NADH into the matrix as one NADH, so it enters the chain at Complex I and gives about **2.5 ATP**. The shuttle is reversible in principle but, because of the electrogenic carrier, it only works while the cytosolic NADH/NAD⁺ ratio is high compared with the matrix. Some sources subtract the proton cost of the carrier (about 0.25 ATP) and quote ≈2.3.",
+      "description_es": "No se consume nada: el efecto neto es mover el poder reductor de un NADH citosólico a la matriz como un NADH, de modo que entra a la cadena en el Complejo I y rinde unos **2,5 ATP**. La lanzadera es reversible en principio pero, por el transportador electrogénico, solo funciona mientras la razón NADH/NAD⁺ citosólica sea alta respecto de la matricial. Algunas fuentes restan el costo en protones del transportador (cerca de 0,25 ATP) y citan ≈2,3.",
+      "substrates": [],
+      "products": []
+    },
+    {
+      "id": 9,
+      "name": "Cytosolic glycerol-3-phosphate dehydrogenase reaction",
+      "name_es": "Reacción de la glicerol-3-fosfato deshidrogenasa citosólica",
+      "enzyme": "Glycerol-3-phosphate dehydrogenase, cytosolic (GPD1)",
+      "enzyme_es": "Glicerol-3-fosfato deshidrogenasa citosólica (GPD1)",
+      "atp_change": 0,
+      "nadh_change": -1,
+      "fadh2_change": 0,
+      "description": "The simpler shuttle uses the glycolytic intermediate DHAP as the acceptor. GPD1 reduces DHAP to glycerol-3-phosphate with the cytosolic **NADH**. (The same glycerol-3-phosphate is the backbone for triacylglycerol synthesis.)",
+      "description_es": "La lanzadera más simple usa como aceptor el intermediario glucolítico DHAP. La GPD1 reduce el DHAP a glicerol-3-fosfato con el **NADH** citosólico. (El mismo glicerol-3-fosfato es el esqueleto para sintetizar triacilgliceroles.)",
+      "substrates": [
+        {
+          "name": "Dihydroxyacetone phosphate",
+          "smiles": "O=P(O)(O)OCC(=O)CO",
+          "carbons": 3,
+          "name_es": "Dihidroxiacetona fosfato"
+        }
+      ],
+      "products": [
+        {
+          "name": "Glycerol-3-phosphate",
+          "smiles": "OCC(O)COP(=O)(O)O",
+          "carbons": 3,
+          "name_es": "Glicerol-3-fosfato"
+        }
+      ],
+      "ec": "1.1.1.8",
+      "compartment": "cytosol",
+      "clinical": "GPD1 deficiency causes transient infantile hypertriglyceridaemia with hepatic steatosis.",
+      "clinical_es": "El déficit de GPD1 causa hipertrigliceridemia infantil transitoria con esteatosis hepática.",
+      "refs": [
+        "lehninger-8e-19",
+        "ommbid"
+      ]
+    },
+    {
+      "id": 10,
+      "name": "Mitochondrial glycerol-3-phosphate dehydrogenase reaction",
+      "name_es": "Reacción de la glicerol-3-fosfato deshidrogenasa mitocondrial",
+      "enzyme": "Glycerol-3-phosphate dehydrogenase, mitochondrial (GPD2)",
+      "enzyme_es": "Glicerol-3-fosfato deshidrogenasa mitocondrial (GPD2)",
+      "atp_change": 0,
+      "nadh_change": 0,
+      "fadh2_change": 1,
+      "description": "GPD2 sits on the outer face of the inner membrane. It oxidises glycerol-3-phosphate back to DHAP, which returns to the cytosol, and passes the electrons through its **FAD** (giving FADH₂) directly to ubiquinone. Because the electrons skip Complex I, fewer protons are pumped. It is abundant in brown fat, muscle and brain.",
+      "description_es": "La GPD2 está en la cara externa de la membrana interna. Oxida el glicerol-3-fosfato de vuelta a DHAP, que regresa al citosol, y pasa los electrones por su **FAD** (que forma FADH₂) directamente a la ubiquinona. Como los electrones evitan el Complejo I, se bombean menos protones. Es abundante en grasa parda, músculo y cerebro.",
+      "substrates": [
+        {
+          "name": "Glycerol-3-phosphate",
+          "smiles": "OCC(O)COP(=O)(O)O",
+          "carbons": 3,
+          "name_es": "Glicerol-3-fosfato"
+        }
+      ],
+      "products": [
+        {
+          "name": "Dihydroxyacetone phosphate",
+          "smiles": "O=P(O)(O)OCC(=O)CO",
+          "carbons": 3,
+          "name_es": "Dihidroxiacetona fosfato"
+        }
+      ],
+      "ec": "1.1.5.3",
+      "compartment": "inner_membrane",
+      "cofactors": [
+        {
+          "name": "FAD",
+          "name_es": "FAD",
+          "vitamin": "B₂"
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "name": "Net result and why it matters",
+      "name_es": "Resultado neto y por qué importa",
+      "enzyme": "",
+      "enzyme_es": "",
+      "atp_change": 0,
+      "nadh_change": 0,
+      "fadh2_change": 0,
+      "specialContent": "note",
+      "description": "In this shuttle the cytosolic NADH is delivered at the ubiquinone level, like the FADH₂ of succinate dehydrogenase, so it gives about **1.5 ATP**, one ATP less than by the malate–aspartate shuttle. Two cytosolic NADH from glycolysis therefore yield 5 ATP by the malate–aspartate shuttle and 3 by the glycerol-3-phosphate shuttle, which is the difference between ~32 and ~30 ATP per glucose. The glycerol-3-phosphate shuttle is simpler (one enzyme on each side and no carrier for the acceptor) and predominates in skeletal muscle, brain and brown fat.",
+      "description_es": "En esta lanzadera el NADH citosólico se entrega a nivel de la ubiquinona, igual que el FADH₂ de la succinato deshidrogenasa, de modo que rinde unos **1,5 ATP**, un ATP menos que por la lanzadera malato–aspartato. Dos NADH citosólicos de la glucólisis rinden así 5 ATP por la lanzadera malato–aspartato y 3 por la del glicerol-3-fosfato, que es la diferencia entre ~32 y ~30 ATP por glucosa. La lanzadera del glicerol-3-fosfato es más simple (una enzima a cada lado y ningún transportador para el aceptor) y predomina en músculo esquelético, cerebro y grasa parda.",
+      "substrates": [],
+      "products": []
+    }
+  ]
+}

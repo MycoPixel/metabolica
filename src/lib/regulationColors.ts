@@ -1,4 +1,4 @@
-import type { Hormone, PhysiologicalState } from "../types/regulation";
+import type { AllostericSignal, Hormone, PhysiologicalState } from "../types/regulation";
 
 // Shared between RegulationScreen.tsx (the full cross-pathway map) and
 // RegulationChips.tsx (the small in-context tags on individual pathway
@@ -16,4 +16,10 @@ export const HORMONE_COLOR: Record<Hormone, string> = {
   glucagon: "#EA580C",
   epinephrine: "#DC2626",
   cortisol: "#7C3AED",
+};
+
+export const ALLOSTERIC_SIGNAL_COLOR: Record<AllostericSignal, string> = {
+  energy: "#0369A1",
+  metabolite: "#A21CAF",
+  covalent: "#B45309",
 };

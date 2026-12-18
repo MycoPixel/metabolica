@@ -1,4 +1,4 @@
-import { MapPin, Hash, ArrowLeftRight } from "lucide-react";
+import { MapPin, Hash, ArrowLeftRight, FlaskConical } from "lucide-react";
 import type { PathwayStep } from "../types/pathway";
 import type { Lang } from "../store/useAppStore";
 import { COMPARTMENTS } from "../lib/compartments";
@@ -12,7 +12,8 @@ const chip =
 
 export default function StepMeta({ step, lang }: { step: PathwayStep; lang: Lang }) {
   const ecs = step.ec === undefined ? [] : Array.isArray(step.ec) ? step.ec : [step.ec];
-  if (ecs.length === 0 && !step.compartment && !step.transport) return null;
+  const cofactors = step.cofactors ?? [];
+  if (ecs.length === 0 && !step.compartment && !step.transport && cofactors.length === 0) return null;
 
   return (
     <div className="flex items-center gap-1.5 flex-wrap mb-4">
@@ -35,6 +36,13 @@ export default function StepMeta({ step, lang }: { step: PathwayStep; lang: Lang
           {COMPARTMENTS[step.compartment][lang]}
         </span>
       )}
+      {cofactors.map((c) => (
+        <span key={c.name} className={chip} title={t(lang, "cofactorLabel")}>
+          <FlaskConical size={11} />
+          {lang === "es" ? c.name_es : c.name}
+          {c.vitamin ? ` (${c.vitamin})` : ""}
+        </span>
+      ))}
       {step.transport && (
         <span className={chip}>
           <ArrowLeftRight size={11} />

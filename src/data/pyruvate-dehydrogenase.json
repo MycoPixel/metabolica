@@ -1,0 +1,241 @@
+{
+  "id": "pdh",
+  "name": "Pyruvate Dehydrogenase",
+  "name_es": "Piruvato deshidrogenasa",
+  "subtitle": "Pyruvate → Acetyl-CoA + CO₂ + NADH",
+  "subtitle_es": "Piruvato → Acetil-CoA + CO₂ + NADH",
+  "color": "#1D4ED8",
+  "active": true,
+  "refs": [
+    "lehninger-8e-14",
+    "lehninger-8e-16"
+  ],
+  "steps": [
+    {
+      "id": 1,
+      "name": "The link between glycolysis and the TCA cycle",
+      "name_es": "El vínculo entre la glucólisis y el ciclo de Krebs",
+      "enzyme": "",
+      "enzyme_es": "",
+      "atp_change": 0,
+      "nadh_change": 0,
+      "fadh2_change": 0,
+      "specialContent": "note",
+      "description": "The pyruvate dehydrogenase complex (PDC) turns pyruvate from glycolysis into **acetyl-CoA**, the fuel of the TCA cycle, losing one carbon as CO₂ and making one NADH. It is a mitochondrial matrix complex of three enzymes: **E1** (pyruvate dehydrogenase, needs TPP), **E2** (dihydrolipoyl transacetylase, whose lipoamide arm swings between the active sites) and **E3** (dihydrolipoyl dehydrogenase, with FAD). Five coenzymes take part: TPP, lipoamide, CoA, FAD and NAD⁺. The overall reaction is strongly exergonic (ΔG°′ about −33 kJ/mol) and effectively irreversible, which is why animals cannot turn acetyl-CoA, and so fatty acids, into net glucose.",
+      "description_es": "El complejo de la piruvato deshidrogenasa (PDC) convierte el piruvato de la glucólisis en **acetil-CoA**, el combustible del ciclo de Krebs, perdiendo un carbono como CO₂ y produciendo un NADH. Es un complejo de la matriz mitocondrial formado por tres enzimas: **E1** (piruvato deshidrogenasa, requiere TPP), **E2** (dihidrolipoil transacetilasa, cuyo brazo de lipoamida oscila entre los sitios activos) y **E3** (dihidrolipoil deshidrogenasa, con FAD). Participan cinco coenzimas: TPP, lipoamida, CoA, FAD y NAD⁺. La reacción global es fuertemente exergónica (ΔG°′ cercano a −33 kJ/mol) y prácticamente irreversible, razón por la cual los animales no pueden convertir el acetil-CoA, y por tanto los ácidos grasos, en glucosa neta.",
+      "substrates": [],
+      "products": []
+    },
+    {
+      "id": 2,
+      "name": "E1: decarboxylation reaction",
+      "name_es": "E1: reacción de descarboxilación",
+      "enzyme": "Pyruvate dehydrogenase (E1)",
+      "enzyme_es": "Piruvato deshidrogenasa (E1)",
+      "atp_change": 0,
+      "nadh_change": 0,
+      "fadh2_change": 0,
+      "description": "The thiazolium ring of TPP attacks pyruvate's keto carbon and pyruvate loses its carboxyl as CO₂, leaving a two-carbon **hydroxyethyl** group on TPP. This is the committed, irreversible step, and the one the complex's kinase and phosphatase regulate.",
+      "description_es": "El anillo de tiazolio del TPP ataca el carbono cetónico del piruvato y este pierde su carboxilo como CO₂, dejando un grupo **hidroxietilo** de dos carbonos sobre el TPP. Es el paso comprometido e irreversible, y el que regulan la quinasa y la fosfatasa del complejo.",
+      "substrates": [
+        {
+          "name": "Pyruvate",
+          "smiles": "CC(=O)C(=O)O",
+          "carbons": 3,
+          "name_es": "Piruvato"
+        }
+      ],
+      "products": [
+        {
+          "name": "Hydroxyethyl-TPP",
+          "smiles": "CC(O)*",
+          "groupLabel": "TPP",
+          "carbons": 2,
+          "approximateCarbons": true,
+          "name_es": "Hidroxietil-TPP"
+        },
+        {
+          "name": "CO₂",
+          "smiles": "O=C=O",
+          "carbons": 1,
+          "name_es": "CO₂"
+        }
+      ],
+      "ec": "1.2.4.1",
+      "compartment": "matrix",
+      "cofactors": [
+        {
+          "name": "Thiamine pyrophosphate (TPP)",
+          "name_es": "Pirofosfato de tiamina (TPP)",
+          "vitamin": "B₁"
+        }
+      ],
+      "clinical": "PDHA1 (E1α, X-linked) deficiency is the commonest cause of PDC deficiency: lactic acidosis and neurological disease, because the brain depends on glucose oxidation. A ketogenic diet gives the brain another fuel. Dichloroacetate inhibits the regulatory kinase and raises PDC activity. Thiamine deficiency also lowers PDC activity.",
+      "clinical_es": "El déficit de PDHA1 (E1α, ligado al X) es la causa más común de déficit de PDC: acidosis láctica y enfermedad neurológica, porque el cerebro depende de la oxidación de glucosa. Una dieta cetogénica le da otro combustible. El dicloroacetato inhibe la quinasa reguladora y aumenta la actividad del PDC. El déficit de tiamina también la reduce.",
+      "refs": [
+        "lehninger-8e-14",
+        "lehninger-8e-16",
+        "ommbid"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "E1: reductive acetylation reaction",
+      "name_es": "E1: reacción de acetilación reductora",
+      "enzyme": "Pyruvate dehydrogenase (E1)",
+      "enzyme_es": "Piruvato deshidrogenasa (E1)",
+      "atp_change": 0,
+      "nadh_change": 0,
+      "fadh2_change": 0,
+      "description": "E1 now transfers the hydroxyethyl group to the oxidised lipoamide on E2. In one move the group is oxidised to an **acetyl** (the two electrons reduce lipoamide's disulfide to two thiols) and TPP is released, ready for another pyruvate.",
+      "description_es": "Ahora la E1 transfiere el grupo hidroxietilo a la lipoamida oxidada de la E2. En un solo movimiento el grupo se oxida a **acetilo** (los dos electrones reducen el disulfuro de la lipoamida a dos tioles) y se libera el TPP, listo para otro piruvato.",
+      "substrates": [
+        {
+          "name": "Hydroxyethyl-TPP",
+          "smiles": "CC(O)*",
+          "groupLabel": "TPP",
+          "carbons": 2,
+          "approximateCarbons": true,
+          "name_es": "Hidroxietil-TPP"
+        },
+        {
+          "name": "Lipoamide (oxidized, on E2)",
+          "smiles": "NC(=O)CCCCC1CCSS1",
+          "carbons": 8,
+          "name_es": "Lipoamida (oxidada, en E2)"
+        }
+      ],
+      "products": [
+        {
+          "name": "S-Acetyldihydrolipoamide",
+          "smiles": "CC(=O)SCCC(S)CCCCC(N)=O",
+          "carbons": 10,
+          "name_es": "S-Acetildihidrolipoamida"
+        }
+      ],
+      "ec": "1.2.4.1",
+      "compartment": "matrix",
+      "cofactors": [
+        {
+          "name": "Thiamine pyrophosphate (TPP)",
+          "name_es": "Pirofosfato de tiamina (TPP)",
+          "vitamin": "B₁"
+        },
+        {
+          "name": "Lipoamide (lipoyl-lysine)",
+          "name_es": "Lipoamida (lipoil-lisina)"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "name": "E2: transacetylation reaction",
+      "name_es": "E2: reacción de transacetilación",
+      "enzyme": "Dihydrolipoyl transacetylase (E2)",
+      "enzyme_es": "Dihidrolipoil transacetilasa (E2)",
+      "atp_change": 0,
+      "nadh_change": 0,
+      "fadh2_change": 0,
+      "description": "E2 passes the acetyl group from lipoamide's thiol to coenzyme A, making **acetyl-CoA**, which leaves the complex. The lipoamide arm is left fully reduced (dihydrolipoamide) and swings to E3.",
+      "description_es": "La E2 pasa el grupo acetilo del tiol de la lipoamida a la coenzima A, formando **acetil-CoA**, que abandona el complejo. El brazo de lipoamida queda totalmente reducido (dihidrolipoamida) y oscila hacia la E3.",
+      "substrates": [
+        {
+          "name": "S-Acetyldihydrolipoamide",
+          "smiles": "CC(=O)SCCC(S)CCCCC(N)=O",
+          "carbons": 10,
+          "name_es": "S-Acetildihidrolipoamida"
+        }
+      ],
+      "products": [
+        {
+          "name": "Acetyl-CoA",
+          "smiles": "CC(=O)S*",
+          "groupLabel": "CoA",
+          "carbons": 2,
+          "approximateCarbons": true,
+          "name_es": "Acetil-CoA"
+        },
+        {
+          "name": "Dihydrolipoamide",
+          "smiles": "NC(=O)CCCCC(S)CCS",
+          "carbons": 8,
+          "name_es": "Dihidrolipoamida"
+        }
+      ],
+      "ec": "2.3.1.12",
+      "compartment": "matrix",
+      "cofactors": [
+        {
+          "name": "Lipoamide (lipoyl-lysine)",
+          "name_es": "Lipoamida (lipoil-lisina)"
+        }
+      ],
+      "clinical": "Arsenite binds the two thiols of dihydrolipoamide and inhibits PDC and α-ketoglutarate dehydrogenase, a classic cause of arsenic toxicity.",
+      "clinical_es": "El arsenito se une a los dos tioles de la dihidrolipoamida e inhibe el PDC y la α-cetoglutarato deshidrogenasa, una causa clásica de toxicidad por arsénico.",
+      "refs": [
+        "lehninger-8e-14",
+        "lehninger-8e-16",
+        "ommbid"
+      ]
+    },
+    {
+      "id": 5,
+      "name": "E3: reoxidation reaction",
+      "name_es": "E3: reacción de reoxidación",
+      "enzyme": "Dihydrolipoyl dehydrogenase (E3)",
+      "enzyme_es": "Dihidrolipoil deshidrogenasa (E3)",
+      "atp_change": 0,
+      "nadh_change": 1,
+      "fadh2_change": 0,
+      "description": "E3 reoxidises dihydrolipoamide back to the disulfide, passing the electrons first to its FAD (making FADH₂) and then to NAD⁺, which becomes **NADH**. The complex is ready for the next cycle.",
+      "description_es": "La E3 reoxida la dihidrolipoamida de vuelta a disulfuro, pasando los electrones primero a su FAD (que forma FADH₂) y luego al NAD⁺, que se convierte en **NADH**. El complejo queda listo para el ciclo siguiente.",
+      "substrates": [
+        {
+          "name": "Dihydrolipoamide",
+          "smiles": "NC(=O)CCCCC(S)CCS",
+          "carbons": 8,
+          "name_es": "Dihidrolipoamida"
+        }
+      ],
+      "products": [
+        {
+          "name": "Lipoamide (oxidized, on E2)",
+          "smiles": "NC(=O)CCCCC1CCSS1",
+          "carbons": 8,
+          "name_es": "Lipoamida (oxidada, en E2)"
+        }
+      ],
+      "ec": "1.8.1.4",
+      "compartment": "matrix",
+      "cofactors": [
+        {
+          "name": "FAD",
+          "name_es": "FAD",
+          "vitamin": "B₂"
+        }
+      ],
+      "clinical": "E3 (DLD) is shared by PDC, α-ketoglutarate dehydrogenase and the branched-chain α-keto acid dehydrogenase, so DLD deficiency impairs all three.",
+      "clinical_es": "La E3 (DLD) es compartida por el PDC, la α-cetoglutarato deshidrogenasa y la α-cetoácido deshidrogenasa de cadena ramificada, de modo que el déficit de DLD afecta a las tres.",
+      "refs": [
+        "lehninger-8e-14",
+        "lehninger-8e-16",
+        "ommbid"
+      ]
+    },
+    {
+      "id": 6,
+      "name": "Regulation, and a family resemblance",
+      "name_es": "Regulación y un parecido de familia",
+      "enzyme": "",
+      "enzyme_es": "",
+      "atp_change": 0,
+      "nadh_change": 0,
+      "fadh2_change": 0,
+      "specialContent": "note",
+      "description": "PDC is switched off by phosphorylation of E1 by **pyruvate dehydrogenase kinase** (PDK), which ATP, NADH and acetyl-CoA stimulate and pyruvate and ADP inhibit, and switched on by a phosphatase (PDP), which insulin and, in muscle, Ca²⁺ stimulate. Fasting and a high-fat diet increase PDK, saving pyruvate and lactate for gluconeogenesis. The α-ketoglutarate dehydrogenase complex of the TCA cycle is built on the same plan (E1 with TPP, E2 with lipoamide, the same E3).",
+      "description_es": "El PDC se apaga por fosforilación de la E1 por la **piruvato deshidrogenasa quinasa** (PDK), que estimulan ATP, NADH y acetil-CoA y inhiben piruvato y ADP, y se enciende por una fosfatasa (PDP), que estimulan la insulina y, en el músculo, el Ca²⁺. El ayuno y una dieta rica en grasa aumentan la PDK, lo que ahorra piruvato y lactato para la gluconeogénesis. El complejo de la α-cetoglutarato deshidrogenasa del ciclo de Krebs está construido sobre el mismo plan (E1 con TPP, E2 con lipoamida, la misma E3).",
+      "substrates": [],
+      "products": []
+    }
+  ]
+}

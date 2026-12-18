@@ -168,6 +168,22 @@
       "refs": [
         "lehninger-8e-16",
         "ommbid"
+      ],
+      "cofactors": [
+        {
+          "name": "Thiamine pyrophosphate (TPP)",
+          "name_es": "Pirofosfato de tiamina (TPP)",
+          "vitamin": "B₁"
+        },
+        {
+          "name": "Lipoamide (lipoyl-lysine)",
+          "name_es": "Lipoamida (lipoil-lisina)"
+        },
+        {
+          "name": "FAD",
+          "name_es": "FAD",
+          "vitamin": "B₂"
+        }
       ]
     },
     {
@@ -256,6 +272,17 @@
       "refs": [
         "lehninger-8e-16",
         "ommbid"
+      ],
+      "cofactors": [
+        {
+          "name": "FAD",
+          "name_es": "FAD",
+          "vitamin": "B₂"
+        },
+        {
+          "name": "Fe–S clusters",
+          "name_es": "Centros Fe–S"
+        }
       ]
     },
     {

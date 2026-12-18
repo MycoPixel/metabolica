@@ -14,6 +14,8 @@ import glycogenolysis from "./glycogenolysis.json";
 import aminoAcidCatabolism from "./amino-acid-catabolism.json";
 import ketogenesis from "./ketogenesis.json";
 import ketolysis from "./ketolysis.json";
+import pdh from "./pyruvate-dehydrogenase.json";
+import nadhShuttles from "./nadh-shuttles.json";
 
 /**
  * PATHWAY REGISTRY
@@ -31,8 +33,10 @@ import ketolysis from "./ketolysis.json";
  */
 export const PATHWAYS: Pathway[] = [
   glycolysis as Pathway,
+  pdh as Pathway,
   tca as Pathway,
   etc as Pathway,
+  nadhShuttles as Pathway,
   urea as Pathway,
   cori as Pathway,
   gluconeogenesis as Pathway,

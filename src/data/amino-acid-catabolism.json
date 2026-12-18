@@ -66,6 +66,13 @@
       "refs": [
         "lehninger-8e-18",
         "ommbid"
+      ],
+      "cofactors": [
+        {
+          "name": "Pyridoxal phosphate (PLP)",
+          "name_es": "Piridoxal fosfato (PLP)",
+          "vitamin": "B₆"
+        }
       ]
     },
     {
@@ -114,6 +121,13 @@
       "refs": [
         "lehninger-8e-18",
         "ommbid"
+      ],
+      "cofactors": [
+        {
+          "name": "Pyridoxal phosphate (PLP)",
+          "name_es": "Piridoxal fosfato (PLP)",
+          "vitamin": "B₆"
+        }
       ]
     },
     {
@@ -159,6 +173,82 @@
     },
     {
       "id": 5,
+      "name": "Glutamine synthetase reaction",
+      "name_es": "Reacción de la glutamina sintetasa",
+      "enzyme": "Glutamine synthetase (GS)",
+      "enzyme_es": "Glutamina sintetasa (GS)",
+      "atp_change": -1,
+      "nadh_change": 0,
+      "fadh2_change": 0,
+      "description": "Free ammonia is toxic, so most tissues do not export it. Glutamine synthetase adds NH₄⁺ to the side-chain carboxyl of glutamate, spending one ATP, to make **glutamine**, a harmless carrier that the blood moves to the liver and kidney. In the brain, astrocytes use this reaction to clear ammonia.",
+      "description_es": "El amoníaco libre es tóxico, así que la mayoría de los tejidos no lo exportan. La glutamina sintetasa añade NH₄⁺ al carboxilo de la cadena lateral del glutamato, gastando un ATP, para formar **glutamina**, un transportador inocuo que la sangre lleva al hígado y al riñón. En el cerebro, los astrocitos usan esta reacción para eliminar amoníaco.",
+      "substrates": [
+        {
+          "name": "Glutamate",
+          "smiles": "NC(CCC(=O)O)C(=O)O",
+          "carbons": 5,
+          "name_es": "Glutamato"
+        },
+        {
+          "name": "Ammonium (NH₄⁺)",
+          "smiles": "[NH4+]",
+          "carbons": 0,
+          "name_es": "Amonio (NH₄⁺)"
+        }
+      ],
+      "products": [
+        {
+          "name": "Glutamine",
+          "smiles": "NC(=O)CCC(N)C(=O)O",
+          "carbons": 5,
+          "name_es": "Glutamina"
+        }
+      ],
+      "ec": "6.3.1.2",
+      "compartment": "cytosol",
+      "clinical": "In liver failure, ammonia reaching the brain is converted to glutamine in astrocytes; the resulting osmotic swelling contributes to hepatic encephalopathy. Congenital GS deficiency causes severe brain malformations.",
+      "clinical_es": "En la insuficiencia hepática, el amoníaco que llega al cerebro se convierte en glutamina en los astrocitos; la hinchazón osmótica resultante contribuye a la encefalopatía hepática. El déficit congénito de GS causa malformaciones cerebrales graves."
+    },
+    {
+      "id": 6,
+      "name": "Glutaminase reaction",
+      "name_es": "Reacción de la glutaminasa",
+      "enzyme": "Glutaminase (GLS)",
+      "enzyme_es": "Glutaminasa (GLS)",
+      "atp_change": 0,
+      "nadh_change": 0,
+      "fadh2_change": 0,
+      "description": "In the liver and kidney mitochondria, phosphate-activated glutaminase hydrolyses glutamine's side-chain amide, releasing NH₄⁺ and glutamate. In the liver the ammonium feeds carbamoyl phosphate synthetase I. In the kidney it is excreted in urine as NH₄⁺, which helps the body get rid of acid.",
+      "description_es": "En las mitocondrias del hígado y del riñón, la glutaminasa activada por fosfato hidroliza la amida de la cadena lateral de la glutamina y libera NH₄⁺ y glutamato. En el hígado el amonio alimenta a la carbamoil fosfato sintetasa I. En el riñón se excreta por la orina como NH₄⁺, lo que ayuda al cuerpo a eliminar ácido.",
+      "substrates": [
+        {
+          "name": "Glutamine",
+          "smiles": "NC(=O)CCC(N)C(=O)O",
+          "carbons": 5,
+          "name_es": "Glutamina"
+        }
+      ],
+      "products": [
+        {
+          "name": "Glutamate",
+          "smiles": "NC(CCC(=O)O)C(=O)O",
+          "carbons": 5,
+          "name_es": "Glutamato"
+        },
+        {
+          "name": "Ammonium (NH₄⁺)",
+          "smiles": "[NH4+]",
+          "carbons": 0,
+          "name_es": "Amonio (NH₄⁺)"
+        }
+      ],
+      "ec": "3.5.1.2",
+      "compartment": "matrix",
+      "clinical": "Glutamine is the most abundant amino acid in blood. Glutaminase inhibitors are being studied in cancers that depend on glutamine.",
+      "clinical_es": "La glutamina es el aminoácido más abundante en la sangre. Los inhibidores de glutaminasa se estudian en cánceres que dependen de glutamina."
+    },
+    {
+      "id": 7,
       "name": "Twenty amino acids, seven entry points",
       "enzyme": "",
       "atp_change": 0,
@@ -171,6 +261,36 @@
       "name_es": "Veinte aminoácidos, siete puntos de entrada",
       "enzyme_es": "",
       "description_es": "El esqueleto de carbono de cada aminoácido termina llegando al metabolismo central a través de una de siete moléculas: piruvato, oxalacetato, α-cetoglutarato, succinil-CoA, fumarato, acetil-CoA o acetoacetato. Los aminoácidos que entran como piruvato o como un intermediario del ciclo de Krebs son **glucogénicos** — el hígado puede hacerlos pasar por la gluconeogénesis para producir glucosa nueva. Los aminoácidos que entran como acetil-CoA o acetoacetato son **cetogénicos** — solo pueden convertirse en ácidos grasos o cuerpos cetónicos, nunca en glucosa, ya que los animales no pueden hacer correr en reversa el flujo neto de carbono del ciclo de Krebs desde el acetil-CoA hasta un azúcar. La leucina y la lisina son los únicos dos aminoácidos exclusivamente cetogénicos; otros cinco (isoleucina, fenilalanina, treonina, triptófano y tirosina) son ambas cosas."
+    },
+    {
+      "id": 8,
+      "name": "How a transaminase works (and why it needs PLP)",
+      "name_es": "Cómo funciona una transaminasa (y por qué necesita PLP)",
+      "enzyme": "",
+      "enzyme_es": "",
+      "atp_change": 0,
+      "nadh_change": 0,
+      "fadh2_change": 0,
+      "specialContent": "note",
+      "description": "Transaminases use a ping-pong mechanism with **pyridoxal phosphate** (PLP, from vitamin B₆) bound to a lysine. In the first half-reaction the amino acid's amino group is transferred to PLP, making pyridoxamine phosphate (PMP) and releasing the α-keto acid. In the second half-reaction PMP passes the amino group to α-ketoglutarate, giving glutamate and regenerating PLP. The reaction is freely reversible (ΔG°′ near zero), so the direction is set by concentrations, which is why transaminases work in both degradation and synthesis.",
+      "description_es": "Las transaminasas usan un mecanismo de ping-pong con **piridoxal fosfato** (PLP, de la vitamina B₆) unido a una lisina. En la primera semirreacción el grupo amino del aminoácido se transfiere al PLP, formando piridoxamina fosfato (PMP) y liberando el α-cetoácido. En la segunda semirreacción el PMP pasa el grupo amino al α-cetoglutarato, formando glutamato y regenerando el PLP. La reacción es libremente reversible (ΔG°′ cercano a cero), de modo que la dirección la fija la concentración, por lo que las transaminasas funcionan tanto en degradación como en síntesis.",
+      "substrates": [],
+      "products": []
+    },
+    {
+      "id": 9,
+      "name": "The glucose–alanine cycle",
+      "name_es": "El ciclo glucosa–alanina",
+      "enzyme": "",
+      "enzyme_es": "",
+      "atp_change": 0,
+      "nadh_change": 0,
+      "fadh2_change": 0,
+      "specialContent": "note",
+      "description": "In working muscle, pyruvate from glycolysis is transaminated by ALT, taking its amino group from glutamate, to **alanine**, which is exported to the blood. In the liver the same enzyme runs the other way: alanine gives its amino group to α-ketoglutarate and its carbon becomes pyruvate, which gluconeogenesis turns into glucose that returns to muscle. The nitrogen goes to the urea cycle. The cycle moves both nitrogen and carbon from muscle to liver, and it costs the liver the ATP of gluconeogenesis and urea synthesis rather than the muscle.",
+      "description_es": "En el músculo en actividad, el piruvato de la glucólisis es transaminado por la ALT, que toma el grupo amino del glutamato, a **alanina**, que se exporta a la sangre. En el hígado la misma enzima actúa en sentido contrario: la alanina cede su grupo amino al α-cetoglutarato y su carbono se convierte en piruvato, que la gluconeogénesis transforma en glucosa que vuelve al músculo. El nitrógeno va al ciclo de la urea. El ciclo lleva nitrógeno y carbono del músculo al hígado, y el costo en ATP de la gluconeogénesis y de la síntesis de urea lo paga el hígado y no el músculo.",
+      "substrates": [],
+      "products": []
     }
   ],
   "name_es": "Catabolismo de Aminoácidos",

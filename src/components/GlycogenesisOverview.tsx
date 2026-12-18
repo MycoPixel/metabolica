@@ -1,7 +1,7 @@
 import type { Lang } from "../store/useAppStore";
 
 // One-page, whole-pathway overview shown before step 1 of glycogenesis:
-// all four enzymes, which step is irreversible/regulated, and a net tally
+// all five enzymes, which step is irreversible/regulated, and a net tally
 // per glucose unit added to the chain. Mirrors GlycolysisOverview.tsx.
 
 interface StepRow {
@@ -17,21 +17,23 @@ const STEPS: Record<Lang, StepRow[]> = {
   en: [
     { n: 1, enzyme: "Phosphoglucomutase", from: "Glucose-6-P", to: "Glucose-1-P", irreversible: false, atp: 0 },
     { n: 2, enzyme: "UDP-glucose pyrophosphorylase", from: "Glucose-1-P", to: "UDP-glucose", irreversible: true, atp: -1 },
-    { n: 3, enzyme: "Glycogen synthase", from: "UDP-glucose + Glycogen(n)", to: "Glycogen(n+1)", irreversible: true, atp: 0 },
-    { n: 4, enzyme: "Branching enzyme", from: "Glycogen (linear)", to: "Glycogen (branched)", irreversible: false, atp: 0 },
+    { n: 3, enzyme: "Glycogenin", from: "UDP-glucose + Glycogenin", to: "Primer (~8 glucose)", irreversible: false, atp: 0 },
+    { n: 4, enzyme: "Glycogen synthase", from: "UDP-glucose + Glycogen(n)", to: "Glycogen(n+1)", irreversible: true, atp: 0 },
+    { n: 5, enzyme: "Branching enzyme", from: "Glycogen (linear)", to: "Glycogen (branched)", irreversible: false, atp: 0 },
   ],
   es: [
     { n: 1, enzyme: "Fosfoglucomutasa", from: "Glucosa-6-P", to: "Glucosa-1-P", irreversible: false, atp: 0 },
     { n: 2, enzyme: "UDP-glucosa pirofosforilasa", from: "Glucosa-1-P", to: "UDP-glucosa", irreversible: true, atp: -1 },
-    { n: 3, enzyme: "Glucógeno sintasa", from: "UDP-glucosa + Glucógeno(n)", to: "Glucógeno(n+1)", irreversible: true, atp: 0 },
-    { n: 4, enzyme: "Enzima ramificadora", from: "Glucógeno (lineal)", to: "Glucógeno (ramificado)", irreversible: false, atp: 0 },
+    { n: 3, enzyme: "Glucogenina", from: "UDP-glucosa + Glucogenina", to: "Cebador (~8 glucosas)", irreversible: false, atp: 0 },
+    { n: 4, enzyme: "Glucógeno sintasa", from: "UDP-glucosa + Glucógeno(n)", to: "Glucógeno(n+1)", irreversible: true, atp: 0 },
+    { n: 5, enzyme: "Enzima ramificadora", from: "Glucógeno (lineal)", to: "Glucógeno (ramificado)", irreversible: false, atp: 0 },
   ],
 };
 
 const TXT: Record<Lang, Record<string, string>> = {
   en: {
-    heading: "Four enzymes, repeated thousands of times",
-    note: "Steps 1–3 repeat once per glucose added; step 4 fires periodically to carve out new branch points",
+    heading: "Five enzymes, repeated thousands of times",
+    note: "Steps 1, 2 and 4 repeat once per glucose added; glycogenin (step 3) primes each new granule once; step 5 fires periodically to carve out new branch points",
     irreversibleTag: "Irreversible",
     netHeading: "Net, per glucose added to the chain",
     netAtp: "ATP-equivalent spent",
@@ -41,8 +43,8 @@ const TXT: Record<Lang, Record<string, string>> = {
     footnote: "Glycogen synthase is the pathway's committed step and its main regulatory target — switched on by insulin, switched off by glucagon and epinephrine. Branching, done separately by the branching enzyme, is what lets glycogen release glucose from many ends at once during glycogenolysis.",
   },
   es: {
-    heading: "Cuatro enzimas, repetidas miles de veces",
-    note: "Los pasos 1–3 se repiten una vez por cada glucosa añadida; el paso 4 actúa periódicamente para tallar nuevos puntos de ramificación",
+    heading: "Cinco enzimas, repetidas miles de veces",
+    note: "Los pasos 1, 2 y 4 se repiten una vez por cada glucosa añadida; la glucogenina (paso 3) inicia cada gránulo nuevo una sola vez; el paso 5 actúa periódicamente para tallar nuevos puntos de ramificación",
     irreversibleTag: "Irreversible",
     netHeading: "Neto, por glucosa añadida a la cadena",
     netAtp: "Equivalente de ATP gastado",

@@ -2,8 +2,9 @@ import { useMemo, useState } from "react";
 import type { ReactNode } from "react";
 import { ArrowUpRight, ArrowDownRight } from "lucide-react";
 import { REGULATION_FACTS } from "../data/regulation";
-import type { Hormone, PhysiologicalState, RegulationFact } from "../types/regulation";
-import { STATE_COLOR, HORMONE_COLOR } from "../lib/regulationColors";
+import { ALLOSTERIC_FACTS } from "../data/allosteric";
+import type { AllostericSignal, Hormone, PhysiologicalState } from "../types/regulation";
+import { STATE_COLOR, HORMONE_COLOR, ALLOSTERIC_SIGNAL_COLOR } from "../lib/regulationColors";
 import { getPathway } from "../data/pathways";
 import { useAppStore } from "../store/useAppStore";
 import type { Lang } from "../store/useAppStore";
@@ -17,7 +18,23 @@ import { lPathwayName } from "../lib/localize";
 // same REGULATION_FACTS list, filtered/grouped differently, so nothing
 // has to be duplicated between them.
 
-type ViewMode = "state" | "hormone";
+type ViewMode = "state" | "hormone" | "allosteric";
+
+// The fields FactCard/FactGroup need; RegulationFact and AllostericFact both satisfy it.
+interface CardFact {
+  id: string;
+  pathwayId: string;
+  enzyme: string;
+  enzyme_es: string;
+  mechanism: string;
+  mechanism_es: string;
+  effect: "activates" | "inhibits";
+  /** Only allosteric facts: the molecule or kinase doing the regulating. */
+  regulator?: string;
+  regulator_es?: string;
+}
+
+const SIGNALS: AllostericSignal[] = ["energy", "metabolite", "covalent"];
 
 const STATES: PhysiologicalState[] = ["fed", "fasting", "exercise"];
 const HORMONES: Hormone[] = ["insulin", "glucagon", "epinephrine", "cortisol"];
@@ -30,6 +47,16 @@ const TXT: Record<Lang, Record<string, string>> = {
       "Every pathway below has its own rate-limiting, tightly-controlled step — and just four hormones do most of the switching. This isn't a fifth pathway to trace start to finish; it's a second lens on the ones you've already seen: which enzymes light up together, and which signal is doing it.",
     byState: "By state",
     byHormone: "By hormone",
+    byAllosteric: "Metabolic",
+    signalEnergy: "Energy charge & redox",
+    signalEnergyNote: "ATP, ADP, AMP, NADH, NADPH — the cell reading its own fuel gauge",
+    signalMetabolite: "Feedback metabolites",
+    signalMetaboliteNote: "Substrates, products and intermediates that tell an enzyme what the rest of the network is doing",
+    signalCovalent: "Kinases & phosphatases",
+    signalCovalentNote: "Reversible phosphorylation driven by metabolic sensors such as AMPK, PDK and PKA",
+    regulatedBy: "Regulator",
+    introMetabolic:
+      "Hormones are the slow, whole-body signal. The controls here act within seconds, inside one cell: each enzyme senses ATP, AMP, NADH or a nearby metabolite directly, which is how a muscle or a liver cell adjusts flux without waiting for the endocrine system.",
     activated: "Activated",
     inhibited: "Inhibited",
     noFacts: "Nothing hormonally regulated at this specific step — see the pathway itself for its substrate-level controls.",
@@ -55,6 +82,16 @@ const TXT: Record<Lang, Record<string, string>> = {
       "Cada vía de abajo tiene su propio paso limitante y estrechamente controlado — y solo cuatro hormonas hacen la mayor parte de ese trabajo de encendido y apagado. Esto no es una quinta vía para recorrer de principio a fin; es una segunda mirada sobre las que ya viste: qué enzimas se activan juntas, y qué señal lo está haciendo.",
     byState: "Por estado",
     byHormone: "Por hormona",
+    byAllosteric: "Metabólico",
+    signalEnergy: "Carga energética y redox",
+    signalEnergyNote: "ATP, ADP, AMP, NADH, NADPH — la célula leyendo su propio indicador de combustible",
+    signalMetabolite: "Metabolitos de retroalimentación",
+    signalMetaboliteNote: "Sustratos, productos e intermediarios que informan a una enzima de lo que hace el resto de la red",
+    signalCovalent: "Quinasas y fosfatasas",
+    signalCovalentNote: "Fosforilación reversible impulsada por sensores metabólicos como AMPK, PDK y PKA",
+    regulatedBy: "Regulador",
+    introMetabolic:
+      "Las hormonas son la señal lenta de todo el cuerpo. Los controles de aquí actúan en segundos, dentro de una sola célula: cada enzima detecta directamente ATP, AMP, NADH o un metabolito cercano, y así un músculo o un hepatocito ajusta el flujo sin esperar al sistema endocrino.",
     activated: "Activado",
     inhibited: "Inhibido",
     noFacts: "Nada regulado hormonalmente en este paso específico — consulta la vía misma para sus controles a nivel de sustrato.",
@@ -84,6 +121,16 @@ const STATE_NOTE_KEY: Record<PhysiologicalState, string> = {
   fed: "stateFedNote",
   fasting: "stateFastingNote",
   exercise: "stateExerciseNote",
+};
+const SIGNAL_LABEL_KEY: Record<AllostericSignal, string> = {
+  energy: "signalEnergy",
+  metabolite: "signalMetabolite",
+  covalent: "signalCovalent",
+};
+const SIGNAL_NOTE_KEY: Record<AllostericSignal, string> = {
+  energy: "signalEnergyNote",
+  metabolite: "signalMetaboliteNote",
+  covalent: "signalCovalentNote",
 };
 const HORMONE_LABEL_KEY: Record<Hormone, string> = {
   insulin: "hormoneInsulin",
@@ -122,7 +169,7 @@ function Pill({
   );
 }
 
-function FactCard({ fact, lang }: { fact: RegulationFact; lang: Lang }) {
+function FactCard({ fact, lang }: { fact: CardFact; lang: Lang }) {
   const pathway = getPathway(fact.pathwayId);
   const openPathway = useAppStore((s) => s.openPathway);
   const enzymeName = lang === "es" ? fact.enzyme_es : fact.enzyme;
@@ -134,6 +181,12 @@ function FactCard({ fact, lang }: { fact: RegulationFact; lang: Lang }) {
         {pathway && <span className="w-2.5 h-2.5 rounded-full shrink-0" style={{ background: pathway.color }} />}
         <span className="text-sm font-semibold text-parchment-ink dark:text-chalkboard-ink truncate">{enzymeName}</span>
       </div>
+      {fact.regulator && (
+        <p className="text-xs mb-1.5 text-parchment-soft dark:text-chalkboard-soft">
+          <span className="font-mono uppercase text-[0.62rem] tracking-wider mr-1">{TXT[lang].regulatedBy}:</span>
+          <span className="font-semibold">{lang === "es" ? fact.regulator_es : fact.regulator}</span>
+        </p>
+      )}
       {pathway && (
         <button
           onClick={() => openPathway(pathway.id)}
@@ -157,7 +210,7 @@ function FactGroup({
 }: {
   title: string;
   icon: ReactNode;
-  facts: RegulationFact[];
+  facts: CardFact[];
   lang: Lang;
   accentColor: string;
 }) {
@@ -185,17 +238,30 @@ export default function RegulationScreen() {
   const [viewMode, setViewMode] = useState<ViewMode>("state");
   const [selectedState, setSelectedState] = useState<PhysiologicalState>("fed");
   const [selectedHormone, setSelectedHormone] = useState<Hormone>("insulin");
+  const [selectedSignal, setSelectedSignal] = useState<AllostericSignal>("energy");
   const txt = TXT[lang];
 
   const stateFacts = useMemo(() => REGULATION_FACTS.filter((f) => f.states.includes(selectedState)), [selectedState]);
   const hormoneFacts = useMemo(() => REGULATION_FACTS.filter((f) => f.hormone === selectedHormone), [selectedHormone]);
 
-  const activeFacts = viewMode === "state" ? stateFacts : hormoneFacts;
+  const signalFacts = useMemo(() => ALLOSTERIC_FACTS.filter((f) => f.signal === selectedSignal), [selectedSignal]);
+
+  const activeFacts: CardFact[] = viewMode === "state" ? stateFacts : viewMode === "hormone" ? hormoneFacts : signalFacts;
   const activated = activeFacts.filter((f) => f.effect === "activates");
   const inhibited = activeFacts.filter((f) => f.effect === "inhibits");
 
-  const accentColor = viewMode === "state" ? STATE_COLOR[selectedState] : HORMONE_COLOR[selectedHormone];
-  const noteText = viewMode === "state" ? txt[STATE_NOTE_KEY[selectedState]] : txt[HORMONE_NOTE_KEY[selectedHormone]];
+  const accentColor =
+    viewMode === "state"
+      ? STATE_COLOR[selectedState]
+      : viewMode === "hormone"
+        ? HORMONE_COLOR[selectedHormone]
+        : ALLOSTERIC_SIGNAL_COLOR[selectedSignal];
+  const noteText =
+    viewMode === "state"
+      ? txt[STATE_NOTE_KEY[selectedState]]
+      : viewMode === "hormone"
+        ? txt[HORMONE_NOTE_KEY[selectedHormone]]
+        : txt[SIGNAL_NOTE_KEY[selectedSignal]];
 
   return (
     <div className="px-4 sm:px-8 py-8 max-w-4xl mx-auto">
@@ -205,53 +271,40 @@ export default function RegulationScreen() {
       <h1 className="font-display text-3xl leading-tight mb-4 max-w-lg text-parchment-ink dark:text-chalkboard-ink">
         {txt.heroTitle}
       </h1>
-      <p className="text-sm leading-relaxed mb-6 max-w-xl text-parchment-soft dark:text-chalkboard-soft">{txt.intro}</p>
+      <p className="text-sm leading-relaxed mb-6 max-w-xl text-parchment-soft dark:text-chalkboard-soft">
+        {viewMode === "allosteric" ? txt.introMetabolic : txt.intro}
+      </p>
 
-      {/* State / hormone toggle */}
+      {/* State / hormone / metabolic toggle */}
       <div className="flex gap-2 mb-4">
-        <button
-          onClick={() => setViewMode("state")}
-          className={`flex-1 py-2.5 rounded-xl text-sm font-bold font-mono uppercase tracking-wide border transition-colors ${
-            viewMode === "state"
-              ? "bg-parchment-ink text-parchment-bg dark:bg-chalkboard-ink dark:text-chalkboard-bg border-transparent"
-              : "border-parchment-border dark:border-chalkboard-border text-parchment-soft dark:text-chalkboard-soft"
-          }`}
-        >
-          {txt.byState}
-        </button>
-        <button
-          onClick={() => setViewMode("hormone")}
-          className={`flex-1 py-2.5 rounded-xl text-sm font-bold font-mono uppercase tracking-wide border transition-colors ${
-            viewMode === "hormone"
-              ? "bg-parchment-ink text-parchment-bg dark:bg-chalkboard-ink dark:text-chalkboard-bg border-transparent"
-              : "border-parchment-border dark:border-chalkboard-border text-parchment-soft dark:text-chalkboard-soft"
-          }`}
-        >
-          {txt.byHormone}
-        </button>
+        {(["state", "hormone", "allosteric"] as ViewMode[]).map((m) => (
+          <button
+            key={m}
+            onClick={() => setViewMode(m)}
+            className={`flex-1 py-2.5 rounded-xl text-xs sm:text-sm font-bold font-mono uppercase tracking-wide border transition-colors ${
+              viewMode === m
+                ? "bg-parchment-ink text-parchment-bg dark:bg-chalkboard-ink dark:text-chalkboard-bg border-transparent"
+                : "border-parchment-border dark:border-chalkboard-border text-parchment-soft dark:text-chalkboard-soft"
+            }`}
+          >
+            {m === "state" ? txt.byState : m === "hormone" ? txt.byHormone : txt.byAllosteric}
+          </button>
+        ))}
       </div>
 
       {/* Sub-tabs */}
       <div className="flex gap-2 mb-2 overflow-x-auto pb-1">
         {viewMode === "state"
-          ? STATES.map((s) => (
-              <Pill
-                key={s}
-                label={txt[STATE_LABEL_KEY[s]]}
-                active={selectedState === s}
-                color={STATE_COLOR[s]}
-                onClick={() => setSelectedState(s)}
-              />
+          ? STATES.map((st) => (
+              <Pill key={st} label={txt[STATE_LABEL_KEY[st]]} active={selectedState === st} color={STATE_COLOR[st]} onClick={() => setSelectedState(st)} />
             ))
-          : HORMONES.map((h) => (
-              <Pill
-                key={h}
-                label={txt[HORMONE_LABEL_KEY[h]]}
-                active={selectedHormone === h}
-                color={HORMONE_COLOR[h]}
-                onClick={() => setSelectedHormone(h)}
-              />
-            ))}
+          : viewMode === "hormone"
+            ? HORMONES.map((h) => (
+                <Pill key={h} label={txt[HORMONE_LABEL_KEY[h]]} active={selectedHormone === h} color={HORMONE_COLOR[h]} onClick={() => setSelectedHormone(h)} />
+              ))
+            : SIGNALS.map((sg) => (
+                <Pill key={sg} label={txt[SIGNAL_LABEL_KEY[sg]]} active={selectedSignal === sg} color={ALLOSTERIC_SIGNAL_COLOR[sg]} onClick={() => setSelectedSignal(sg)} />
+              ))}
       </div>
 
       <p className="text-xs mb-6" style={{ color: accentColor }}>

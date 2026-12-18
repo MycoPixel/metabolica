@@ -130,6 +130,13 @@
         "lehninger-8e-14",
         "lehninger-8e-23",
         "ommbid"
+      ],
+      "cofactors": [
+        {
+          "name": "Biotin",
+          "name_es": "Biotina",
+          "vitamin": "B₇"
+        }
       ]
     },
     {

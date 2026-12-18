@@ -55,6 +55,17 @@
       "refs": [
         "lehninger-8e-19",
         "ommbid"
+      ],
+      "cofactors": [
+        {
+          "name": "FMN",
+          "name_es": "FMN",
+          "vitamin": "B₂"
+        },
+        {
+          "name": "Fe–S clusters",
+          "name_es": "Centros Fe–S"
+        }
       ]
     },
     {
@@ -91,6 +102,17 @@
       "refs": [
         "lehninger-8e-19",
         "ommbid"
+      ],
+      "cofactors": [
+        {
+          "name": "FAD",
+          "name_es": "FAD",
+          "vitamin": "B₂"
+        },
+        {
+          "name": "Fe–S clusters",
+          "name_es": "Centros Fe–S"
+        }
       ]
     },
     {
@@ -127,6 +149,12 @@
       "refs": [
         "lehninger-8e-19",
         "ommbid"
+      ],
+      "cofactors": [
+        {
+          "name": "Hemes b and c₁, Rieske Fe–S",
+          "name_es": "Hemos b y c₁, Fe–S de Rieske"
+        }
       ]
     },
     {
@@ -162,6 +190,12 @@
       "refs": [
         "lehninger-8e-19",
         "ommbid"
+      ],
+      "cofactors": [
+        {
+          "name": "Hemes a and a₃, Cu_A and Cu_B",
+          "name_es": "Hemos a y a₃, Cu_A y Cu_B"
+        }
       ]
     },
     {

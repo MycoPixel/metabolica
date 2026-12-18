@@ -224,6 +224,13 @@
       "refs": [
         "lehninger-8e-14",
         "ommbid"
+      ],
+      "cofactors": [
+        {
+          "name": "Thiamine pyrophosphate (TPP)",
+          "name_es": "Pirofosfato de tiamina (TPP)",
+          "vitamin": "B₁"
+        }
       ]
     },
     {
@@ -308,7 +315,14 @@
       "enzyme_es": "Transcetolasa",
       "description_es": "Una segunda reacción de transcetolasa transfiere una unidad de dos carbonos desde la xilulosa-5-fosfato restante hacia la eritrosa-4-fosfato, produciendo una segunda fructosa-6-fosfato y otro gliceraldehído-3-fosfato. En conjunto, tres pentosas fosfato se convierten en dos fructosa-6-fosfato y un gliceraldehído-3-fosfato — ambos procesables directamente por la glucólisis.",
       "ec": "2.2.1.1",
-      "compartment": "cytosol"
+      "compartment": "cytosol",
+      "cofactors": [
+        {
+          "name": "Thiamine pyrophosphate (TPP)",
+          "name_es": "Pirofosfato de tiamina (TPP)",
+          "vitamin": "B₁"
+        }
+      ]
     }
   ],
   "name_es": "Vía de las pentosas fosfato",

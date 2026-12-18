@@ -99,6 +99,13 @@ export interface PathwayStep {
   dG_cell?: number;
   /** Where the ΔG values come from, e.g. "Lehninger 8e, Ch. 14". Required whenever dG0prime or dG_cell is set. */
   dG_source?: string;
+  /**
+   * Enzyme-bound or prosthetic cofactors and vitamin-derived coenzymes that
+   * the enzyme needs (TPP, PLP, biotin, lipoamide, FAD in SDH…). Free
+   * co-substrates such as NAD⁺ or ATP are NOT listed here — they are shown
+   * as badges derived from the *_change fields.
+   */
+  cofactors?: { name: string; name_es: string; vitamin?: string }[];
   /** Short clinical note: a disease, deficiency, toxin or drug that acts at this step. Always paired with `clinical_es`. */
   clinical?: string;
   clinical_es?: string;

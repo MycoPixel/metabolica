@@ -18,26 +18,32 @@ interface StepRow {
 const STEPS: Record<Lang, StepRow[]> = {
   en: [
     { n: 1, enzyme: "Fatty acyl-CoA synthetase (thiokinase)", from: "Palmitate", to: "Palmitoyl-CoA", atp: -2, nadh: 0, fadh2: 0 },
-    { n: 2, enzyme: "Acyl-CoA dehydrogenase", from: "Acyl-CoA", to: "trans-Δ²-Enoyl-CoA", atp: 0, nadh: 0, fadh2: 1 },
-    { n: 3, enzyme: "Enoyl-CoA hydratase", from: "Enoyl-CoA", to: "3-Hydroxyacyl-CoA", atp: 0, nadh: 0, fadh2: 0 },
-    { n: 4, enzyme: "3-Hydroxyacyl-CoA dehydrogenase", from: "3-Hydroxyacyl-CoA", to: "3-Ketoacyl-CoA", atp: 0, nadh: 1, fadh2: 0 },
-    { n: 5, enzyme: "Thiolase", from: "3-Ketoacyl-CoA", to: "Acetyl-CoA + shorter Acyl-CoA", atp: 0, nadh: 0, fadh2: 0 },
+    { n: 2, enzyme: "Carnitine palmitoyltransferase I (CPT1)", from: "Palmitoyl-CoA", to: "Palmitoylcarnitine", atp: 0, nadh: 0, fadh2: 0 },
+    { n: 3, enzyme: "Carnitine–acylcarnitine translocase", from: "Palmitoylcarnitine (outside)", to: "Palmitoylcarnitine (matrix)", atp: 0, nadh: 0, fadh2: 0 },
+    { n: 4, enzyme: "Carnitine palmitoyltransferase II (CPT2)", from: "Palmitoylcarnitine", to: "Palmitoyl-CoA (matrix)", atp: 0, nadh: 0, fadh2: 0 },
+    { n: 5, enzyme: "Acyl-CoA dehydrogenase", from: "Acyl-CoA", to: "trans-Δ²-Enoyl-CoA", atp: 0, nadh: 0, fadh2: 1 },
+    { n: 6, enzyme: "Enoyl-CoA hydratase", from: "Enoyl-CoA", to: "3-Hydroxyacyl-CoA", atp: 0, nadh: 0, fadh2: 0 },
+    { n: 7, enzyme: "3-Hydroxyacyl-CoA dehydrogenase", from: "3-Hydroxyacyl-CoA", to: "3-Ketoacyl-CoA", atp: 0, nadh: 1, fadh2: 0 },
+    { n: 8, enzyme: "Thiolase", from: "3-Ketoacyl-CoA", to: "Acetyl-CoA + shorter Acyl-CoA", atp: 0, nadh: 0, fadh2: 0 },
   ],
   es: [
     { n: 1, enzyme: "Acil-CoA sintetasa (tioquinasa)", from: "Palmitato", to: "Palmitoil-CoA", atp: -2, nadh: 0, fadh2: 0 },
-    { n: 2, enzyme: "Acil-CoA deshidrogenasa", from: "Acil-CoA", to: "trans-Δ²-Enoil-CoA", atp: 0, nadh: 0, fadh2: 1 },
-    { n: 3, enzyme: "Enoil-CoA hidratasa", from: "Enoil-CoA", to: "3-Hidroxiacil-CoA", atp: 0, nadh: 0, fadh2: 0 },
-    { n: 4, enzyme: "3-Hidroxiacil-CoA deshidrogenasa", from: "3-Hidroxiacil-CoA", to: "3-Cetoacil-CoA", atp: 0, nadh: 1, fadh2: 0 },
-    { n: 5, enzyme: "Tiolasa", from: "3-Cetoacil-CoA", to: "Acetil-CoA + Acil-CoA más corto", atp: 0, nadh: 0, fadh2: 0 },
+    { n: 2, enzyme: "Carnitina palmitoiltransferasa I (CPT1)", from: "Palmitoil-CoA", to: "Palmitoilcarnitina", atp: 0, nadh: 0, fadh2: 0 },
+    { n: 3, enzyme: "Carnitina–acilcarnitina translocasa", from: "Palmitoilcarnitina (afuera)", to: "Palmitoilcarnitina (matriz)", atp: 0, nadh: 0, fadh2: 0 },
+    { n: 4, enzyme: "Carnitina palmitoiltransferasa II (CPT2)", from: "Palmitoilcarnitina", to: "Palmitoil-CoA (matriz)", atp: 0, nadh: 0, fadh2: 0 },
+    { n: 5, enzyme: "Acil-CoA deshidrogenasa", from: "Acil-CoA", to: "trans-Δ²-Enoil-CoA", atp: 0, nadh: 0, fadh2: 1 },
+    { n: 6, enzyme: "Enoil-CoA hidratasa", from: "Enoil-CoA", to: "3-Hidroxiacil-CoA", atp: 0, nadh: 0, fadh2: 0 },
+    { n: 7, enzyme: "3-Hidroxiacil-CoA deshidrogenasa", from: "3-Hidroxiacil-CoA", to: "3-Cetoacil-CoA", atp: 0, nadh: 1, fadh2: 0 },
+    { n: 8, enzyme: "Tiolasa", from: "3-Cetoacil-CoA", to: "Acetil-CoA + Acil-CoA más corto", atp: 0, nadh: 0, fadh2: 0 },
   ],
 };
 
 const TXT: Record<Lang, Record<string, string>> = {
   en: {
-    segmentA: "Activation, once — step 1",
-    segmentANote: "Costs 2 ATP-equivalents to attach CoA before the fatty acid can enter the mitochondrion and be broken down",
-    segmentB: "The four-step cycle, repeats seven times for palmitate — steps 2–5",
-    segmentBNote: "Each round shortens the chain by two carbons; the shortened acyl-CoA from step 5 re-enters at step 2",
+    segmentA: "Activation and carnitine shuttle, once — steps 1–4",
+    segmentANote: "Costs 2 ATP-equivalents to attach CoA; then three steps carry the acyl group across the mitochondrial membranes as acylcarnitine so it can be broken down in the matrix",
+    segmentB: "The four-step cycle, repeats seven times for palmitate — steps 5–8",
+    segmentBNote: "Each round shortens the chain by two carbons; the shortened acyl-CoA from step 8 re-enters at step 5",
     yieldHeading: "Yield",
     perRound: "Per round",
     perPalmitate: "Palmitate total",
@@ -47,10 +53,10 @@ const TXT: Record<Lang, Record<string, string>> = {
     footnote: "Activation happens once, so its −2 ATP isn't multiplied. Acetyl-CoA totals 8, not a clean 7×1 — the seventh round splits a four-carbon acyl-CoA straight into two acetyl-CoA instead of one plus a shortened chain. Every acetyl-CoA produced here still has to go through the TCA cycle and oxidative phosphorylation to cash out its full ATP value.",
   },
   es: {
-    segmentA: "Activación, una vez — paso 1",
-    segmentANote: "Cuesta 2 equivalentes de ATP unir la CoA antes de que el ácido graso pueda entrar a la mitocondria y degradarse",
-    segmentB: "El ciclo de cuatro pasos, se repite siete veces para el palmitato — pasos 2–5",
-    segmentBNote: "Cada vuelta acorta la cadena en dos carbonos; el acil-CoA acortado del paso 5 reingresa en el paso 2",
+    segmentA: "Activación y lanzadera de carnitina, una vez — pasos 1–4",
+    segmentANote: "Cuesta 2 equivalentes de ATP unir la CoA; luego tres pasos llevan el grupo acilo a través de las membranas mitocondriales como acilcarnitina para que pueda degradarse en la matriz",
+    segmentB: "El ciclo de cuatro pasos, se repite siete veces para el palmitato — pasos 5–8",
+    segmentBNote: "Cada vuelta acorta la cadena en dos carbonos; el acil-CoA acortado del paso 8 reingresa en el paso 5",
     yieldHeading: "Rendimiento",
     perRound: "Por vuelta",
     perPalmitate: "Total del palmitato",
@@ -103,8 +109,8 @@ function StepRowView({ row }: { row: StepRow }) {
 
 export default function BetaOxidationOverview({ lang }: { lang: Lang }) {
   const rows = STEPS[lang];
-  const activation = rows.slice(0, 1);
-  const cycle = rows.slice(1, 5);
+  const activation = rows.slice(0, 4);
+  const cycle = rows.slice(4, 8);
   const txt = TXT[lang];
 
   const fadh2PerRound = cycle.reduce((s, r) => s + r.fadh2, 0);

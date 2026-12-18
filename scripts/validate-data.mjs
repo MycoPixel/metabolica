@@ -29,7 +29,7 @@ const FRACTIONAL_ATP_OK = new Set(["etc"]);
 // key: "<pathway>:<stepId>:<molecule name>"
 const MULTIPLIER_CHANGE_OK = new Set([
   "glycolysis:7:Glyceraldehyde-3-phosphate", // G3P from aldolase + G3P from TPI → 2 total
-  "gluconeogenesis:8:Glyceraldehyde-3-phosphate", // only one of the two G3P is isomerised to DHAP
+  "gluconeogenesis:11:Glyceraldehyde-3-phosphate", // only one of the two G3P is isomerised to DHAP
 ]);
 
 // Allowed compartments and reference keys are read from the TS sources so the
@@ -109,6 +109,9 @@ for (const [file, p] of pathways) {
     for (const ec of s.ec === undefined ? [] : [].concat(s.ec)) if (!EC_RE.test(ec)) err(at(s), `malformed EC number "${ec}"`);
     if (!s.compartment) err(at(s), 'missing "compartment"');
     else if (!COMPARTMENTS.has(s.compartment)) err(at(s), `unknown compartment "${s.compartment}"`);
+    for (const c of s.cofactors ?? []) {
+      if (!c.name || !c.name_es) err(at(s), "cofactor needs name and name_es");
+    }
     if (Boolean(s.clinical) !== Boolean(s.clinical_es)) err(at(s), "clinical and clinical_es must come as a pair");
     if (s.clinical && s.clinical === s.clinical_es) err(at(s), "clinical_es is identical to clinical (untranslated?)");
     for (const k of ["dG0prime", "dG_cell"]) {
@@ -144,23 +147,60 @@ for (const [file, p] of pathways) {
   }
 }
 
-// regulation facts → existing pathways / reaction steps
-const reg = readFileSync(join(dataDir, "regulation.ts"), "utf8");
-for (const block of reg.split(/\n\s*\{\s*\n\s*id:/).slice(1)) {
-  const id = block.match(/^\s*"([^"]+)"/)?.[1] ?? "?";
-  const pid = block.match(/pathwayId:\s*"([^"]+)"/)?.[1];
-  const stepIds = (block.match(/stepIds:\s*\[([^\]]*)\]/)?.[1] ?? "").split(",").map((x) => x.trim()).filter(Boolean).map(Number);
-  const p = byId.get(pid);
-  if (!p) {
-    err(`regulation ${id}`, `unknown pathwayId "${pid}"`);
+// Overviews that group reactions into phases (rows are phases, not reactions).
+const GROUPED_OVERVIEWS = new Set(["pentosePhosphateOverview"]);
+
+// Overview tables are hand-written TSX. Check that each one lists exactly the
+// reactions of its pathway, numbered 1..N in both languages, so adding a step
+// to the data without updating the table fails the build.
+for (const file of files) {
+  const p = JSON.parse(readFileSync(join(dataDir, file), "utf8"));
+  const overview = p.steps.find((s) => /Overview$/.test(s.specialContent ?? ""));
+  if (!overview) continue;
+  if (GROUPED_OVERVIEWS.has(overview.specialContent)) continue;
+  // "tcaOverview" → TCAOverview.tsx, so match the file name case-insensitively
+  const comp = readdirSync(join(root, "src", "components")).find(
+    (f) => f.toLowerCase() === `${overview.specialContent}.tsx`.toLowerCase(),
+  );
+  if (!comp) {
+    err(file, `overview component for "${overview.specialContent}" not found`);
     continue;
   }
-  for (const sid of stepIds) {
-    const s = p.steps.find((x) => x.id === sid);
-    if (!s) err(`regulation ${id}`, `stepId ${sid} not found in ${pid}`);
-    else if (s.specialContent) err(`regulation ${id}`, `stepId ${sid} in ${pid} is not a reaction step`);
+  const src = readFileSync(join(root, "src", "components", comp), "utf8");
+  const blocks = src.split(/\n\s{2}(?:es|en):\s*\[/).slice(1);
+  const nums = (b) => [...b.split(/\n\s{2}\],?/)[0].matchAll(/\{\s*n:\s*(\d+),/g)].map((m) => Number(m[1]));
+  if (blocks.length < 2) continue; // overview without a row table (e.g. a map)
+  const reactions = p.steps.filter((s) => !s.specialContent).length;
+  for (const b of blocks.slice(0, 2)) {
+    const n = nums(b);
+    if (n.length === 0) continue;
+    const ok = n.length === reactions && n.every((v, i) => v === i + 1);
+    if (!ok) err(`${p.id}`, `${comp} lists rows [${n.join(",")}] but the pathway has ${reactions} reactions`);
   }
 }
+
+// hormonal regulation facts and allosteric (metabolite / energy) facts → existing pathways / reaction steps
+function checkFacts(file, label, requiredText) {
+  const src = readFileSync(join(dataDir, file), "utf8");
+  for (const block of src.split(/\n\s*\{\s*\n\s*id:/).slice(1)) {
+    const id = block.match(/^\s*"([^"]+)"/)?.[1] ?? "?";
+    const pid = block.match(/pathwayId:\s*"([^"]+)"/)?.[1];
+    const stepIds = (block.match(/stepIds:\s*\[([^\]]*)\]/)?.[1] ?? "").split(",").map((x) => x.trim()).filter(Boolean).map(Number);
+    for (const k of requiredText) if (!new RegExp(`\\b${k}:\\s*"[^"]+"`).test(block)) err(`${label} ${id}`, `missing or empty ${k}`);
+    const p = byId.get(pid);
+    if (!p) {
+      err(`${label} ${id}`, `unknown pathwayId "${pid}"`);
+      continue;
+    }
+    for (const sid of stepIds) {
+      const s = p.steps.find((x) => x.id === sid);
+      if (!s) err(`${label} ${id}`, `stepId ${sid} not found in ${pid}`);
+      else if (s.specialContent) err(`${label} ${id}`, `stepId ${sid} in ${pid} is not a reaction step`);
+    }
+  }
+}
+checkFacts("regulation.ts", "regulation", []);
+checkFacts("allosteric.ts", "allosteric", ["enzyme_es", "regulator_es", "mechanism_es"]);
 
 for (const w of warnings) console.warn(`warning  ${w}`);
 for (const e of errors) console.error(`error    ${e}`);

@@ -17,8 +17,8 @@
       "nadh_change": 0,
       "fadh2_change": 0,
       "specialContent": "betaOxidationOverview",
-      "description": "Before working through each reaction, here's the whole pathway on one page: activation plus the four-step cycle, their enzymes, and where the energy comes from. Activation costs **2 ATP-equivalents** just once; the four-step cycle that follows then repeats **seven** times for a 16-carbon fatty acid, shortening the chain by two carbons each round and banking one FADH₂ and one NADH per round along the way, for a final yield of **8 acetyl-CoA**.",
-      "description_es": "Antes de recorrer cada reacción, aquí está toda la vía en una sola página: la activación más el ciclo de cuatro pasos, sus enzimas, y de dónde viene la energía. La activación cuesta **2 equivalentes de ATP** una sola vez; el ciclo de cuatro pasos que sigue se repite entonces **siete** veces para un ácido graso de 16 carbonos, acortando la cadena en dos carbonos cada vuelta y acumulando un FADH₂ y un NADH por vuelta en el camino, para un rendimiento final de **8 acetil-CoA**.",
+      "description": "Before working through each reaction, here's the whole pathway on one page: activation, the three-step carnitine shuttle into the mitochondrion, and the four-step cycle, their enzymes, and where the energy comes from. Activation costs **2 ATP-equivalents** just once; the four-step cycle that follows then repeats **seven** times for a 16-carbon fatty acid, shortening the chain by two carbons each round and banking one FADH₂ and one NADH per round along the way, for a final yield of **8 acetyl-CoA**.",
+      "description_es": "Antes de recorrer cada reacción, aquí está toda la vía en una sola página: la activación, la lanzadera de carnitina de tres pasos hacia la mitocondria y el ciclo de cuatro pasos, sus enzimas, y de dónde viene la energía. La activación cuesta **2 equivalentes de ATP** una sola vez; el ciclo de cuatro pasos que sigue se repite entonces **siete** veces para un ácido graso de 16 carbonos, acortando la cadena en dos carbonos cada vuelta y acumulando un FADH₂ y un NADH por vuelta en el camino, para un rendimiento final de **8 acetil-CoA**.",
       "substrates": [],
       "products": []
     },
@@ -74,6 +74,130 @@
     },
     {
       "id": 3,
+      "name": "Carnitine palmitoyltransferase I reaction",
+      "name_es": "Reacción de la carnitina palmitoiltransferasa I",
+      "enzyme": "Carnitine palmitoyltransferase I (CPT1)",
+      "enzyme_es": "Carnitina palmitoiltransferasa I (CPT1)",
+      "atp_change": 0,
+      "nadh_change": 0,
+      "fadh2_change": 0,
+      "description": "The long-chain acyl-CoA made in step 1 cannot cross the inner mitochondrial membrane, so its acyl group is handed to carnitine. CPT1, on the outer mitochondrial membrane, moves palmitate from CoA onto carnitine's hydroxyl group and releases free CoA-SH. This is the **rate-limiting, committed step** of β-oxidation: malonyl-CoA, the first intermediate of fatty acid synthesis, inhibits CPT1, so a cell that is building fat is not burning it at the same time.",
+      "description_es": "El acil-CoA de cadena larga formado en el paso 1 no puede cruzar la membrana mitocondrial interna, así que su grupo acilo se transfiere a la carnitina. La CPT1, en la membrana mitocondrial externa, pasa el palmitato de la CoA al hidroxilo de la carnitina y libera CoA-SH. Es el **paso comprometido y limitante** de la β-oxidación: el malonil-CoA, primer intermediario de la síntesis de ácidos grasos, inhibe la CPT1, de modo que una célula que está sintetizando grasa no la quema al mismo tiempo.",
+      "substrates": [
+        {
+          "name": "Palmitoyl-CoA",
+          "smiles": "CCCCCCCCCCCCCCCC(=O)S*",
+          "groupLabel": "CoA",
+          "carbons": 16,
+          "approximateCarbons": true,
+          "name_es": "Palmitoil-CoA"
+        },
+        {
+          "name": "Carnitine",
+          "smiles": "C[N+](C)(C)CC(O)CC(=O)[O-]",
+          "carbons": 7,
+          "name_es": "Carnitina"
+        }
+      ],
+      "products": [
+        {
+          "name": "Palmitoylcarnitine",
+          "smiles": "CCCCCCCCCCCCCCCC(=O)OC(CC(=O)[O-])C[N+](C)(C)C",
+          "carbons": 23,
+          "name_es": "Palmitoilcarnitina"
+        }
+      ],
+      "ec": "2.3.1.21",
+      "compartment": "outer_membrane",
+      "clinical": "CPT1A deficiency (liver isoform): fasting hypoketotic hypoglycaemia and liver dysfunction. Etomoxir blocks CPT1 and is used experimentally to inhibit fatty-acid oxidation.",
+      "clinical_es": "Déficit de CPT1A (isoforma hepática): hipoglucemia hipocetósica en ayuno y disfunción hepática. El etomoxir bloquea la CPT1 y se usa experimentalmente para inhibir la oxidación de ácidos grasos."
+    },
+    {
+      "id": 4,
+      "name": "Carnitine–acylcarnitine translocase reaction",
+      "name_es": "Reacción de la carnitina–acilcarnitina translocasa",
+      "enzyme": "Carnitine–acylcarnitine translocase (CACT, SLC25A20)",
+      "enzyme_es": "Carnitina–acilcarnitina translocasa (CACT, SLC25A20)",
+      "atp_change": 0,
+      "nadh_change": 0,
+      "fadh2_change": 0,
+      "description": "An antiporter in the inner membrane swaps one palmitoylcarnitine going in for one free carnitine going out. No ATP is spent: the exchange simply recycles the carnitine pool and keeps the cytosolic and mitochondrial CoA pools separate.",
+      "description_es": "Un antiportador de la membrana interna intercambia una palmitoilcarnitina que entra por una carnitina libre que sale. No se gasta ATP: el intercambio solo recicla la reserva de carnitina y mantiene separadas las reservas de CoA del citosol y de la mitocondria.",
+      "substrates": [
+        {
+          "name": "Palmitoylcarnitine (intermembrane space)",
+          "smiles": "CCCCCCCCCCCCCCCC(=O)OC(CC(=O)[O-])C[N+](C)(C)C",
+          "carbons": 23,
+          "name_es": "Palmitoilcarnitina (espacio intermembrana)"
+        },
+        {
+          "name": "Carnitine (matrix)",
+          "smiles": "C[N+](C)(C)CC(O)CC(=O)[O-]",
+          "carbons": 7,
+          "name_es": "Carnitina (matriz)"
+        }
+      ],
+      "products": [
+        {
+          "name": "Palmitoylcarnitine (matrix)",
+          "smiles": "CCCCCCCCCCCCCCCC(=O)OC(CC(=O)[O-])C[N+](C)(C)C",
+          "carbons": 23,
+          "name_es": "Palmitoilcarnitina (matriz)"
+        },
+        {
+          "name": "Carnitine (intermembrane space)",
+          "smiles": "C[N+](C)(C)CC(O)CC(=O)[O-]",
+          "carbons": 7,
+          "name_es": "Carnitina (espacio intermembrana)"
+        }
+      ],
+      "transport": true,
+      "compartment": "inner_membrane",
+      "clinical": "CACT deficiency: severe neonatal hypoketotic hypoglycaemia, hyperammonaemia and cardiac arrhythmia.",
+      "clinical_es": "Déficit de CACT: hipoglucemia hipocetósica neonatal grave, hiperamonemia y arritmias cardíacas."
+    },
+    {
+      "id": 5,
+      "name": "Carnitine palmitoyltransferase II reaction",
+      "name_es": "Reacción de la carnitina palmitoiltransferasa II",
+      "enzyme": "Carnitine palmitoyltransferase II (CPT2)",
+      "enzyme_es": "Carnitina palmitoiltransferasa II (CPT2)",
+      "atp_change": 0,
+      "nadh_change": 0,
+      "fadh2_change": 0,
+      "description": "On the matrix face of the inner membrane, CPT2 reverses CPT1's reaction: it takes the acyl group off carnitine and puts it back onto a mitochondrial CoA-SH, regenerating palmitoyl-CoA inside the matrix, where the β-oxidation enzymes are. The freed carnitine goes back out through the translocase.",
+      "description_es": "En la cara matricial de la membrana interna, la CPT2 revierte la reacción de la CPT1: quita el grupo acilo de la carnitina y lo devuelve a una CoA-SH mitocondrial, regenerando palmitoil-CoA dentro de la matriz, donde están las enzimas de la β-oxidación. La carnitina liberada sale otra vez por la translocasa.",
+      "substrates": [
+        {
+          "name": "Palmitoylcarnitine (matrix)",
+          "smiles": "CCCCCCCCCCCCCCCC(=O)OC(CC(=O)[O-])C[N+](C)(C)C",
+          "carbons": 23,
+          "name_es": "Palmitoilcarnitina (matriz)"
+        }
+      ],
+      "products": [
+        {
+          "name": "Palmitoyl-CoA (matrix)",
+          "smiles": "CCCCCCCCCCCCCCCC(=O)S*",
+          "groupLabel": "CoA",
+          "carbons": 16,
+          "approximateCarbons": true,
+          "name_es": "Palmitoil-CoA (matriz)"
+        },
+        {
+          "name": "Carnitine (matrix)",
+          "smiles": "C[N+](C)(C)CC(O)CC(=O)[O-]",
+          "carbons": 7,
+          "name_es": "Carnitina (matriz)"
+        }
+      ],
+      "ec": "2.3.1.21",
+      "compartment": "inner_membrane",
+      "clinical": "CPT2 deficiency is the most common inherited cause of recurrent myoglobinuria in adults, triggered by prolonged exercise or fasting; a severe neonatal form also exists.",
+      "clinical_es": "El déficit de CPT2 es la causa hereditaria más común de mioglobinuria recurrente en adultos, desencadenada por ejercicio prolongado o ayuno; existe también una forma neonatal grave."
+    },
+    {
+      "id": 6,
       "name": "Acyl-CoA dehydrogenase reaction",
       "name_es": "Reacción de la acil-CoA deshidrogenasa",
       "enzyme": "Acyl-CoA dehydrogenase",
@@ -114,10 +238,17 @@
       "refs": [
         "lehninger-8e-17",
         "ommbid"
+      ],
+      "cofactors": [
+        {
+          "name": "FAD",
+          "name_es": "FAD",
+          "vitamin": "B₂"
+        }
       ]
     },
     {
-      "id": 4,
+      "id": 7,
       "name": "Enoyl-CoA hydratase reaction",
       "name_es": "Reacción de la enoil-CoA hidratasa",
       "enzyme": "Enoyl-CoA hydratase",
@@ -151,7 +282,7 @@
       "compartment": "matrix"
     },
     {
-      "id": 5,
+      "id": 8,
       "name": "3-Hydroxyacyl-CoA dehydrogenase reaction",
       "name_es": "Reacción de la 3-hidroxiacil-CoA deshidrogenasa",
       "enzyme": "3-Hydroxyacyl-CoA dehydrogenase",
@@ -191,7 +322,7 @@
       ]
     },
     {
-      "id": 6,
+      "id": 9,
       "name": "Thiolase reaction",
       "name_es": "Reacción de la tiolasa",
       "enzyme": "Thiolase (β-ketothiolase)",
@@ -199,8 +330,8 @@
       "atp_change": 0,
       "nadh_change": 0,
       "fadh2_change": 0,
-      "description": "A fresh CoA-SH attacks the beta-ketone, cleaving the bond between the alpha and beta carbons. This releases the terminal two carbons as acetyl-CoA and leaves behind an acyl-CoA that's shortened by two carbons — ready to re-enter the cycle at step 2.",
-      "description_es": "Una nueva CoA-SH ataca la beta-cetona, escindiendo el enlace entre los carbonos alfa y beta. Esto libera los dos carbonos terminales como acetil-CoA y deja un acil-CoA acortado en dos carbonos, listo para reingresar al ciclo en el paso 2.",
+      "description": "A fresh CoA-SH attacks the beta-ketone, cleaving the bond between the alpha and beta carbons. This releases the terminal two carbons as acetyl-CoA and leaves behind an acyl-CoA that's shortened by two carbons — ready to re-enter the cycle at step 5.",
+      "description_es": "Una nueva CoA-SH ataca la beta-cetona, escindiendo el enlace entre los carbonos alfa y beta. Esto libera los dos carbonos terminales como acetil-CoA y deja un acil-CoA acortado en dos carbonos, listo para reingresar al ciclo en el paso 5.",
       "substrates": [
         {
           "name": "3-Ketoacyl-CoA",
@@ -233,7 +364,7 @@
       "compartment": "matrix"
     },
     {
-      "id": 7,
+      "id": 10,
       "name": "Seven rounds, start to finish",
       "name_es": "Siete vueltas, de principio a fin",
       "enzyme": "",
@@ -241,8 +372,53 @@
       "nadh_change": 0,
       "fadh2_change": 0,
       "specialContent": "note",
-      "description": "Steps 2 through 5 are one full round of the cycle, and the shortened Myristoyl-CoA just goes right back into step 2. Palmitate's 16 carbons take **seven** rounds to fully dismantle — the seventh round splits a four-carbon acyl-CoA directly into two acetyl-CoA, needing no further shortening. All told, one palmitate yields **8 acetyl-CoA**, **7 FADH₂**, and **7 NADH**, after a one-time **−2 ATP** investment for activation. Each acetyl-CoA still has to go through the TCA cycle and oxidative phosphorylation to cash out its full ATP value.",
-      "description_es": "Los pasos 2 a 5 conforman una vuelta completa del ciclo, y el Miristoil-CoA acortado regresa directamente al paso 2. Los 16 carbonos del palmitato tardan **siete** vueltas en desarmarse por completo — la séptima vuelta divide un acil-CoA de cuatro carbonos directamente en dos acetil-CoA, sin necesitar más acortamiento. En total, un palmitato produce **8 acetil-CoA**, **7 FADH₂** y **7 NADH**, tras una inversión única de **−2 ATP** para la activación. Cada acetil-CoA todavía debe pasar por el ciclo de Krebs y la fosforilación oxidativa para cobrar todo su valor en ATP.",
+      "description": "Steps 5 through 8 are one full round of the cycle, and the shortened Myristoyl-CoA just goes right back into step 5. Palmitate's 16 carbons take **seven** rounds to fully dismantle — the seventh round splits a four-carbon acyl-CoA directly into two acetyl-CoA, needing no further shortening. All told, one palmitate yields **8 acetyl-CoA**, **7 FADH₂**, and **7 NADH**, after a one-time **−2 ATP** investment for activation. Each acetyl-CoA still has to go through the TCA cycle and oxidative phosphorylation to cash out its full ATP value.",
+      "description_es": "Los pasos 5 a 8 conforman una vuelta completa del ciclo, y el Miristoil-CoA acortado regresa directamente al paso 5. Los 16 carbonos del palmitato tardan **siete** vueltas en desarmarse por completo — la séptima vuelta divide un acil-CoA de cuatro carbonos directamente en dos acetil-CoA, sin necesitar más acortamiento. En total, un palmitato produce **8 acetil-CoA**, **7 FADH₂** y **7 NADH**, tras una inversión única de **−2 ATP** para la activación. Cada acetil-CoA todavía debe pasar por el ciclo de Krebs y la fosforilación oxidativa para cobrar todo su valor en ATP.",
+      "substrates": [],
+      "products": []
+    },
+    {
+      "id": 11,
+      "name": "Beyond the saturated, even-chain case: double bonds",
+      "name_es": "Más allá del caso saturado de cadena par: dobles enlaces",
+      "enzyme": "",
+      "enzyme_es": "",
+      "atp_change": 0,
+      "nadh_change": 0,
+      "fadh2_change": 0,
+      "specialContent": "note",
+      "description": "Unsaturated fatty acids such as oleate carry cis double bonds that the cycle cannot process as they are. A cis-Δ³ bond is converted to the trans-Δ² form by **enoyl-CoA isomerase** (EC 5.3.3.8), which lets the chain skip the acyl-CoA dehydrogenase step, so that round yields about one FADH₂ less. A double bond at an even-numbered carbon also needs **2,4-dienoyl-CoA reductase** (EC 1.3.1.34), which consumes NADPH.",
+      "description_es": "Los ácidos grasos insaturados, como el oleato, tienen dobles enlaces cis que el ciclo no puede procesar tal cual. Un enlace cis-Δ³ se convierte en la forma trans-Δ² mediante la **enoil-CoA isomerasa** (EC 5.3.3.8), lo que permite saltarse el paso de la acil-CoA deshidrogenasa, de modo que esa vuelta rinde aproximadamente un FADH₂ menos. Un doble enlace en un carbono de número par requiere además la **2,4-dienoil-CoA reductasa** (EC 1.3.1.34), que consume NADPH.",
+      "substrates": [],
+      "products": []
+    },
+    {
+      "id": 12,
+      "name": "Beyond the saturated, even-chain case: odd-chain fatty acids",
+      "name_es": "Más allá del caso saturado de cadena par: ácidos grasos de cadena impar",
+      "enzyme": "",
+      "enzyme_es": "",
+      "atp_change": 0,
+      "nadh_change": 0,
+      "fadh2_change": 0,
+      "specialContent": "note",
+      "description": "A fatty acid with an odd number of carbons ends with three-carbon **propionyl-CoA** instead of acetyl-CoA (the breakdown of valine, isoleucine, methionine and threonine also makes it). Propionyl-CoA carboxylase (biotin, ATP; EC 6.4.1.3) forms D-methylmalonyl-CoA, an epimerase (EC 5.1.99.1) converts it to the L-form, and methylmalonyl-CoA mutase (EC 5.4.99.2), which needs adenosylcobalamin (vitamin B₁₂), rearranges it to **succinyl-CoA**. That is a TCA intermediate, so this fragment, unlike acetyl-CoA, can contribute to net glucose synthesis. Mutase or B₁₂ defects cause methylmalonic aciduria; propionyl-CoA carboxylase deficiency causes propionic acidaemia.",
+      "description_es": "Un ácido graso con número impar de carbonos termina en **propionil-CoA**, de tres carbonos, en lugar de acetil-CoA (la degradación de valina, isoleucina, metionina y treonina también lo produce). La propionil-CoA carboxilasa (biotina, ATP; EC 6.4.1.3) forma D-metilmalonil-CoA, una epimerasa (EC 5.1.99.1) lo convierte a la forma L, y la metilmalonil-CoA mutasa (EC 5.4.99.2), que necesita adenosilcobalamina (vitamina B₁₂), lo reordena a **succinil-CoA**. Este es un intermediario del ciclo de Krebs, así que este fragmento, a diferencia del acetil-CoA, puede contribuir a la síntesis neta de glucosa. Los defectos de la mutasa o del metabolismo de la B₁₂ causan aciduria metilmalónica; el déficit de propionil-CoA carboxilasa causa acidemia propiónica.",
+      "substrates": [],
+      "products": []
+    },
+    {
+      "id": 13,
+      "name": "Beyond the saturated, even-chain case: peroxisomes",
+      "name_es": "Más allá del caso saturado de cadena par: peroxisomas",
+      "enzyme": "",
+      "enzyme_es": "",
+      "atp_change": 0,
+      "nadh_change": 0,
+      "fadh2_change": 0,
+      "specialContent": "note",
+      "description": "Very-long-chain fatty acids (C22 and longer) and branched ones such as phytanic acid (after α-oxidation) are first shortened in peroxisomes. There the first step is catalysed by **acyl-CoA oxidase** (EC 1.3.3.6), which passes electrons straight to O₂ and makes H₂O₂ (removed by catalase) instead of FADH₂, so no ATP is captured from that step. The shortened products (for example octanoyl-CoA) are exported and finish in mitochondria. Defects cause X-linked adrenoleukodystrophy (ABCD1, very-long-chain fatty acids accumulate), Zellweger spectrum disorders and, for phytanic acid, Refsum disease.",
+      "description_es": "Los ácidos grasos de cadena muy larga (C22 o más) y los ramificados, como el ácido fitánico (tras la α-oxidación), se acortan primero en los peroxisomas. Allí el primer paso lo cataliza la **acil-CoA oxidasa** (EC 1.3.3.6), que pasa los electrones directamente al O₂ y produce H₂O₂ (eliminado por la catalasa) en lugar de FADH₂, de modo que no se captura ATP en ese paso. Los productos acortados (por ejemplo octanoil-CoA) se exportan y terminan en la mitocondria. Sus defectos causan adrenoleucodistrofia ligada al X (ABCD1, se acumulan ácidos grasos de cadena muy larga), trastornos del espectro de Zellweger y, para el ácido fitánico, la enfermedad de Refsum.",
       "substrates": [],
       "products": []
     }
