@@ -6,3 +6,6 @@ dev-dist/
 # tsc -b used to emit these next to vite.config.ts; Vite would load the .js and ignore the .ts
 vite.config.js
 vite.config.d.ts
+
+__pycache__/
+*.pyc
