@@ -33,7 +33,15 @@
           "name": "Glucose",
           "smiles": "OC1C(O)C(O)C(O)C(CO)O1",
           "carbons": 6,
-          "name_es": "Glucosa"
+          "name_es": "Glucosa",
+          "carbonLabels": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6"
+          ]
         }
       ],
       "products": [
@@ -41,7 +49,15 @@
           "name": "Glucose-6-phosphate",
           "smiles": "OC1C(O)C(O)C(O)C(COP(=O)(O)O)O1",
           "carbons": 6,
-          "name_es": "Glucosa-6-fosfato"
+          "name_es": "Glucosa-6-fosfato",
+          "carbonLabels": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6"
+          ]
         }
       ],
       "name_es": "Reacción de la hexoquinasa",
@@ -72,7 +88,15 @@
           "name": "Glucose-6-phosphate",
           "smiles": "OC1C(O)C(O)C(O)C(COP(=O)(O)O)O1",
           "carbons": 6,
-          "name_es": "Glucosa-6-fosfato"
+          "name_es": "Glucosa-6-fosfato",
+          "carbonLabels": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6"
+          ]
         }
       ],
       "products": [
@@ -80,7 +104,15 @@
           "name": "Fructose-6-phosphate",
           "smiles": "OCC1(O)C(O)C(O)C(COP(=O)(O)O)O1",
           "carbons": 6,
-          "name_es": "Fructosa-6-fosfato"
+          "name_es": "Fructosa-6-fosfato",
+          "carbonLabels": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6"
+          ]
         }
       ],
       "name_es": "Fosfoglucosa isomerasa",
@@ -110,7 +142,15 @@
           "name": "Fructose-6-phosphate",
           "smiles": "OCC1(O)C(O)C(O)C(COP(=O)(O)O)O1",
           "carbons": 6,
-          "name_es": "Fructosa-6-fosfato"
+          "name_es": "Fructosa-6-fosfato",
+          "carbonLabels": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6"
+          ]
         }
       ],
       "products": [
@@ -118,7 +158,15 @@
           "name": "Fructose-1,6-bisphosphate",
           "smiles": "O=P(O)(O)OCC1(O)C(O)C(O)C(COP(=O)(O)O)O1",
           "carbons": 6,
-          "name_es": "Fructosa-1,6-bisfosfato"
+          "name_es": "Fructosa-1,6-bisfosfato",
+          "carbonLabels": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6"
+          ]
         }
       ],
       "name_es": "Fosfofructoquinasa-1",
@@ -149,7 +197,15 @@
           "name": "Fructose-1,6-bisphosphate",
           "smiles": "O=P(O)(O)OCC1(O)C(O)C(O)C(COP(=O)(O)O)O1",
           "carbons": 6,
-          "name_es": "Fructosa-1,6-bisfosfato"
+          "name_es": "Fructosa-1,6-bisfosfato",
+          "carbonLabels": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6"
+          ]
         }
       ],
       "products": [
@@ -157,13 +213,23 @@
           "name": "Dihydroxyacetone phosphate",
           "smiles": "O=P(O)(O)OCC(=O)CO",
           "carbons": 3,
-          "name_es": "Dihidroxiacetona fosfato"
+          "name_es": "Dihidroxiacetona fosfato",
+          "carbonLabels": [
+            "1",
+            "2",
+            "3"
+          ]
         },
         {
           "name": "Glyceraldehyde-3-phosphate",
           "smiles": "O=CC(O)COP(=O)(O)O",
           "carbons": 3,
-          "name_es": "Gliceraldehído-3-fosfato"
+          "name_es": "Gliceraldehído-3-fosfato",
+          "carbonLabels": [
+            "4",
+            "5",
+            "6"
+          ]
         }
       ],
       "name_es": "Escisión de la aldolasa",
@@ -193,7 +259,12 @@
           "name": "Dihydroxyacetone phosphate",
           "smiles": "O=P(O)(O)OCC(=O)CO",
           "carbons": 3,
-          "name_es": "Dihidroxiacetona fosfato"
+          "name_es": "Dihidroxiacetona fosfato",
+          "carbonLabels": [
+            "1",
+            "2",
+            "3"
+          ]
         }
       ],
       "products": [
@@ -201,7 +272,12 @@
           "name": "Glyceraldehyde-3-phosphate",
           "smiles": "O=CC(O)COP(=O)(O)O",
           "carbons": 3,
-          "name_es": "Gliceraldehído-3-fosfato"
+          "name_es": "Gliceraldehído-3-fosfato",
+          "carbonLabels": [
+            "3",
+            "2",
+            "1"
+          ]
         }
       ],
       "name_es": "Triosa fosfato isomerasa",
@@ -232,7 +308,12 @@
           "smiles": "O=CC(O)COP(=O)(O)O",
           "multiplier": 2,
           "carbons": 3,
-          "name_es": "Gliceraldehído-3-fosfato"
+          "name_es": "Gliceraldehído-3-fosfato",
+          "carbonLabels": [
+            "3/4",
+            "2/5",
+            "1/6"
+          ]
         }
       ],
       "products": [
@@ -241,7 +322,12 @@
           "smiles": "O=P(O)(O)OC(=O)C(O)COP(=O)(O)O",
           "multiplier": 2,
           "carbons": 3,
-          "name_es": "1,3-Bisfosfoglicerato"
+          "name_es": "1,3-Bisfosfoglicerato",
+          "carbonLabels": [
+            "3/4",
+            "2/5",
+            "1/6"
+          ]
         }
       ],
       "name_es": "G3P deshidrogenasa",
@@ -272,7 +358,12 @@
           "smiles": "O=P(O)(O)OC(=O)C(O)COP(=O)(O)O",
           "multiplier": 2,
           "carbons": 3,
-          "name_es": "1,3-Bisfosfoglicerato"
+          "name_es": "1,3-Bisfosfoglicerato",
+          "carbonLabels": [
+            "3/4",
+            "2/5",
+            "1/6"
+          ]
         }
       ],
       "products": [
@@ -281,7 +372,12 @@
           "smiles": "OC(=O)C(O)COP(=O)(O)O",
           "multiplier": 2,
           "carbons": 3,
-          "name_es": "3-Fosfoglicerato"
+          "name_es": "3-Fosfoglicerato",
+          "carbonLabels": [
+            "3/4",
+            "2/5",
+            "1/6"
+          ]
         }
       ],
       "name_es": "Fosfoglicerato quinasa",
@@ -312,7 +408,12 @@
           "smiles": "OC(=O)C(O)COP(=O)(O)O",
           "carbons": 3,
           "name_es": "3-Fosfoglicerato",
-          "multiplier": 2
+          "multiplier": 2,
+          "carbonLabels": [
+            "3/4",
+            "2/5",
+            "1/6"
+          ]
         }
       ],
       "products": [
@@ -321,7 +422,12 @@
           "smiles": "OC(=O)C(OP(=O)(O)O)CO",
           "carbons": 3,
           "name_es": "2-Fosfoglicerato",
-          "multiplier": 2
+          "multiplier": 2,
+          "carbonLabels": [
+            "3/4",
+            "2/5",
+            "1/6"
+          ]
         }
       ],
       "name_es": "Fosfoglicerato mutasa",
@@ -352,7 +458,12 @@
           "smiles": "OC(=O)C(OP(=O)(O)O)CO",
           "carbons": 3,
           "name_es": "2-Fosfoglicerato",
-          "multiplier": 2
+          "multiplier": 2,
+          "carbonLabels": [
+            "3/4",
+            "2/5",
+            "1/6"
+          ]
         }
       ],
       "products": [
@@ -361,7 +472,12 @@
           "smiles": "OC(=O)C(=C)OP(=O)(O)O",
           "carbons": 3,
           "name_es": "Fosfoenolpiruvato",
-          "multiplier": 2
+          "multiplier": 2,
+          "carbonLabels": [
+            "3/4",
+            "2/5",
+            "1/6"
+          ]
         }
       ],
       "name_es": "Enolasa",
@@ -392,7 +508,12 @@
           "smiles": "OC(=O)C(=C)OP(=O)(O)O",
           "multiplier": 2,
           "carbons": 3,
-          "name_es": "Fosfoenolpiruvato"
+          "name_es": "Fosfoenolpiruvato",
+          "carbonLabels": [
+            "3/4",
+            "2/5",
+            "1/6"
+          ]
         }
       ],
       "products": [
@@ -401,7 +522,12 @@
           "smiles": "CC(=O)C(=O)O",
           "multiplier": 2,
           "carbons": 3,
-          "name_es": "Piruvato"
+          "name_es": "Piruvato",
+          "carbonLabels": [
+            "1/6",
+            "2/5",
+            "3/4"
+          ]
         }
       ],
       "name_es": "Piruvato quinasa",
@@ -424,5 +550,9 @@
   "subtitle_es": "Glucosa → 2 Piruvato",
   "refs": [
     "lehninger-8e-14"
-  ]
+  ],
+  "carbonNumbering": {
+    "en": "Each number is the position of that carbon in the original glucose (C1–C6). A label such as 3/4 means one carbon from each triose half: C3 of one and C4 of the other.",
+    "es": "Cada número es la posición de ese carbono en la glucosa original (C1–C6). Una etiqueta como 3/4 indica un carbono de cada mitad triosa: el C3 de una y el C4 de la otra."
+  }
 }

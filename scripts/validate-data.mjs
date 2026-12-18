@@ -179,6 +179,13 @@ for (const file of files) {
   }
 }
 
+// carbonLabels need a pathway-level legend (carbonNumbering, en + es) saying what the numbers mean
+for (const p of pathways.values()) {
+  const labelled = p.steps.some((s) => [...(s.substrates ?? []), ...(s.products ?? [])].some((m) => Array.isArray(m.carbonLabels)));
+  if (labelled && !(p.carbonNumbering?.en && p.carbonNumbering?.es)) err(`${p.id}`, "molecules have carbonLabels but the pathway has no carbonNumbering legend (en and es)");
+  if (!labelled && p.carbonNumbering) err(`${p.id}`, "carbonNumbering is set but no molecule has carbonLabels");
+}
+
 // hormonal regulation facts and allosteric (metabolite / energy) facts → existing pathways / reaction steps
 function checkFacts(file, label, requiredText) {
   const src = readFileSync(join(dataDir, file), "utf8");

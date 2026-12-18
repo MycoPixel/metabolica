@@ -1,5 +1,5 @@
 import { AnimatePresence, motion } from "framer-motion";
-import { ChevronRight, ChevronLeft, Eye, EyeOff, CheckCircle2, XCircle, Plus, Zap } from "lucide-react";
+import { ChevronRight, ChevronLeft, Eye, EyeOff, CheckCircle2, XCircle, Plus, Zap, Hash } from "lucide-react";
 import { lazy, Suspense, useMemo } from "react";
 import type { Pathway, PathwayStep } from "../types/pathway";
 import { useAppStore } from "../store/useAppStore";
@@ -81,6 +81,8 @@ export default function PathwayExplorer({ pathway, isDark }: { pathway: Pathway;
   const nextStep = useAppStore((s) => s.nextStep);
   const prevStep = useAppStore((s) => s.prevStep);
   const toggleQuizMode = useAppStore((s) => s.toggleQuizMode);
+  const showCarbons = useAppStore((s) => s.showCarbons);
+  const toggleCarbons = useAppStore((s) => s.toggleCarbons);
   const submitGuess = useAppStore((s) => s.submitGuess);
   const lang = useAppStore((s) => s.lang);
 
@@ -119,6 +121,12 @@ export default function PathwayExplorer({ pathway, isDark }: { pathway: Pathway;
     if (!step) return [];
     return ALLOSTERIC_FACTS.filter((f) => f.pathwayId === pathway.id && f.stepIds?.includes(step.id));
   }, [pathway.id, step]);
+
+  // The "Carbon numbering" button only appears for pathways whose data carries carbonLabels.
+  const hasCarbonLabels = useMemo(
+    () => steps.some((s) => [...s.substrates, ...s.products].some((m) => m.carbonLabels?.length)),
+    [steps]
+  );
 
   // Degree-level extra questions (compartment, cofactor, allosteric control,
   // poisons/deficiencies). Only built while quiz mode is on.
@@ -230,6 +238,21 @@ export default function PathwayExplorer({ pathway, isDark }: { pathway: Pathway;
             </AnimatePresence>
           </div>
 
+          <div className="flex items-center gap-2 flex-wrap justify-end">
+          {hasCarbonLabels && (
+            <button
+              onClick={toggleCarbons}
+              aria-pressed={showCarbons}
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full transition text-sm ${
+                showCarbons
+                  ? "bg-substrate dark:bg-substrate-dark text-white"
+                  : "bg-parchment-alt dark:bg-chalkboard-alt text-parchment-soft dark:text-chalkboard-soft"
+              }`}
+            >
+              <Hash size={14} />
+              {t(lang, "carbonNumbering")}
+            </button>
+          )}
           <button
             onClick={toggleQuizMode}
             className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full transition text-sm ${
@@ -241,6 +264,7 @@ export default function PathwayExplorer({ pathway, isDark }: { pathway: Pathway;
             {quizMode ? <Eye size={14} /> : <EyeOff size={14} />}
             {quizMode ? t(lang, "quizMode") : t(lang, "studyMode")}
           </button>
+          </div>
         </div>
 
         {/* reaction card */}
@@ -460,6 +484,13 @@ export default function PathwayExplorer({ pathway, isDark }: { pathway: Pathway;
                     </div>
                   )}
                 </div>
+
+                {showCarbons && hasCarbonLabels && pathway.carbonNumbering && (
+                  <p className="text-[0.72rem] mb-4 -mt-3 text-parchment-soft dark:text-chalkboard-soft">
+                    <span className="font-mono font-bold text-substrate dark:text-substrate-dark">1·2·3</span>{" "}
+                    {lang === "es" ? pathway.carbonNumbering.es : pathway.carbonNumbering.en}
+                  </p>
+                )}
 
                 {hasApproximateCarbons && (
                   <p className="text-[0.72rem] italic mb-5 -mt-3 text-parchment-soft dark:text-chalkboard-soft">

@@ -17,6 +17,8 @@ interface AppState {
   activePathwayId: string | null;
   stepIndex: number;
   quizMode: boolean;
+  /** Draw tracing numbers next to carbons (only where the pathway data has carbonLabels). Off by default. */
+  showCarbons: boolean;
   revealed: boolean;
   guessResult: "correct" | "wrong" | null;
   lang: Lang;
@@ -29,6 +31,7 @@ interface AppState {
   nextStep: (max: number) => void;
   prevStep: () => void;
   toggleQuizMode: () => void;
+  toggleCarbons: () => void;
   reveal: () => void;
   submitGuess: (isCorrect: boolean) => void;
   toggleLanguage: () => void;
@@ -39,6 +42,7 @@ export const useAppStore = create<AppState>((set) => ({
   activePathwayId: null,
   stepIndex: 0,
   quizMode: false,
+  showCarbons: false,
   revealed: false,
   guessResult: null,
   lang: getInitialLang(),
@@ -77,6 +81,8 @@ export const useAppStore = create<AppState>((set) => ({
     })),
 
   toggleQuizMode: () => set((s) => ({ quizMode: !s.quizMode, revealed: false, guessResult: null })),
+
+  toggleCarbons: () => set((s) => ({ showCarbons: !s.showCarbons })),
 
   reveal: () => set({ revealed: true }),
 

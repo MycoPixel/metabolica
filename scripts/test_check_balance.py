@@ -103,6 +103,26 @@ class BalanceTests(unittest.TestCase):
         self.assertEqual(len(run([bad])[0]), 1)  # would balance with free Pi, which is not allowed
         self.assertEqual(run([bad], pi={"x:2": "demo"})[0], [])
 
+    def test_carbon_labels_length_and_conservation(self):
+        ok = copy.deepcopy(HK)
+        ok["substrates"][0]["carbonLabels"] = list("123456")
+        ok["products"][0]["carbonLabels"] = list("123456")
+        self.assertEqual(run([ok])[0], [])
+        short = copy.deepcopy(ok)
+        short["products"][0]["carbonLabels"] = list("12345")
+        self.assertIn("carbonLabels for", " ".join(run([short])[0]))
+        lost = copy.deepcopy(ok)
+        lost["products"][0]["carbonLabels"] = list("123455")  # carbon 6 became a second 5
+        self.assertIn("not conserved", " ".join(run([lost])[0]))
+
+    def test_dual_labels_on_a_doubled_molecule(self):
+        two = {"id": 9, "name": "Isomerase x2", "atp_change": 0,
+               "substrates": [M("G3P", "O=CC(O)COP(=O)(O)O", multiplier=2, carbonLabels=["3/4", "2/5", "1/6"])],
+               "products": [M("G3P", "O=CC(O)COP(=O)(O)O", multiplier=2, carbonLabels=["3/4", "2/5", "1/6"])]}
+        self.assertEqual(run([two])[0], [])
+        two["products"][0]["carbonLabels"] = ["3/4", "2/5", "1/5"]
+        self.assertIn("not conserved", " ".join(run([two])[0]))
+
     def test_real_data_passes(self):
         cfg = json.loads((cb.ROOT / "scripts" / "balance-known.json").read_text())
         errors, _, checked, _ = cb.check(cb.DATA, cfg["exceptions"], cfg["phosphate_as_substrate"])

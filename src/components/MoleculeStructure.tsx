@@ -7,6 +7,8 @@ interface Props {
   isDark: boolean;
   /** Relabels a trailing wildcard atom ("*") in the SMILES with this text, e.g. "CoA" */
   groupLabel?: string;
+  /** Tracing label for each carbon, in SMILES order; drawn beside the atom when present. */
+  carbonLabels?: string[];
 }
 
 // Atom colors tuned to match the parchment / chalkboard palettes so
@@ -34,11 +36,43 @@ const THEMES = {
 // just one heavy atom with implicit hydrogens.
 const LONE_ATOM_PATTERN = /^[A-Za-z]{1,2}$/;
 
-export default function MoleculeStructure({ smiles, size = 176, isDark, groupLabel }: Props) {
+const LABEL_COLOR = { light: "#1D4ED8", dark: "#8CB4FF" };
+const LABEL_HALO = { light: "#FBF8F1", dark: "#1B1A17" };
+
+interface LayoutVertex {
+  id: number;
+  position: { x: number; y: number };
+  neighbours: number[];
+  value: { element: string };
+}
+
+// Where each carbon label goes: pushed away from the atom's bonded neighbours (where a hydrogen
+// would be), so it stays clear of the bonds. Returns one entry per carbon in SMILES order.
+function carbonLabelPositions(vertices: LayoutVertex[], labels: string[]) {
+  const carbons = vertices.filter((v) => v.value.element === "C").sort((a, b) => a.id - b.id);
+  return carbons.slice(0, labels.length).map((v, i) => {
+    let dx = 0;
+    let dy = 0;
+    for (const n of v.neighbours) {
+      const q = vertices[n]?.position;
+      if (q) {
+        dx += v.position.x - q.x;
+        dy += v.position.y - q.y;
+      }
+    }
+    const len = Math.hypot(dx, dy) || 1;
+    return { x: v.position.x + (dx / len) * 13, y: v.position.y + (dy / len) * 13, text: labels[i] };
+  });
+}
+
+export default function MoleculeStructure({ smiles, size = 176, isDark, groupLabel, carbonLabels }: Props) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const svgRef = useRef<SVGSVGElement>(null);
   const [failed, setFailed] = useState(false);
   const isLoneAtom = LONE_ATOM_PATTERN.test(smiles.trim());
+  // Carbon numbering is drawn onto the SVG output (smiles-drawer's "canvas" drawer is just this SVG
+  // rasterised, so there is no layout left to place labels on once it has finished).
+  const useSvg = !!groupLabel || isLoneAtom || !!carbonLabels?.length;
 
   // Molecules with a groupLabel (e.g. Acetyl-CoA's "*" standing in for CoA)
   // render through the SVG drawer so we can relabel the wildcard glyph with
@@ -49,7 +83,7 @@ export default function MoleculeStructure({ smiles, size = 176, isDark, groupLab
   // visible glyph off-center. SVG lets us re-center from the real rendered
   // bounding box (getBBox) instead. Everything else keeps the canvas path.
   useEffect(() => {
-    if (!groupLabel && !isLoneAtom) return;
+    if (!useSvg) return;
     const svg = svgRef.current;
     if (!svg) return;
 
@@ -79,6 +113,27 @@ export default function MoleculeStructure({ smiles, size = 176, isDark, groupLab
         try {
           svgDrawer.draw(tree, svg, isDark ? "dark" : "light", null, false);
 
+          if (carbonLabels?.length) {
+            const theme = isDark ? "dark" : "light";
+            const vertices = svgDrawer.preprocessor.graph.vertices as LayoutVertex[];
+            for (const l of carbonLabelPositions(vertices, carbonLabels)) {
+              const t = document.createElementNS("http://www.w3.org/2000/svg", "text");
+              t.setAttribute("x", String(l.x));
+              t.setAttribute("y", String(l.y));
+              t.setAttribute("text-anchor", "middle");
+              t.setAttribute("dominant-baseline", "central");
+              t.setAttribute("font-size", "10");
+              t.setAttribute("font-weight", "700");
+              t.setAttribute("font-family", "ui-monospace, monospace");
+              t.setAttribute("fill", LABEL_COLOR[theme]);
+              t.setAttribute("stroke", LABEL_HALO[theme]);
+              t.setAttribute("stroke-width", "3");
+              t.setAttribute("paint-order", "stroke");
+              t.textContent = l.text;
+              svg.appendChild(t);
+            }
+          }
+
           if (groupLabel) {
             // Find the wildcard atom's text and swap "*" for the real label.
             const tspans = svg.querySelectorAll("tspan");
@@ -103,7 +158,7 @@ export default function MoleculeStructure({ smiles, size = 176, isDark, groupLab
                 `${x - pad} ${y - pad} ${w + pad * 2} ${h + pad * 2}`
               );
             }
-          } else {
+          } else if (isLoneAtom) {
             // Lone atom: the viewBox smiles-drawer set is fit to the atom's
             // single point, not the label glyph rendered next to it, so it
             // sits off-center. Recompute the viewBox from the actual
@@ -116,13 +171,14 @@ export default function MoleculeStructure({ smiles, size = 176, isDark, groupLab
               `${bbox.x - pad} ${bbox.y - pad} ${bbox.width + pad * 2} ${bbox.height + pad * 2}`
             );
           }
-        } catch {
+        } catch (e) {
+          console.error("MoleculeStructure draw failed", e);
           setFailed(true);
         }
       },
       () => setFailed(true)
     );
-  }, [smiles, isDark, size, groupLabel, isLoneAtom]);
+  }, [smiles, isDark, size, groupLabel, isLoneAtom, carbonLabels, useSvg]);
 
   // Render at a higher internal resolution than the CSS size so the canvas
   // stays crisp on high-DPI screens. bondLength is kept large relative to
@@ -131,7 +187,7 @@ export default function MoleculeStructure({ smiles, size = 176, isDark, groupLab
   // instead of crowding together — the largest molecules already get
   // auto-scaled down to fit the card either way, so this only helps.
   useEffect(() => {
-    if (groupLabel || isLoneAtom) return;
+    if (useSvg) return;
     const canvas = canvasRef.current;
     if (!canvas) return;
 
@@ -159,13 +215,15 @@ export default function MoleculeStructure({ smiles, size = 176, isDark, groupLab
       (tree: unknown) => {
         try {
           drawer.draw(tree, canvas, isDark ? "dark" : "light", false);
-        } catch {
+
+        } catch (e) {
+          console.error("MoleculeStructure draw failed", e);
           setFailed(true);
         }
       },
       () => setFailed(true)
     );
-  }, [smiles, isDark, size, groupLabel, isLoneAtom]);
+  }, [smiles, isDark, size, useSvg]);
 
   if (failed) {
     return (
@@ -178,7 +236,7 @@ export default function MoleculeStructure({ smiles, size = 176, isDark, groupLab
     );
   }
 
-  if (groupLabel || isLoneAtom) {
+  if (useSvg) {
     return <svg ref={svgRef} style={{ width: size, height: size }} />;
   }
 

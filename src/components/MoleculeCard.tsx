@@ -2,6 +2,7 @@ import type { Molecule } from "../types/pathway";
 import type { Lang } from "../store/useAppStore";
 import { lMoleculeName } from "../lib/localize";
 import MoleculeStructure from "./MoleculeStructure";
+import { useAppStore } from "../store/useAppStore";
 
 interface Props {
   molecule: Molecule;
@@ -11,13 +12,20 @@ interface Props {
 }
 
 export default function MoleculeCard({ molecule, color, isDark, lang }: Props) {
+  const showCarbons = useAppStore((s) => s.showCarbons);
   return (
     <div
       className="flex flex-col items-center gap-2 rounded-xl border px-3 py-3"
       style={{ borderColor: `${color}44`, background: `${color}0d` }}
     >
       <div className="relative">
-        <MoleculeStructure smiles={molecule.smiles} isDark={isDark} size={176} groupLabel={molecule.groupLabel} />
+        <MoleculeStructure
+          smiles={molecule.smiles}
+          isDark={isDark}
+          size={176}
+          groupLabel={molecule.groupLabel}
+          carbonLabels={showCarbons ? molecule.carbonLabels : undefined}
+        />
         {molecule.multiplier && molecule.multiplier > 1 && (
           <span
             className="absolute -top-1.5 -right-1.5 w-6 h-6 rounded-full flex items-center justify-center text-xs font-mono font-bold text-white"

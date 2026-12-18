@@ -21,6 +21,15 @@ export interface Molecule {
    * a footnote explaining the asterisk.
    */
   approximateCarbons?: boolean;
+  /**
+   * Optional tracing labels for the carbons of this molecule, one per carbon atom in the order the
+   * carbons appear in `smiles` (so the array length must equal the number of C atoms; checked by
+   * scripts/check-balance.py). Shown next to each carbon when the student turns on "Carbon
+   * numbering". What the labels mean is defined per pathway in `Pathway.carbonNumbering`
+   * (e.g. glycolysis: the position of the carbon in the original glucose). For a molecule drawn
+   * ×2 whose two copies come from different halves, use "a/b" (e.g. "3/4").
+   */
+  carbonLabels?: string[];
 }
 
 /**
@@ -161,4 +170,6 @@ export interface Pathway {
   hideEnergyTracker?: boolean;
   /** Default reference keys (see REFERENCES) shown on every step of this pathway that has no `refs` of its own. */
   refs?: string[];
+  /** One-line legend shown when "Carbon numbering" is on, saying what the carbon labels refer to. Needed by any pathway whose molecules carry `carbonLabels`. */
+  carbonNumbering?: { en: string; es: string };
 }

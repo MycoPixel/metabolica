@@ -134,6 +134,48 @@ def close(diff, wild_diff, pi_substrate=False):
     return None if best is None else best[1]
 
 
+def carbon_count(smiles):
+    mol = Chem.MolFromSmiles(smiles)
+    return sum(1 for a in mol.GetAtoms() if a.GetAtomicNum() == 6)
+
+
+def tokens(label):
+    return [t.strip() for t in label.split("/") if t.strip()]
+
+
+def check_carbon_labels(step):
+    """Problems with the optional `carbonLabels` tracing of one step (empty list if fine).
+
+    Each label array must have one entry per C atom, in SMILES order. If every carbon-containing
+    molecule of the step is labelled, the carbons must be conserved: the labels on the substrate
+    side and on the product side must be the same multiset ("a/b" counts as one carbon from each
+    of two halves, so it adds a and b once each; a plain label on a x2 molecule counts twice).
+    """
+    problems = []
+    mols = step["substrates"] + step["products"]
+    for m in mols:
+        if "carbonLabels" in m and len(m["carbonLabels"]) != carbon_count(m["smiles"]):
+            problems.append(f"{m['name']}: {len(m['carbonLabels'])} carbonLabels for {carbon_count(m['smiles'])} carbon atoms")
+    if problems or not any("carbonLabels" in m for m in mols):
+        return problems
+    carbon_mols = [m for m in mols if carbon_count(m["smiles"]) > 0]
+    if any("carbonLabels" not in m for m in carbon_mols):
+        return problems  # partly labelled (carbon enters or leaves from outside the traced skeleton): not checked
+
+    def bag(ms):
+        c = Counter()
+        for m in ms:
+            for lab in m["carbonLabels"]:
+                for t in tokens(lab):
+                    c[t] += 1 if "/" in lab else m.get("multiplier", 1)
+        return c
+
+    sub, pro = bag(step["substrates"]), bag(step["products"])
+    if sub != pro:
+        problems.append(f"carbon labels are not conserved: substrates {dict(sorted(sub.items()))} vs products {dict(sorted(pro.items()))}")
+    return problems
+
+
 def check(data_dir, known, pi_substrate=()):
     """Return (errors, warnings, checked, used_known) for every pathway JSON in data_dir."""
     errors, warnings, used, checked = [], [], set(), 0
@@ -145,6 +187,8 @@ def check(data_dir, known, pi_substrate=()):
             key = f"{pw['id']}:{step['id']}"
             checked += 1
             problem = None
+            for lp in check_carbon_labels(step):
+                errors.append(f"{key} ({step['name']}): {lp}")
             try:
                 if step.get("transport"):
                     _, _, a = side(step["substrates"])
