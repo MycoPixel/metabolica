@@ -13,6 +13,8 @@ import EnergyPanel from "./EnergyPanel";
 import RichText from "./RichText";
 import RegulationChips from "./RegulationChips";
 import AllostericChips from "./AllostericChips";
+import ExtraQuiz from "./ExtraQuiz";
+import { buildExtraQuestions } from "../lib/quiz";
 import StepMeta from "./StepMeta";
 import StepNotes from "./StepNotes";
 import { REGULATION_FACTS } from "../data/regulation";
@@ -117,6 +119,13 @@ export default function PathwayExplorer({ pathway, isDark }: { pathway: Pathway;
     if (!step) return [];
     return ALLOSTERIC_FACTS.filter((f) => f.pathwayId === pathway.id && f.stepIds?.includes(step.id));
   }, [pathway.id, step]);
+
+  // Degree-level extra questions (compartment, cofactor, allosteric control,
+  // poisons/deficiencies). Only built while quiz mode is on.
+  const extraQuestions = useMemo(
+    () => (quizMode && step ? buildExtraQuestions(step, pathway, lang) : []),
+    [quizMode, step, pathway, lang]
+  );
 
   // Three multiple-choice options for quiz mode: the correct product set
   // for this step plus two distractors drawn from other REACTION steps'
@@ -466,11 +475,23 @@ export default function PathwayExplorer({ pathway, isDark }: { pathway: Pathway;
                   </span>
                 </div>
 
-                <StepMeta step={step} lang={lang} />
-
-                <RegulationChips facts={stepRegulationFacts} lang={lang} />
-
-                <AllostericChips facts={stepAllostericFacts} lang={lang} />
+                {(() => {
+                  const details = (
+                    <>
+                      <StepMeta step={step} lang={lang} />
+                      <RegulationChips facts={stepRegulationFacts} lang={lang} />
+                      <AllostericChips facts={stepAllostericFacts} lang={lang} />
+                    </>
+                  );
+                  if (!quizMode) return details;
+                  if (extraQuestions.length > 0)
+                    return (
+                      <ExtraQuiz key={`${pathway.id}:${step.id}:${lang}`} questions={extraQuestions} lang={lang}>
+                        {details}
+                      </ExtraQuiz>
+                    );
+                  return revealed ? details : null;
+                })()}
 
                 {revealed && guessResult && (
                   <div

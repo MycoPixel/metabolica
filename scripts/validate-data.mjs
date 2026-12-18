@@ -201,6 +201,7 @@ function checkFacts(file, label, requiredText) {
 }
 checkFacts("regulation.ts", "regulation", []);
 checkFacts("allosteric.ts", "allosteric", ["enzyme_es", "regulator_es", "mechanism_es"]);
+checkFacts("quizExtra.ts", "quizExtra", ["question_es", "explanation_es"]);
 
 for (const w of warnings) console.warn(`warning  ${w}`);
 for (const e of errors) console.error(`error    ${e}`);
