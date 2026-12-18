@@ -28,6 +28,7 @@ import itertools
 import json
 import sys
 from collections import Counter
+from fractions import Fraction
 from pathlib import Path
 
 try:
@@ -148,8 +149,9 @@ def check_carbon_labels(step):
 
     Each label array must have one entry per C atom, in SMILES order. If every carbon-containing
     molecule of the step is labelled, the carbons must be conserved: the labels on the substrate
-    side and on the product side must be the same multiset ("a/b" counts as one carbon from each
-    of two halves, so it adds a and b once each; a plain label on a x2 molecule counts twice).
+    side and on the product side must be the same multiset. A plain label counts once per copy of the molecule (its multiplier); "a/b" shares the carbon
+    equally between a and b (the two halves of a x2 molecule, or the two equivalent ends of a symmetric
+    molecule such as succinate), so on a x2 molecule it counts once for each of a and b.
     """
     problems = []
     mols = step["substrates"] + step["products"]
@@ -166,8 +168,11 @@ def check_carbon_labels(step):
         c = Counter()
         for m in ms:
             for lab in m["carbonLabels"]:
-                for t in tokens(lab):
-                    c[t] += 1 if "/" in lab else m.get("multiplier", 1)
+                ts = tokens(lab)
+                for t in ts:
+                    # "a/b" shares the carbon equally between a and b (two halves of a x2 molecule,
+                    # or the two equivalent ends of a symmetric molecule such as succinate)
+                    c[t] += Fraction(m.get("multiplier", 1), len(ts))
         return c
 
     sub, pro = bag(step["substrates"]), bag(step["products"])

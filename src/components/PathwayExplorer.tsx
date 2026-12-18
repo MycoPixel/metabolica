@@ -239,7 +239,7 @@ export default function PathwayExplorer({ pathway, isDark }: { pathway: Pathway;
           </div>
 
           <div className="flex items-center gap-2 flex-wrap justify-end">
-          {hasCarbonLabels && (
+          {hasCarbonLabels && !step.specialContent && (
             <button
               onClick={toggleCarbons}
               aria-pressed={showCarbons}
@@ -487,7 +487,7 @@ export default function PathwayExplorer({ pathway, isDark }: { pathway: Pathway;
 
                 {showCarbons && hasCarbonLabels && pathway.carbonNumbering && (
                   <p className="text-[0.72rem] mb-4 -mt-3 text-parchment-soft dark:text-chalkboard-soft">
-                    <span className="font-mono font-bold text-substrate dark:text-substrate-dark">1·2·3</span>{" "}
+                    <Hash size={11} className="inline -mt-0.5 mr-1 text-substrate dark:text-substrate-dark" />
                     {lang === "es" ? pathway.carbonNumbering.es : pathway.carbonNumbering.en}
                   </p>
                 )}

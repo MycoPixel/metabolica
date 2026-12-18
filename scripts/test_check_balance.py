@@ -123,6 +123,18 @@ class BalanceTests(unittest.TestCase):
         two["products"][0]["carbonLabels"] = ["3/4", "2/5", "1/5"]
         self.assertIn("not conserved", " ".join(run([two])[0]))
 
+    def test_symmetric_molecule_shares_labels_between_its_two_ends(self):
+        succ = [M("Succinate", "OC(=O)CCC(=O)O", carbonLabels=["3/a1", "2/a2", "2/a2", "3/a1"])]
+        fum = [M("Fumarate", "OC(=O)C=CC(=O)O", carbonLabels=["3/a1", "2/a2", "2/a2", "3/a1"])]
+        step = {"id": 10, "name": "SDH", "atp_change": 0, "substrates": succ, "products": fum}
+        self.assertEqual(run([step])[0], [])
+        # an unscrambled molecule holds the same four carbons, so it is also accepted ...
+        step["products"] = [M("Fumarate", "OC(=O)C=CC(=O)O", carbonLabels=["3", "2", "a2", "a1"])]
+        self.assertEqual(run([step])[0], [])
+        # ... but a duplicated carbon is not
+        step["products"] = [M("Fumarate", "OC(=O)C=CC(=O)O", carbonLabels=["3", "2", "a2", "a2"])]
+        self.assertIn("not conserved", " ".join(run([step])[0]))
+
     def test_real_data_passes(self):
         cfg = json.loads((cb.ROOT / "scripts" / "balance-known.json").read_text())
         errors, _, checked, _ = cb.check(cb.DATA, cfg["exceptions"], cfg["phosphate_as_substrate"])

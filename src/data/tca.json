@@ -33,7 +33,13 @@
           "name": "Oxaloacetate",
           "smiles": "OC(=O)CC(=O)C(=O)O",
           "carbons": 4,
-          "name_es": "Oxaloacetato"
+          "name_es": "Oxaloacetato",
+          "carbonLabels": [
+            "4",
+            "3",
+            "2",
+            "1"
+          ]
         },
         {
           "name": "Acetyl-CoA",
@@ -41,7 +47,11 @@
           "groupLabel": "CoA",
           "carbons": 2,
           "approximateCarbons": true,
-          "name_es": "Acetil-CoA"
+          "name_es": "Acetil-CoA",
+          "carbonLabels": [
+            "a2",
+            "a1"
+          ]
         }
       ],
       "products": [
@@ -49,7 +59,15 @@
           "name": "Citrate",
           "smiles": "OC(=O)CC(O)(C(=O)O)CC(=O)O",
           "carbons": 6,
-          "name_es": "Citrato"
+          "name_es": "Citrato",
+          "carbonLabels": [
+            "a1",
+            "a2",
+            "2",
+            "1",
+            "3",
+            "4"
+          ]
         }
       ],
       "name_es": "Reacción de la citrato sintasa",
@@ -73,7 +91,15 @@
           "name": "Citrate",
           "smiles": "OC(=O)CC(O)(C(=O)O)CC(=O)O",
           "carbons": 6,
-          "name_es": "Citrato"
+          "name_es": "Citrato",
+          "carbonLabels": [
+            "a1",
+            "a2",
+            "2",
+            "1",
+            "3",
+            "4"
+          ]
         }
       ],
       "products": [
@@ -81,7 +107,15 @@
           "name": "Isocitrate",
           "smiles": "OC(=O)C(O)C(C(=O)O)CC(=O)O",
           "carbons": 6,
-          "name_es": "Isocitrato"
+          "name_es": "Isocitrato",
+          "carbonLabels": [
+            "4",
+            "3",
+            "2",
+            "1",
+            "a2",
+            "a1"
+          ]
         }
       ],
       "name_es": "Reacción de la aconitasa",
@@ -109,7 +143,15 @@
           "name": "Isocitrate",
           "smiles": "OC(=O)C(O)C(C(=O)O)CC(=O)O",
           "carbons": 6,
-          "name_es": "Isocitrato"
+          "name_es": "Isocitrato",
+          "carbonLabels": [
+            "4",
+            "3",
+            "2",
+            "1",
+            "a2",
+            "a1"
+          ]
         }
       ],
       "products": [
@@ -117,13 +159,23 @@
           "name": "α-Ketoglutarate",
           "smiles": "OC(=O)CCC(=O)C(=O)O",
           "carbons": 5,
-          "name_es": "α-Cetoglutarato"
+          "name_es": "α-Cetoglutarato",
+          "carbonLabels": [
+            "a1",
+            "a2",
+            "2",
+            "3",
+            "4"
+          ]
         },
         {
           "name": "CO₂",
           "smiles": "O=C=O",
           "carbons": 1,
-          "name_es": "CO₂"
+          "name_es": "CO₂",
+          "carbonLabels": [
+            "1"
+          ]
         }
       ],
       "name_es": "Reacción de la isocitrato deshidrogenasa",
@@ -151,7 +203,14 @@
           "name": "α-Ketoglutarate",
           "smiles": "OC(=O)CCC(=O)C(=O)O",
           "carbons": 5,
-          "name_es": "α-Cetoglutarato"
+          "name_es": "α-Cetoglutarato",
+          "carbonLabels": [
+            "a1",
+            "a2",
+            "2",
+            "3",
+            "4"
+          ]
         }
       ],
       "products": [
@@ -161,13 +220,22 @@
           "groupLabel": "CoA",
           "carbons": 4,
           "approximateCarbons": true,
-          "name_es": "Succinil-CoA"
+          "name_es": "Succinil-CoA",
+          "carbonLabels": [
+            "a1",
+            "a2",
+            "2",
+            "3"
+          ]
         },
         {
           "name": "CO₂",
           "smiles": "O=C=O",
           "carbons": 1,
-          "name_es": "CO₂"
+          "name_es": "CO₂",
+          "carbonLabels": [
+            "4"
+          ]
         }
       ],
       "name_es": "Reacción de la α-cetoglutarato deshidrogenasa",
@@ -227,7 +295,13 @@
           "groupLabel": "CoA",
           "carbons": 4,
           "approximateCarbons": true,
-          "name_es": "Succinil-CoA"
+          "name_es": "Succinil-CoA",
+          "carbonLabels": [
+            "a1",
+            "a2",
+            "2",
+            "3"
+          ]
         }
       ],
       "products": [
@@ -235,7 +309,13 @@
           "name": "Succinate",
           "smiles": "OC(=O)CCC(=O)O",
           "carbons": 4,
-          "name_es": "Succinato"
+          "name_es": "Succinato",
+          "carbonLabels": [
+            "3/a1",
+            "2/a2",
+            "2/a2",
+            "3/a1"
+          ]
         }
       ],
       "name_es": "Reacción de la succinil-CoA sintetasa",
@@ -263,7 +343,13 @@
           "name": "Succinate",
           "smiles": "OC(=O)CCC(=O)O",
           "carbons": 4,
-          "name_es": "Succinato"
+          "name_es": "Succinato",
+          "carbonLabels": [
+            "3/a1",
+            "2/a2",
+            "2/a2",
+            "3/a1"
+          ]
         }
       ],
       "products": [
@@ -271,7 +357,13 @@
           "name": "Fumarate",
           "smiles": "OC(=O)/C=C/C(=O)O",
           "carbons": 4,
-          "name_es": "Fumarato"
+          "name_es": "Fumarato",
+          "carbonLabels": [
+            "3/a1",
+            "2/a2",
+            "2/a2",
+            "3/a1"
+          ]
         }
       ],
       "name_es": "Reacción de la succinato deshidrogenasa",
@@ -310,7 +402,13 @@
           "name": "Fumarate",
           "smiles": "OC(=O)/C=C/C(=O)O",
           "carbons": 4,
-          "name_es": "Fumarato"
+          "name_es": "Fumarato",
+          "carbonLabels": [
+            "3/a1",
+            "2/a2",
+            "2/a2",
+            "3/a1"
+          ]
         }
       ],
       "products": [
@@ -318,7 +416,13 @@
           "name": "Malate",
           "smiles": "OC(=O)C(O)CC(=O)O",
           "carbons": 4,
-          "name_es": "Malato"
+          "name_es": "Malato",
+          "carbonLabels": [
+            "3/a1",
+            "2/a2",
+            "2/a2",
+            "3/a1"
+          ]
         }
       ],
       "name_es": "Reacción de la fumarasa",
@@ -348,7 +452,13 @@
           "name": "Malate",
           "smiles": "OC(=O)C(O)CC(=O)O",
           "carbons": 4,
-          "name_es": "Malato"
+          "name_es": "Malato",
+          "carbonLabels": [
+            "3/a1",
+            "2/a2",
+            "2/a2",
+            "3/a1"
+          ]
         }
       ],
       "products": [
@@ -356,7 +466,13 @@
           "name": "Oxaloacetate",
           "smiles": "OC(=O)CC(=O)C(=O)O",
           "carbons": 4,
-          "name_es": "Oxaloacetato"
+          "name_es": "Oxaloacetato",
+          "carbonLabels": [
+            "3/a1",
+            "2/a2",
+            "2/a2",
+            "3/a1"
+          ]
         }
       ],
       "name_es": "Reacción de la malato deshidrogenasa",
@@ -372,5 +488,9 @@
   "subtitle_es": "Acetil-CoA → 2 CO₂",
   "refs": [
     "lehninger-8e-16"
-  ]
+  ],
+  "carbonNumbering": {
+    "en": "1–4 are the carbons of oxaloacetate at the start of the cycle (1 = the carboxyl next to the ketone); a1 and a2 are the carbonyl and methyl carbons of acetyl-CoA. In the first turn both CO₂ come from oxaloacetate (1 and 4), not from acetyl. Succinate is symmetric, so from there each end is equally likely: 3/a1 means half of the molecules carry carbon 3 there and half carry a1. The OAA at the end shows where the carbons are after one turn.",
+    "es": "1–4 son los carbonos del oxaloacetato al inicio del ciclo (1 = el carboxilo junto a la cetona); a1 y a2 son el carbonilo y el metilo del acetil-CoA. En la primera vuelta los dos CO₂ salen del oxaloacetato (1 y 4), no del acetilo. El succinato es simétrico, así que desde ahí cada extremo es igual de probable: 3/a1 significa que la mitad de las moléculas llevan el carbono 3 en ese lugar y la otra mitad el a1. El OAA del final muestra dónde están los carbonos tras una vuelta."
+  }
 }
