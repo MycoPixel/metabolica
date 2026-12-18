@@ -9,7 +9,9 @@
     "preview": "vite preview",
     "lint": "eslint .",
     "validate:data": "node scripts/validate-data.mjs --strict",
-    "check": "npm run validate:data && npm run lint && npm run build"
+    "validate:balance": "python3 scripts/check-balance.py",
+    "test:balance": "python3 -m unittest scripts/test_check_balance.py",
+    "check": "npm run validate:data && npm run validate:balance && npm run test:balance && npm run lint && npm run build"
   },
   "dependencies": {
     "framer-motion": "^11.2.10",

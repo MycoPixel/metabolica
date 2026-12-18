@@ -5,6 +5,7 @@ An interactive, mobile-first tool for learning metabolic pathways. Each pathway 
 ## Pathways included
 
 - Glycolysis
+- Pyruvate Dehydrogenase Complex (E1–E2–E3, cofactors and regulation)
 - Gluconeogenesis
 - Pentose Phosphate Pathway
 - Glycogen Synthesis (Glycogenesis)
@@ -14,6 +15,7 @@ An interactive, mobile-first tool for learning metabolic pathways. Each pathway 
 - Ketolysis
 - TCA Cycle
 - Electron Transport Chain / Oxidative Phosphorylation
+- NADH Shuttles (malate–aspartate and glycerol-3-phosphate)
 - Urea Cycle
 - Cori Cycle
 - Lipolysis
@@ -35,10 +37,11 @@ Adding another pathway is a data-only change — see [Adding a new pathway](#add
 ## Features
 
 - **Step-by-step reaction explorer** — substrates → products, enzyme name, and the ATP/NADH/FADH₂ (and, where relevant, NADPH) delta for every step
-- **Quiz mode** — guess the product of a reaction from multiple-choice options before revealing the answer
+- **Quiz mode** — guess the product of a reaction, then answer degree-level questions on that step: compartment, cofactor, which metabolite activates or inhibits the enzyme, and what a poison or deficiency does (rotenone, cyanide, G6PD, thiamine…). Step metadata that would give the answer away stays hidden until the questions are answered or skipped
+- **Per-step reference data** — EC number (linked to ExPASy), compartment, cofactors and vitamins, ΔG°′ where a textbook value exists, a clinical note and sources, all as data (see [Step metadata](#step-metadata-and-sources))
 - **Energy tracker** — a running ATP/NADH/FADH₂ tally as you move through a pathway; pathways that produce NADPH (like the pentose phosphate pathway) show that too
 - **Whole-pathway overview screens** — a one-page, at-a-glance table for each pathway (phases, irreversible/regulated steps, net yield) shown before the step-by-step walkthrough
-- **Hormonal regulation screen** — a cross-pathway view of which hormones switch which pathways on/off, toggleable between "by physiological state" and "by hormone" (see below)
+- **Hormonal regulation screen** — a cross-pathway view of which hormones switch which pathways on/off, toggleable between "by physiological state", "by hormone" and "metabolic" (energy charge, feedback metabolites, kinases such as AMPK and PDK) — see below
 - **Cross-pathway search** — a search bar on the home screen matches enzyme and molecule names across every pathway, in either English or Spanish regardless of the app's current display language, and jumps straight to the matching step
 - **Light/dark theme** — system-preference detection with localStorage persistence
 - **English/Spanish i18n** — auto-detected from the browser, toggleable, persisted
@@ -56,7 +59,9 @@ Then open the printed local URL (typically `http://localhost:5173`).
 npm run build          # type-check + production build to /dist
 npm run preview        # preview the production build locally
 npm run validate:data  # structural checks on src/data (see "Data checks")
-npm run check          # validate:data + lint + build — what CI runs
+npm run validate:balance # atom-balance check of every reaction (Python + RDKit, see "Atom balance")
+npm run test:balance    # tests for that checker
+npm run check          # validate:data + balance + tests + lint + build — what CI runs
 ```
 
 ## Project structure
@@ -185,7 +190,25 @@ The whole point of the data-driven architecture: adding a new pathway takes a fe
 - a `RegulationFact` whose `pathwayId` doesn't exist or whose `stepIds` point at a missing step or a non-reaction card;
 - a molecule whose `multiplier` changes between two consecutive steps without being listed in `MULTIPLIER_CHANGE_OK` (e.g. 3-phosphoglycerate being ×2 in one step and ×1 in the next).
 
-What it does **not** check is the biochemistry itself: atom/charge balance, correct cofactor, thermodynamics, enzyme names. Those still need review by someone who knows the pathway; the SMILES are parseable with RDKit, so an atom-balance check is a natural next step.
+It also checks the new metadata (EC format, `compartment` values, cofactor and `refs` ids, `transport` steps), that every overview table lists exactly the reaction numbers the pathway has, and that `allosteric.ts` and `quizExtra.ts` point at real reaction steps and have Spanish text.
+
+What it does **not** check is the biochemistry beyond atom balance: correct cofactor, thermodynamics values, enzyme names. Those still need review by someone who knows the pathway.
+
+## Atom balance
+
+`npm run validate:balance` (`scripts/check-balance.py`, needs `pip install -r scripts/requirements.txt`) parses every SMILES with RDKit and, for each reaction, compares C, N, O, P and S on both sides (hydrogen and charge are ignored, because the SMILES are drawn for display). The difference must close using only what the data leaves implicit: the phosphoryl group moved by ATP↔ADP (`atp_change`), H₂O, Pi, PPi, CO₂, NH₃ and the thiol of CoA-SH/ACP-SH (the `*` groups standing for the rest of CoA, ACP or UDP are not counted). Free Pi may be released but not taken up, so a phosphorylation whose ATP was forgotten fails. Steps flagged `transport` must have identical molecules on both sides.
+
+Known simplifications live in `scripts/balance-known.json` with a reason (glycogen is drawn as one repeating unit; ATP synthase carries the P/O ratio 2.5), and the checker fails if an entry becomes stale. `python3 scripts/check-balance.py --report` also lists steps where CO₂ leaves without being drawn (IDH, α-KGDH, 6-phosphogluconate dehydrogenase, PEPCK). `npm run test:balance` runs negative tests so the checker is known to fail when it should.
+
+## Step metadata and sources
+
+Besides the reaction itself, a step can carry: `ec` (string or array), `compartment` (`cytosol`, `matrix`, `inner_membrane`… see `src/lib/compartments.ts`), `transport: true` for carrier steps (substrates = products), `cofactors` (name, Spanish name and vitamin), `dG0prime` (kJ/mol), optionally `dG_cell` with its `dG_source` for the real in-cell value, `clinical` (+ `_es`) and `refs` (ids from `src/data/references.ts`; pathways have their own `refs`). The explorer shows these as chips, a thermodynamics line, a clinical box and a sources line.
+
+**ΔG°′ values** are textbook figures (mainly Lehninger, 8th ed.) and were entered only where the value is well established; steps without a trusted value simply omit the field rather than show a guess. They were **not** cross-checked against eQuilibrator or another database. ΔG in the cell is given only for the erythrocyte steps where the literature reports it (hexokinase, PFK-1, pyruvate kinase). Treat the numbers as a teaching aid and verify before citing them.
+
+## Metabolic regulation
+
+`src/data/allosteric.ts` holds `AllostericFact`s (type in `src/types/regulation.ts`): controls that come from the cell's own metabolites and energy state rather than from a hormone, tagged `energy`, `metabolite` or `covalent`. Each has a regulator, an effect (`activates` / `inhibits`), a mechanism in both languages and `stepIds`, so it appears as a "Metabolic control:" chip under the enzyme and in the "Metabolic" view of the regulation screen. Keep one fact per direction of effect (activators and inhibitors separate), because the quiz builds its answers from them.
 
 ## Search
 
