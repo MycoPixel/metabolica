@@ -62,7 +62,7 @@ function carbonLabelPositions(vertices: LayoutVertex[], labels: string[]) {
     }
     const len = Math.hypot(dx, dy) || 1;
     return { x: v.position.x + (dx / len) * 13, y: v.position.y + (dy / len) * 13, text: labels[i] };
-  });
+  }).filter((l) => l.text !== "");
 }
 
 export default function MoleculeStructure({ smiles, size = 176, isDark, groupLabel, carbonLabels }: Props) {

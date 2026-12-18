@@ -39,7 +39,10 @@
           "name": "Bicarbonate (HCO₃⁻)",
           "name_es": "Bicarbonato (HCO₃⁻)",
           "smiles": "OC(=O)[O-]",
-          "carbons": 1
+          "carbons": 1,
+          "carbonLabels": [
+            "U"
+          ]
         }
       ],
       "products": [
@@ -47,7 +50,10 @@
           "name": "Carbamoyl phosphate",
           "smiles": "NC(=O)OP(=O)(O)O",
           "carbons": 1,
-          "name_es": "Carbamoil fosfato"
+          "name_es": "Carbamoil fosfato",
+          "carbonLabels": [
+            "U"
+          ]
         }
       ],
       "name_es": "Reacción de la carbamoil fosfato sintetasa I",
@@ -75,13 +81,23 @@
           "name": "Carbamoyl phosphate",
           "smiles": "NC(=O)OP(=O)(O)O",
           "carbons": 1,
-          "name_es": "Carbamoil fosfato"
+          "name_es": "Carbamoil fosfato",
+          "carbonLabels": [
+            "U"
+          ]
         },
         {
           "name": "Ornithine",
           "smiles": "NCCCC(N)C(=O)O",
           "carbons": 5,
-          "name_es": "Ornitina"
+          "name_es": "Ornitina",
+          "carbonLabels": [
+            "o5",
+            "o4",
+            "o3",
+            "o2",
+            "o1"
+          ]
         }
       ],
       "products": [
@@ -89,7 +105,15 @@
           "name": "Citrulline",
           "smiles": "NC(=O)NCCCC(N)C(=O)O",
           "carbons": 6,
-          "name_es": "Citrulina"
+          "name_es": "Citrulina",
+          "carbonLabels": [
+            "U",
+            "o5",
+            "o4",
+            "o3",
+            "o2",
+            "o1"
+          ]
         }
       ],
       "name_es": "Reacción de la ornitina transcarbamilasa",
@@ -120,13 +144,28 @@
           "name": "Citrulline (matrix)",
           "smiles": "NC(=O)NCCCC(N)C(=O)O",
           "carbons": 6,
-          "name_es": "Citrulina (matriz)"
+          "name_es": "Citrulina (matriz)",
+          "carbonLabels": [
+            "U",
+            "o5",
+            "o4",
+            "o3",
+            "o2",
+            "o1"
+          ]
         },
         {
           "name": "Ornithine (cytosol)",
           "smiles": "NCCCC(N)C(=O)O",
           "carbons": 5,
-          "name_es": "Ornitina (citosol)"
+          "name_es": "Ornitina (citosol)",
+          "carbonLabels": [
+            "o5",
+            "o4",
+            "o3",
+            "o2",
+            "o1"
+          ]
         }
       ],
       "products": [
@@ -134,13 +173,28 @@
           "name": "Citrulline (cytosol)",
           "smiles": "NC(=O)NCCCC(N)C(=O)O",
           "carbons": 6,
-          "name_es": "Citrulina (citosol)"
+          "name_es": "Citrulina (citosol)",
+          "carbonLabels": [
+            "U",
+            "o5",
+            "o4",
+            "o3",
+            "o2",
+            "o1"
+          ]
         },
         {
           "name": "Ornithine (matrix)",
           "smiles": "NCCCC(N)C(=O)O",
           "carbons": 5,
-          "name_es": "Ornitina (matriz)"
+          "name_es": "Ornitina (matriz)",
+          "carbonLabels": [
+            "o5",
+            "o4",
+            "o3",
+            "o2",
+            "o1"
+          ]
         }
       ],
       "transport": true,
@@ -179,13 +233,27 @@
           "name": "Citrulline",
           "smiles": "NC(=O)NCCCC(N)C(=O)O",
           "carbons": 6,
-          "name_es": "Citrulina"
+          "name_es": "Citrulina",
+          "carbonLabels": [
+            "U",
+            "o5",
+            "o4",
+            "o3",
+            "o2",
+            "o1"
+          ]
         },
         {
           "name": "Aspartate",
           "smiles": "NC(CC(=O)O)C(=O)O",
           "carbons": 4,
-          "name_es": "Aspartato"
+          "name_es": "Aspartato",
+          "carbonLabels": [
+            "D2",
+            "D3",
+            "D4",
+            "D1"
+          ]
         }
       ],
       "products": [
@@ -193,7 +261,19 @@
           "name": "Argininosuccinate",
           "smiles": "N=C(NCCCC(N)C(=O)O)NC(CC(=O)O)C(=O)O",
           "carbons": 10,
-          "name_es": "Argininosuccinato"
+          "name_es": "Argininosuccinato",
+          "carbonLabels": [
+            "U",
+            "o5",
+            "o4",
+            "o3",
+            "o2",
+            "o1",
+            "D2",
+            "D3",
+            "D4",
+            "D1"
+          ]
         }
       ],
       "name_es": "Reacción de la argininosuccinato sintetasa",
@@ -221,7 +301,19 @@
           "name": "Argininosuccinate",
           "smiles": "N=C(NCCCC(N)C(=O)O)NC(CC(=O)O)C(=O)O",
           "carbons": 10,
-          "name_es": "Argininosuccinato"
+          "name_es": "Argininosuccinato",
+          "carbonLabels": [
+            "U",
+            "o5",
+            "o4",
+            "o3",
+            "o2",
+            "o1",
+            "D2",
+            "D3",
+            "D4",
+            "D1"
+          ]
         }
       ],
       "products": [
@@ -229,13 +321,27 @@
           "name": "Arginine",
           "smiles": "N=C(N)NCCCC(N)C(=O)O",
           "carbons": 6,
-          "name_es": "Arginina"
+          "name_es": "Arginina",
+          "carbonLabels": [
+            "U",
+            "o5",
+            "o4",
+            "o3",
+            "o2",
+            "o1"
+          ]
         },
         {
           "name": "Fumarate",
           "smiles": "OC(=O)/C=C/C(=O)O",
           "carbons": 4,
-          "name_es": "Fumarato"
+          "name_es": "Fumarato",
+          "carbonLabels": [
+            "D1",
+            "D2",
+            "D3",
+            "D4"
+          ]
         }
       ],
       "name_es": "Reacción de la argininosuccinato liasa",
@@ -263,7 +369,15 @@
           "name": "Arginine",
           "smiles": "N=C(N)NCCCC(N)C(=O)O",
           "carbons": 6,
-          "name_es": "Arginina"
+          "name_es": "Arginina",
+          "carbonLabels": [
+            "U",
+            "o5",
+            "o4",
+            "o3",
+            "o2",
+            "o1"
+          ]
         }
       ],
       "products": [
@@ -271,13 +385,23 @@
           "name": "Ornithine",
           "smiles": "NCCCC(N)C(=O)O",
           "carbons": 5,
-          "name_es": "Ornitina"
+          "name_es": "Ornitina",
+          "carbonLabels": [
+            "o5",
+            "o4",
+            "o3",
+            "o2",
+            "o1"
+          ]
         },
         {
           "name": "Urea",
           "smiles": "NC(=O)N",
           "carbons": 1,
-          "name_es": "Urea"
+          "name_es": "Urea",
+          "carbonLabels": [
+            "U"
+          ]
         }
       ],
       "name_es": "Reacción de la arginasa",
@@ -312,5 +436,9 @@
   "subtitle_es": "NH₃ → Urea",
   "refs": [
     "lehninger-8e-18"
-  ]
+  ],
+  "carbonNumbering": {
+    "en": "U is the carbon that comes from bicarbonate and ends up in urea. o1–o5 are the carbons of ornithine (1 = carboxyl), which comes back unchanged. D1–D4 are the carbons of aspartate, which leave as fumarate: the cycle takes aspartate's nitrogen, not its carbon.",
+    "es": "U es el carbono que viene del bicarbonato y termina en la urea. o1–o5 son los carbonos de la ornitina (1 = carboxilo), que vuelve sin cambios. D1–D4 son los carbonos del aspartato, que sale como fumarato: el ciclo toma el nitrógeno del aspartato, no su carbono."
+  }
 }

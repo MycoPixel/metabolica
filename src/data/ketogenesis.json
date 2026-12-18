@@ -36,7 +36,11 @@
           "carbons": 2,
           "approximateCarbons": true,
           "multiplier": 2,
-          "name_es": "Acetil-CoA"
+          "name_es": "Acetil-CoA",
+          "carbonLabels": [
+            "a2/b2",
+            "a1/b1"
+          ]
         }
       ],
       "products": [
@@ -46,7 +50,13 @@
           "groupLabel": "CoA",
           "carbons": 4,
           "approximateCarbons": true,
-          "name_es": "Acetoacetil-CoA"
+          "name_es": "Acetoacetil-CoA",
+          "carbonLabels": [
+            "a2",
+            "a1",
+            "b2",
+            "b1"
+          ]
         }
       ],
       "name_es": "Reacción de la tiolasa",
@@ -70,7 +80,13 @@
           "groupLabel": "CoA",
           "carbons": 4,
           "approximateCarbons": true,
-          "name_es": "Acetoacetil-CoA"
+          "name_es": "Acetoacetil-CoA",
+          "carbonLabels": [
+            "a2",
+            "a1",
+            "b2",
+            "b1"
+          ]
         },
         {
           "name": "Acetyl-CoA",
@@ -78,7 +94,11 @@
           "groupLabel": "CoA",
           "carbons": 2,
           "approximateCarbons": true,
-          "name_es": "Acetil-CoA"
+          "name_es": "Acetil-CoA",
+          "carbonLabels": [
+            "c2",
+            "c1"
+          ]
         }
       ],
       "products": [
@@ -88,7 +108,15 @@
           "groupLabel": "CoA",
           "carbons": 6,
           "approximateCarbons": true,
-          "name_es": "HMG-CoA"
+          "name_es": "HMG-CoA",
+          "carbonLabels": [
+            "c1",
+            "c2",
+            "a1",
+            "a2",
+            "b2",
+            "b1"
+          ]
         }
       ],
       "name_es": "Reacción de la HMG-CoA sintasa",
@@ -118,7 +146,15 @@
           "groupLabel": "CoA",
           "carbons": 6,
           "approximateCarbons": true,
-          "name_es": "HMG-CoA"
+          "name_es": "HMG-CoA",
+          "carbonLabels": [
+            "c1",
+            "c2",
+            "a1",
+            "a2",
+            "b2",
+            "b1"
+          ]
         }
       ],
       "products": [
@@ -126,7 +162,13 @@
           "name": "Acetoacetate",
           "smiles": "CC(=O)CC(=O)O",
           "carbons": 4,
-          "name_es": "Acetoacetato"
+          "name_es": "Acetoacetato",
+          "carbonLabels": [
+            "a2",
+            "a1",
+            "c2",
+            "c1"
+          ]
         },
         {
           "name": "Acetyl-CoA",
@@ -134,7 +176,11 @@
           "groupLabel": "CoA",
           "carbons": 2,
           "approximateCarbons": true,
-          "name_es": "Acetil-CoA"
+          "name_es": "Acetil-CoA",
+          "carbonLabels": [
+            "b2",
+            "b1"
+          ]
         }
       ],
       "name_es": "Reacción de la HMG-CoA liasa",
@@ -177,7 +223,13 @@
           "name": "Acetoacetate",
           "smiles": "CC(=O)CC(=O)O",
           "carbons": 4,
-          "name_es": "Acetoacetato"
+          "name_es": "Acetoacetato",
+          "carbonLabels": [
+            "a2",
+            "a1",
+            "c2",
+            "c1"
+          ]
         }
       ],
       "products": [
@@ -185,7 +237,13 @@
           "name": "D-β-Hydroxybutyrate",
           "smiles": "CC(O)CC(=O)O",
           "carbons": 4,
-          "name_es": "D-β-Hidroxibutirato"
+          "name_es": "D-β-Hidroxibutirato",
+          "carbonLabels": [
+            "a2",
+            "a1",
+            "c2",
+            "c1"
+          ]
         }
       ],
       "name_es": "Reacción de la D-β-hidroxibutirato deshidrogenasa",
@@ -199,5 +257,9 @@
   "subtitle_es": "Acetil-CoA → Cuerpos Cetónicos",
   "refs": [
     "lehninger-8e-17"
-  ]
+  ],
+  "carbonNumbering": {
+    "en": "a, b and c are three acetyl-CoA units (1 = carbonyl, 2 = methyl). Thiolase joins two equivalent units (a/b); HMG-CoA synthase adds the third (c). HMG-CoA lyase then releases acetyl-CoA from the thioester arm (b), not the unit that was just added, so the acetoacetate keeps a and c.",
+    "es": "a, b y c son tres unidades de acetil-CoA (1 = carbonilo, 2 = metilo). La tiolasa une dos unidades equivalentes (a/b); la HMG-CoA sintasa añade la tercera (c). La HMG-CoA liasa libera luego el acetil-CoA del brazo tioéster (b), no la unidad recién añadida, así que el acetoacetato conserva a y c."
+  }
 }

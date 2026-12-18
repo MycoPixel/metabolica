@@ -56,7 +56,25 @@
           "name": "Palmitate",
           "name_es": "Palmitato",
           "smiles": "CCCCCCCCCCCCCCCC(=O)O",
-          "carbons": 16
+          "carbons": 16,
+          "carbonLabels": [
+            "16",
+            "15",
+            "14",
+            "13",
+            "12",
+            "11",
+            "10",
+            "9",
+            "8",
+            "7",
+            "6",
+            "5",
+            "4",
+            "3",
+            "2",
+            "1"
+          ]
         }
       ],
       "products": [
@@ -66,7 +84,25 @@
           "smiles": "CCCCCCCCCCCCCCCC(=O)S*",
           "groupLabel": "CoA",
           "carbons": 16,
-          "approximateCarbons": true
+          "approximateCarbons": true,
+          "carbonLabels": [
+            "16",
+            "15",
+            "14",
+            "13",
+            "12",
+            "11",
+            "10",
+            "9",
+            "8",
+            "7",
+            "6",
+            "5",
+            "4",
+            "3",
+            "2",
+            "1"
+          ]
         }
       ],
       "ec": "6.2.1.3",
@@ -90,13 +126,40 @@
           "groupLabel": "CoA",
           "carbons": 16,
           "approximateCarbons": true,
-          "name_es": "Palmitoil-CoA"
+          "name_es": "Palmitoil-CoA",
+          "carbonLabels": [
+            "16",
+            "15",
+            "14",
+            "13",
+            "12",
+            "11",
+            "10",
+            "9",
+            "8",
+            "7",
+            "6",
+            "5",
+            "4",
+            "3",
+            "2",
+            "1"
+          ]
         },
         {
           "name": "Carnitine",
           "smiles": "C[N+](C)(C)CC(O)CC(=O)[O-]",
           "carbons": 7,
-          "name_es": "Carnitina"
+          "name_es": "Carnitina",
+          "carbonLabels": [
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ]
         }
       ],
       "products": [
@@ -104,7 +167,32 @@
           "name": "Palmitoylcarnitine",
           "smiles": "CCCCCCCCCCCCCCCC(=O)OC(CC(=O)[O-])C[N+](C)(C)C",
           "carbons": 23,
-          "name_es": "Palmitoilcarnitina"
+          "name_es": "Palmitoilcarnitina",
+          "carbonLabels": [
+            "16",
+            "15",
+            "14",
+            "13",
+            "12",
+            "11",
+            "10",
+            "9",
+            "8",
+            "7",
+            "6",
+            "5",
+            "4",
+            "3",
+            "2",
+            "1",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ]
         }
       ],
       "ec": "2.3.1.21",
@@ -128,13 +216,47 @@
           "name": "Palmitoylcarnitine (intermembrane space)",
           "smiles": "CCCCCCCCCCCCCCCC(=O)OC(CC(=O)[O-])C[N+](C)(C)C",
           "carbons": 23,
-          "name_es": "Palmitoilcarnitina (espacio intermembrana)"
+          "name_es": "Palmitoilcarnitina (espacio intermembrana)",
+          "carbonLabels": [
+            "16",
+            "15",
+            "14",
+            "13",
+            "12",
+            "11",
+            "10",
+            "9",
+            "8",
+            "7",
+            "6",
+            "5",
+            "4",
+            "3",
+            "2",
+            "1",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ]
         },
         {
           "name": "Carnitine (matrix)",
           "smiles": "C[N+](C)(C)CC(O)CC(=O)[O-]",
           "carbons": 7,
-          "name_es": "Carnitina (matriz)"
+          "name_es": "Carnitina (matriz)",
+          "carbonLabels": [
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ]
         }
       ],
       "products": [
@@ -142,13 +264,47 @@
           "name": "Palmitoylcarnitine (matrix)",
           "smiles": "CCCCCCCCCCCCCCCC(=O)OC(CC(=O)[O-])C[N+](C)(C)C",
           "carbons": 23,
-          "name_es": "Palmitoilcarnitina (matriz)"
+          "name_es": "Palmitoilcarnitina (matriz)",
+          "carbonLabels": [
+            "16",
+            "15",
+            "14",
+            "13",
+            "12",
+            "11",
+            "10",
+            "9",
+            "8",
+            "7",
+            "6",
+            "5",
+            "4",
+            "3",
+            "2",
+            "1",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ]
         },
         {
           "name": "Carnitine (intermembrane space)",
           "smiles": "C[N+](C)(C)CC(O)CC(=O)[O-]",
           "carbons": 7,
-          "name_es": "Carnitina (espacio intermembrana)"
+          "name_es": "Carnitina (espacio intermembrana)",
+          "carbonLabels": [
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ]
         }
       ],
       "transport": true,
@@ -172,7 +328,32 @@
           "name": "Palmitoylcarnitine (matrix)",
           "smiles": "CCCCCCCCCCCCCCCC(=O)OC(CC(=O)[O-])C[N+](C)(C)C",
           "carbons": 23,
-          "name_es": "Palmitoilcarnitina (matriz)"
+          "name_es": "Palmitoilcarnitina (matriz)",
+          "carbonLabels": [
+            "16",
+            "15",
+            "14",
+            "13",
+            "12",
+            "11",
+            "10",
+            "9",
+            "8",
+            "7",
+            "6",
+            "5",
+            "4",
+            "3",
+            "2",
+            "1",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ]
         }
       ],
       "products": [
@@ -182,13 +363,40 @@
           "groupLabel": "CoA",
           "carbons": 16,
           "approximateCarbons": true,
-          "name_es": "Palmitoil-CoA (matriz)"
+          "name_es": "Palmitoil-CoA (matriz)",
+          "carbonLabels": [
+            "16",
+            "15",
+            "14",
+            "13",
+            "12",
+            "11",
+            "10",
+            "9",
+            "8",
+            "7",
+            "6",
+            "5",
+            "4",
+            "3",
+            "2",
+            "1"
+          ]
         },
         {
           "name": "Carnitine (matrix)",
           "smiles": "C[N+](C)(C)CC(O)CC(=O)[O-]",
           "carbons": 7,
-          "name_es": "Carnitina (matriz)"
+          "name_es": "Carnitina (matriz)",
+          "carbonLabels": [
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ]
         }
       ],
       "ec": "2.3.1.21",
@@ -214,7 +422,25 @@
           "smiles": "CCCCCCCCCCCCCCCC(=O)S*",
           "groupLabel": "CoA",
           "carbons": 16,
-          "approximateCarbons": true
+          "approximateCarbons": true,
+          "carbonLabels": [
+            "16",
+            "15",
+            "14",
+            "13",
+            "12",
+            "11",
+            "10",
+            "9",
+            "8",
+            "7",
+            "6",
+            "5",
+            "4",
+            "3",
+            "2",
+            "1"
+          ]
         }
       ],
       "products": [
@@ -224,7 +450,25 @@
           "smiles": "CCCCCCCCCCCCC/C=C/C(=O)S*",
           "groupLabel": "CoA",
           "carbons": 16,
-          "approximateCarbons": true
+          "approximateCarbons": true,
+          "carbonLabels": [
+            "16",
+            "15",
+            "14",
+            "13",
+            "12",
+            "11",
+            "10",
+            "9",
+            "8",
+            "7",
+            "6",
+            "5",
+            "4",
+            "3",
+            "2",
+            "1"
+          ]
         }
       ],
       "ec": [
@@ -265,7 +509,25 @@
           "smiles": "CCCCCCCCCCCCC/C=C/C(=O)S*",
           "groupLabel": "CoA",
           "carbons": 16,
-          "approximateCarbons": true
+          "approximateCarbons": true,
+          "carbonLabels": [
+            "16",
+            "15",
+            "14",
+            "13",
+            "12",
+            "11",
+            "10",
+            "9",
+            "8",
+            "7",
+            "6",
+            "5",
+            "4",
+            "3",
+            "2",
+            "1"
+          ]
         }
       ],
       "products": [
@@ -275,7 +537,25 @@
           "smiles": "CCCCCCCCCCCCCC(O)CC(=O)S*",
           "groupLabel": "CoA",
           "carbons": 16,
-          "approximateCarbons": true
+          "approximateCarbons": true,
+          "carbonLabels": [
+            "16",
+            "15",
+            "14",
+            "13",
+            "12",
+            "11",
+            "10",
+            "9",
+            "8",
+            "7",
+            "6",
+            "5",
+            "4",
+            "3",
+            "2",
+            "1"
+          ]
         }
       ],
       "ec": "4.2.1.17",
@@ -299,7 +579,25 @@
           "smiles": "CCCCCCCCCCCCCC(O)CC(=O)S*",
           "groupLabel": "CoA",
           "carbons": 16,
-          "approximateCarbons": true
+          "approximateCarbons": true,
+          "carbonLabels": [
+            "16",
+            "15",
+            "14",
+            "13",
+            "12",
+            "11",
+            "10",
+            "9",
+            "8",
+            "7",
+            "6",
+            "5",
+            "4",
+            "3",
+            "2",
+            "1"
+          ]
         }
       ],
       "products": [
@@ -309,7 +607,25 @@
           "smiles": "CCCCCCCCCCCCCC(=O)CC(=O)S*",
           "groupLabel": "CoA",
           "carbons": 16,
-          "approximateCarbons": true
+          "approximateCarbons": true,
+          "carbonLabels": [
+            "16",
+            "15",
+            "14",
+            "13",
+            "12",
+            "11",
+            "10",
+            "9",
+            "8",
+            "7",
+            "6",
+            "5",
+            "4",
+            "3",
+            "2",
+            "1"
+          ]
         }
       ],
       "ec": "1.1.1.35",
@@ -339,7 +655,25 @@
           "smiles": "CCCCCCCCCCCCCC(=O)CC(=O)S*",
           "groupLabel": "CoA",
           "carbons": 16,
-          "approximateCarbons": true
+          "approximateCarbons": true,
+          "carbonLabels": [
+            "16",
+            "15",
+            "14",
+            "13",
+            "12",
+            "11",
+            "10",
+            "9",
+            "8",
+            "7",
+            "6",
+            "5",
+            "4",
+            "3",
+            "2",
+            "1"
+          ]
         }
       ],
       "products": [
@@ -349,7 +683,11 @@
           "smiles": "CC(=O)S*",
           "groupLabel": "CoA",
           "carbons": 2,
-          "approximateCarbons": true
+          "approximateCarbons": true,
+          "carbonLabels": [
+            "2",
+            "1"
+          ]
         },
         {
           "name": "Myristoyl-CoA",
@@ -357,7 +695,23 @@
           "smiles": "CCCCCCCCCCCCCC(=O)S*",
           "groupLabel": "CoA",
           "carbons": 14,
-          "approximateCarbons": true
+          "approximateCarbons": true,
+          "carbonLabels": [
+            "16",
+            "15",
+            "14",
+            "13",
+            "12",
+            "11",
+            "10",
+            "9",
+            "8",
+            "7",
+            "6",
+            "5",
+            "4",
+            "3"
+          ]
         }
       ],
       "ec": "2.3.1.16",
@@ -425,5 +779,9 @@
   ],
   "refs": [
     "lehninger-8e-17"
-  ]
+  ],
+  "carbonNumbering": {
+    "en": "Numbers are the carbons of palmitate counted from the carboxyl (C1) to the methyl end (C16). Each turn of the spiral cuts off C1–C2 as acetyl-CoA, and the shortened acyl-CoA (now C3–C16) goes round again. The carbons of carnitine are not traced.",
+    "es": "Los números son los carbonos del palmitato contados desde el carboxilo (C1) hasta el metilo (C16). Cada vuelta de la espiral corta C1–C2 como acetil-CoA, y el acil-CoA acortado (ahora C3–C16) da otra vuelta. Los carbonos de la carnitina no se siguen."
+  }
 }

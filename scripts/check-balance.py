@@ -167,7 +167,7 @@ def check_carbon_labels(step):
     def bag(ms):
         c = Counter()
         for m in ms:
-            for lab in m["carbonLabels"]:
+            for lab in m.get("carbonLabels", []):
                 ts = tokens(lab)
                 for t in ts:
                     # "a/b" shares the carbon equally between a and b (two halves of a x2 molecule,

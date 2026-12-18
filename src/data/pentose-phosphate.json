@@ -34,7 +34,15 @@
           "name": "Glucose-6-phosphate",
           "smiles": "OC1C(O)C(O)C(O)C(COP(=O)(O)O)O1",
           "carbons": 6,
-          "name_es": "Glucosa-6-fosfato"
+          "name_es": "Glucosa-6-fosfato",
+          "carbonLabels": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6"
+          ]
         }
       ],
       "products": [
@@ -42,7 +50,15 @@
           "name": "6-Phosphogluconolactone",
           "smiles": "O=C1OC(COP(=O)(O)O)C(O)C(O)C1O",
           "carbons": 6,
-          "name_es": "6-Fosfogluconolactona"
+          "name_es": "6-Fosfogluconolactona",
+          "carbonLabels": [
+            "1",
+            "5",
+            "6",
+            "4",
+            "3",
+            "2"
+          ]
         }
       ],
       "name_es": "Reacción de la glucosa-6-fosfato deshidrogenasa",
@@ -70,7 +86,15 @@
           "name": "6-Phosphogluconolactone",
           "smiles": "O=C1OC(COP(=O)(O)O)C(O)C(O)C1O",
           "carbons": 6,
-          "name_es": "6-Fosfogluconolactona"
+          "name_es": "6-Fosfogluconolactona",
+          "carbonLabels": [
+            "1",
+            "5",
+            "6",
+            "4",
+            "3",
+            "2"
+          ]
         }
       ],
       "products": [
@@ -78,7 +102,15 @@
           "name": "6-Phosphogluconate",
           "smiles": "OC(=O)C(O)C(O)C(O)C(O)COP(=O)(O)O",
           "carbons": 6,
-          "name_es": "6-Fosfogluconato"
+          "name_es": "6-Fosfogluconato",
+          "carbonLabels": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6"
+          ]
         }
       ],
       "name_es": "Reacción de la 6-fosfogluconolactonasa",
@@ -101,7 +133,15 @@
           "name": "6-Phosphogluconate",
           "smiles": "OC(=O)C(O)C(O)C(O)C(O)COP(=O)(O)O",
           "carbons": 6,
-          "name_es": "6-Fosfogluconato"
+          "name_es": "6-Fosfogluconato",
+          "carbonLabels": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6"
+          ]
         }
       ],
       "products": [
@@ -109,13 +149,23 @@
           "name": "Ribulose-5-phosphate",
           "smiles": "OCC(=O)C(O)C(O)COP(=O)(O)O",
           "carbons": 5,
-          "name_es": "Ribulosa-5-fosfato"
+          "name_es": "Ribulosa-5-fosfato",
+          "carbonLabels": [
+            "2",
+            "3",
+            "4",
+            "5",
+            "6"
+          ]
         },
         {
           "name": "CO₂",
           "smiles": "O=C=O",
           "carbons": 1,
-          "name_es": "CO₂"
+          "name_es": "CO₂",
+          "carbonLabels": [
+            "1"
+          ]
         }
       ],
       "name_es": "Reacción de la 6-fosfogluconato deshidrogenasa",
@@ -137,7 +187,14 @@
           "name": "Ribulose-5-phosphate",
           "smiles": "OCC(=O)C(O)C(O)COP(=O)(O)O",
           "carbons": 5,
-          "name_es": "Ribulosa-5-fosfato"
+          "name_es": "Ribulosa-5-fosfato",
+          "carbonLabels": [
+            "2",
+            "3",
+            "4",
+            "5",
+            "6"
+          ]
         }
       ],
       "products": [
@@ -145,7 +202,14 @@
           "name": "Ribose-5-phosphate",
           "smiles": "O=CC(O)C(O)C(O)COP(=O)(O)O",
           "carbons": 5,
-          "name_es": "Ribosa-5-fosfato"
+          "name_es": "Ribosa-5-fosfato",
+          "carbonLabels": [
+            "2",
+            "3",
+            "4",
+            "5",
+            "6"
+          ]
         }
       ],
       "name_es": "Reacción de la ribulosa-5-fosfato isomerasa",
@@ -167,7 +231,14 @@
           "name": "Ribulose-5-phosphate",
           "smiles": "OCC(=O)C(O)C(O)COP(=O)(O)O",
           "carbons": 5,
-          "name_es": "Ribulosa-5-fosfato"
+          "name_es": "Ribulosa-5-fosfato",
+          "carbonLabels": [
+            "2",
+            "3",
+            "4",
+            "5",
+            "6"
+          ]
         }
       ],
       "products": [
@@ -175,7 +246,14 @@
           "name": "Xylulose-5-phosphate",
           "smiles": "OCC(=O)C(O)C(O)COP(=O)(O)O",
           "carbons": 5,
-          "name_es": "Xilulosa-5-fosfato"
+          "name_es": "Xilulosa-5-fosfato",
+          "carbonLabels": [
+            "2",
+            "3",
+            "4",
+            "5",
+            "6"
+          ]
         }
       ],
       "name_es": "Reacción de la ribulosa-5-fosfato 3-epimerasa",
@@ -197,13 +275,27 @@
           "name": "Xylulose-5-phosphate",
           "smiles": "OCC(=O)C(O)C(O)COP(=O)(O)O",
           "carbons": 5,
-          "name_es": "Xilulosa-5-fosfato"
+          "name_es": "Xilulosa-5-fosfato",
+          "carbonLabels": [
+            "2",
+            "3",
+            "4",
+            "5",
+            "6"
+          ]
         },
         {
           "name": "Ribose-5-phosphate",
           "smiles": "O=CC(O)C(O)C(O)COP(=O)(O)O",
           "carbons": 5,
-          "name_es": "Ribosa-5-fosfato"
+          "name_es": "Ribosa-5-fosfato",
+          "carbonLabels": [
+            "2′",
+            "3′",
+            "4′",
+            "5′",
+            "6′"
+          ]
         }
       ],
       "products": [
@@ -211,13 +303,27 @@
           "name": "Sedoheptulose-7-phosphate",
           "smiles": "OCC(=O)C(O)C(O)C(O)C(O)COP(=O)(O)O",
           "carbons": 7,
-          "name_es": "Sedoheptulosa-7-fosfato"
+          "name_es": "Sedoheptulosa-7-fosfato",
+          "carbonLabels": [
+            "2",
+            "3",
+            "2′",
+            "3′",
+            "4′",
+            "5′",
+            "6′"
+          ]
         },
         {
           "name": "Glyceraldehyde-3-phosphate",
           "smiles": "O=CC(O)COP(=O)(O)O",
           "carbons": 3,
-          "name_es": "Gliceraldehído-3-fosfato"
+          "name_es": "Gliceraldehído-3-fosfato",
+          "carbonLabels": [
+            "4",
+            "5",
+            "6"
+          ]
         }
       ],
       "name_es": "Reacción de la transcetolasa (primera)",
@@ -252,13 +358,27 @@
           "name": "Sedoheptulose-7-phosphate",
           "smiles": "OCC(=O)C(O)C(O)C(O)C(O)COP(=O)(O)O",
           "carbons": 7,
-          "name_es": "Sedoheptulosa-7-fosfato"
+          "name_es": "Sedoheptulosa-7-fosfato",
+          "carbonLabels": [
+            "2",
+            "3",
+            "2′",
+            "3′",
+            "4′",
+            "5′",
+            "6′"
+          ]
         },
         {
           "name": "Glyceraldehyde-3-phosphate",
           "smiles": "O=CC(O)COP(=O)(O)O",
           "carbons": 3,
-          "name_es": "Gliceraldehído-3-fosfato"
+          "name_es": "Gliceraldehído-3-fosfato",
+          "carbonLabels": [
+            "4",
+            "5",
+            "6"
+          ]
         }
       ],
       "products": [
@@ -266,13 +386,27 @@
           "name": "Erythrose-4-phosphate",
           "smiles": "O=CC(O)C(O)COP(=O)(O)O",
           "carbons": 4,
-          "name_es": "Eritrosa-4-fosfato"
+          "name_es": "Eritrosa-4-fosfato",
+          "carbonLabels": [
+            "3′",
+            "4′",
+            "5′",
+            "6′"
+          ]
         },
         {
           "name": "Fructose-6-phosphate",
           "smiles": "OCC1(O)C(O)C(O)C(COP(=O)(O)O)O1",
           "carbons": 6,
-          "name_es": "Fructosa-6-fosfato"
+          "name_es": "Fructosa-6-fosfato",
+          "carbonLabels": [
+            "2",
+            "3",
+            "2′",
+            "4",
+            "5",
+            "6"
+          ]
         }
       ],
       "name_es": "Reacción de la transaldolasa",
@@ -294,13 +428,26 @@
           "name": "Xylulose-5-phosphate",
           "smiles": "OCC(=O)C(O)C(O)COP(=O)(O)O",
           "carbons": 5,
-          "name_es": "Xilulosa-5-fosfato"
+          "name_es": "Xilulosa-5-fosfato",
+          "carbonLabels": [
+            "2″",
+            "3″",
+            "4″",
+            "5″",
+            "6″"
+          ]
         },
         {
           "name": "Erythrose-4-phosphate",
           "smiles": "O=CC(O)C(O)COP(=O)(O)O",
           "carbons": 4,
-          "name_es": "Eritrosa-4-fosfato"
+          "name_es": "Eritrosa-4-fosfato",
+          "carbonLabels": [
+            "3′",
+            "4′",
+            "5′",
+            "6′"
+          ]
         }
       ],
       "products": [
@@ -308,13 +455,26 @@
           "name": "Fructose-6-phosphate",
           "smiles": "OCC1(O)C(O)C(O)C(COP(=O)(O)O)O1",
           "carbons": 6,
-          "name_es": "Fructosa-6-fosfato"
+          "name_es": "Fructosa-6-fosfato",
+          "carbonLabels": [
+            "2″",
+            "3″",
+            "3′",
+            "4′",
+            "5′",
+            "6′"
+          ]
         },
         {
           "name": "Glyceraldehyde-3-phosphate",
           "smiles": "O=CC(O)COP(=O)(O)O",
           "carbons": 3,
-          "name_es": "Gliceraldehído-3-fosfato"
+          "name_es": "Gliceraldehído-3-fosfato",
+          "carbonLabels": [
+            "4″",
+            "5″",
+            "6″"
+          ]
         }
       ],
       "name_es": "Reacción de la transcetolasa (segunda)",
@@ -335,5 +495,9 @@
   "subtitle_es": "Glucosa-6-P → Ribulosa-5-P + NADPH",
   "refs": [
     "lehninger-8e-14"
-  ]
+  ],
+  "carbonNumbering": {
+    "en": "Steps 2–6 follow one glucose: the numbers are its carbons C1–C6, and C1 is lost as CO₂ at 6-phosphogluconate dehydrogenase. Steps 7–9 recombine sugars from three glucose molecules, so carbons from the second are marked ′ and from the third ″ (for example 3′).",
+    "es": "Los pasos 2–6 siguen una sola glucosa: los números son sus carbonos C1–C6, y el C1 se pierde como CO₂ en la 6-fosfogluconato deshidrogenasa. Los pasos 7–9 recombinan azúcares de tres moléculas de glucosa, así que los carbonos de la segunda se marcan con ′ y los de la tercera con ″ (por ejemplo 3′)."
+  }
 }

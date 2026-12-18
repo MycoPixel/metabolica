@@ -42,7 +42,12 @@
           "name": "Pyruvate",
           "smiles": "CC(=O)C(=O)O",
           "carbons": 3,
-          "name_es": "Piruvato"
+          "name_es": "Piruvato",
+          "carbonLabels": [
+            "3",
+            "2",
+            "1"
+          ]
         }
       ],
       "products": [
@@ -52,13 +57,20 @@
           "groupLabel": "TPP",
           "carbons": 2,
           "approximateCarbons": true,
-          "name_es": "Hidroxietil-TPP"
+          "name_es": "Hidroxietil-TPP",
+          "carbonLabels": [
+            "3",
+            "2"
+          ]
         },
         {
           "name": "CO₂",
           "smiles": "O=C=O",
           "carbons": 1,
-          "name_es": "CO₂"
+          "name_es": "CO₂",
+          "carbonLabels": [
+            "1"
+          ]
         }
       ],
       "ec": "1.2.4.1",
@@ -96,13 +108,27 @@
           "groupLabel": "TPP",
           "carbons": 2,
           "approximateCarbons": true,
-          "name_es": "Hidroxietil-TPP"
+          "name_es": "Hidroxietil-TPP",
+          "carbonLabels": [
+            "3",
+            "2"
+          ]
         },
         {
           "name": "Lipoamide (oxidized, on E2)",
           "smiles": "NC(=O)CCCCC1CCSS1",
           "carbons": 8,
-          "name_es": "Lipoamida (oxidada, en E2)"
+          "name_es": "Lipoamida (oxidada, en E2)",
+          "carbonLabels": [
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ]
         }
       ],
       "products": [
@@ -110,7 +136,19 @@
           "name": "S-Acetyldihydrolipoamide",
           "smiles": "CC(=O)SCCC(S)CCCCC(N)=O",
           "carbons": 10,
-          "name_es": "S-Acetildihidrolipoamida"
+          "name_es": "S-Acetildihidrolipoamida",
+          "carbonLabels": [
+            "3",
+            "2",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ]
         }
       ],
       "ec": "1.2.4.1",
@@ -143,7 +181,19 @@
           "name": "S-Acetyldihydrolipoamide",
           "smiles": "CC(=O)SCCC(S)CCCCC(N)=O",
           "carbons": 10,
-          "name_es": "S-Acetildihidrolipoamida"
+          "name_es": "S-Acetildihidrolipoamida",
+          "carbonLabels": [
+            "3",
+            "2",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ]
         }
       ],
       "products": [
@@ -153,13 +203,27 @@
           "groupLabel": "CoA",
           "carbons": 2,
           "approximateCarbons": true,
-          "name_es": "Acetil-CoA"
+          "name_es": "Acetil-CoA",
+          "carbonLabels": [
+            "3",
+            "2"
+          ]
         },
         {
           "name": "Dihydrolipoamide",
           "smiles": "NC(=O)CCCCC(S)CCS",
           "carbons": 8,
-          "name_es": "Dihidrolipoamida"
+          "name_es": "Dihidrolipoamida",
+          "carbonLabels": [
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ]
         }
       ],
       "ec": "2.3.1.12",
@@ -237,5 +301,9 @@
       "substrates": [],
       "products": []
     }
-  ]
+  ],
+  "carbonNumbering": {
+    "en": "Numbers are the carbons of pyruvate (1 = carboxyl, 2 = carbonyl, 3 = methyl). Carbon 1 leaves as CO₂ at E1; carbons 2 and 3 become the acetyl group. The carbons of lipoamide itself are not traced.",
+    "es": "Los números son los carbonos del piruvato (1 = carboxilo, 2 = carbonilo, 3 = metilo). El carbono 1 sale como CO₂ en la E1; los carbonos 2 y 3 forman el grupo acetilo. Los carbonos de la propia lipoamida no se siguen."
+  }
 }

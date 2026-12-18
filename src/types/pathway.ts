@@ -27,7 +27,9 @@ export interface Molecule {
    * scripts/check-balance.py). Shown next to each carbon when the student turns on "Carbon
    * numbering". What the labels mean is defined per pathway in `Pathway.carbonNumbering`
    * (e.g. glycolysis: the position of the carbon in the original glucose). For a molecule drawn
-   * ×2 whose two copies come from different halves, use "a/b" (e.g. "3/4").
+   * ×2 whose two copies come from different halves, or a symmetric molecule whose two ends are
+   * interchangeable, use "a/b" (e.g. "3/4"). Use "" for a carbon that is not being traced (e.g. the
+   * carbons of lipoamide): nothing is drawn and it is ignored by the conservation check.
    */
   carbonLabels?: string[];
 }
