@@ -111,13 +111,20 @@
           "smiles": "CC(=O)S*",
           "groupLabel": "CoA",
           "carbons": 2,
-          "approximateCarbons": true
+          "approximateCarbons": true,
+          "carbonLabels": [
+            "m2",
+            "m1"
+          ]
         },
         {
           "name": "Bicarbonate (HCO₃⁻)",
           "name_es": "Bicarbonato (HCO₃⁻)",
           "smiles": "OC(=O)[O-]",
-          "carbons": 1
+          "carbons": 1,
+          "carbonLabels": [
+            "CO₂"
+          ]
         }
       ],
       "products": [
@@ -127,7 +134,12 @@
           "smiles": "OC(=O)CC(=O)S*",
           "groupLabel": "CoA",
           "carbons": 3,
-          "approximateCarbons": true
+          "approximateCarbons": true,
+          "carbonLabels": [
+            "CO₂",
+            "m2",
+            "m1"
+          ]
         }
       ],
       "ec": "6.4.1.2",
@@ -158,7 +170,11 @@
           "smiles": "CC(=O)S*",
           "groupLabel": "CoA",
           "carbons": 2,
-          "approximateCarbons": true
+          "approximateCarbons": true,
+          "carbonLabels": [
+            "s2",
+            "s1"
+          ]
         }
       ],
       "products": [
@@ -168,7 +184,11 @@
           "smiles": "CC(=O)S*",
           "groupLabel": "ACP",
           "carbons": 2,
-          "approximateCarbons": true
+          "approximateCarbons": true,
+          "carbonLabels": [
+            "s2",
+            "s1"
+          ]
         }
       ],
       "ec": "2.3.1.38",
@@ -199,7 +219,12 @@
           "smiles": "OC(=O)CC(=O)S*",
           "groupLabel": "CoA",
           "carbons": 3,
-          "approximateCarbons": true
+          "approximateCarbons": true,
+          "carbonLabels": [
+            "CO₂",
+            "m2",
+            "m1"
+          ]
         }
       ],
       "products": [
@@ -209,7 +234,12 @@
           "smiles": "OC(=O)CC(=O)S*",
           "groupLabel": "ACP",
           "carbons": 3,
-          "approximateCarbons": true
+          "approximateCarbons": true,
+          "carbonLabels": [
+            "CO₂",
+            "m2",
+            "m1"
+          ]
         }
       ],
       "ec": "2.3.1.39",
@@ -240,7 +270,11 @@
           "smiles": "CC(=O)S*",
           "groupLabel": "ACP",
           "carbons": 2,
-          "approximateCarbons": true
+          "approximateCarbons": true,
+          "carbonLabels": [
+            "s2",
+            "s1"
+          ]
         },
         {
           "name": "Malonyl-ACP",
@@ -248,7 +282,12 @@
           "smiles": "OC(=O)CC(=O)S*",
           "groupLabel": "ACP",
           "carbons": 3,
-          "approximateCarbons": true
+          "approximateCarbons": true,
+          "carbonLabels": [
+            "CO₂",
+            "m2",
+            "m1"
+          ]
         }
       ],
       "products": [
@@ -258,13 +297,22 @@
           "smiles": "CC(=O)CC(=O)S*",
           "groupLabel": "ACP",
           "carbons": 4,
-          "approximateCarbons": true
+          "approximateCarbons": true,
+          "carbonLabels": [
+            "s2",
+            "s1",
+            "m2",
+            "m1"
+          ]
         },
         {
           "name": "CO₂",
           "name_es": "CO₂",
           "smiles": "O=C=O",
-          "carbons": 1
+          "carbons": 1,
+          "carbonLabels": [
+            "CO₂"
+          ]
         }
       ],
       "ec": "2.3.1.41",
@@ -296,7 +344,13 @@
           "smiles": "CC(=O)CC(=O)S*",
           "groupLabel": "ACP",
           "carbons": 4,
-          "approximateCarbons": true
+          "approximateCarbons": true,
+          "carbonLabels": [
+            "s2",
+            "s1",
+            "m2",
+            "m1"
+          ]
         }
       ],
       "products": [
@@ -306,7 +360,13 @@
           "smiles": "CC(O)CC(=O)S*",
           "groupLabel": "ACP",
           "carbons": 4,
-          "approximateCarbons": true
+          "approximateCarbons": true,
+          "carbonLabels": [
+            "s2",
+            "s1",
+            "m2",
+            "m1"
+          ]
         }
       ],
       "ec": "1.1.1.100",
@@ -337,7 +397,13 @@
           "smiles": "CC(O)CC(=O)S*",
           "groupLabel": "ACP",
           "carbons": 4,
-          "approximateCarbons": true
+          "approximateCarbons": true,
+          "carbonLabels": [
+            "s2",
+            "s1",
+            "m2",
+            "m1"
+          ]
         }
       ],
       "products": [
@@ -347,7 +413,13 @@
           "smiles": "C/C=C/C(=O)S*",
           "groupLabel": "ACP",
           "carbons": 4,
-          "approximateCarbons": true
+          "approximateCarbons": true,
+          "carbonLabels": [
+            "s2",
+            "s1",
+            "m2",
+            "m1"
+          ]
         }
       ],
       "ec": "4.2.1.59",
@@ -379,7 +451,13 @@
           "smiles": "C/C=C/C(=O)S*",
           "groupLabel": "ACP",
           "carbons": 4,
-          "approximateCarbons": true
+          "approximateCarbons": true,
+          "carbonLabels": [
+            "s2",
+            "s1",
+            "m2",
+            "m1"
+          ]
         }
       ],
       "products": [
@@ -389,7 +467,13 @@
           "smiles": "CCCC(=O)S*",
           "groupLabel": "ACP",
           "carbons": 4,
-          "approximateCarbons": true
+          "approximateCarbons": true,
+          "carbonLabels": [
+            "s2",
+            "s1",
+            "m2",
+            "m1"
+          ]
         }
       ],
       "ec": "1.3.1.39",
@@ -434,7 +518,25 @@
           "smiles": "CCCCCCCCCCCCCCCC(=O)S*",
           "groupLabel": "ACP",
           "carbons": 16,
-          "approximateCarbons": true
+          "approximateCarbons": true,
+          "carbonLabels": [
+            "16",
+            "15",
+            "14",
+            "13",
+            "12",
+            "11",
+            "10",
+            "9",
+            "8",
+            "7",
+            "6",
+            "5",
+            "4",
+            "3",
+            "2",
+            "1"
+          ]
         }
       ],
       "products": [
@@ -442,7 +544,25 @@
           "name": "Palmitate",
           "name_es": "Palmitato",
           "smiles": "CCCCCCCCCCCCCCCC(=O)O",
-          "carbons": 16
+          "carbons": 16,
+          "carbonLabels": [
+            "16",
+            "15",
+            "14",
+            "13",
+            "12",
+            "11",
+            "10",
+            "9",
+            "8",
+            "7",
+            "6",
+            "5",
+            "4",
+            "3",
+            "2",
+            "1"
+          ]
         }
       ],
       "ec": "3.1.2.14",
@@ -458,5 +578,9 @@
   ],
   "refs": [
     "lehninger-8e-21"
-  ]
+  ],
+  "carbonNumbering": {
+    "en": "Steps 4–10 follow the first round. s1/s2 are the carbonyl and methyl carbons of the starter acetyl, which end up as C15 and C16 of palmitate; m1/m2 are the same carbons of the acetyl that became the first malonyl-CoA (C13 and C14). CO₂ is the bicarbonate carbon that acetyl-CoA carboxylase adds and the synthase removes again at the condensation, so it never enters the fatty acid. In the last step the chain is numbered as palmitate (C1 = carboxyl, C16 = methyl); every later malonyl adds the next two carbons, the last one giving C1 and C2.",
+    "es": "Los pasos 4–10 siguen la primera vuelta. s1/s2 son el carbonilo y el metilo del acetilo iniciador, que terminan como C15 y C16 del palmitato; m1/m2 son los mismos carbonos del acetilo que se convirtió en el primer malonil-CoA (C13 y C14). CO₂ es el carbono del bicarbonato que añade la acetil-CoA carboxilasa y que la sintasa vuelve a quitar en la condensación, por lo que nunca entra al ácido graso. En el último paso la cadena se numera como palmitato (C1 = carboxilo, C16 = metilo); cada malonil posterior añade los dos carbonos siguientes, y el último aporta C1 y C2."
+  }
 }
