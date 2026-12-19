@@ -33,7 +33,13 @@
           "name": "D-β-Hydroxybutyrate",
           "smiles": "CC(O)CC(=O)O",
           "carbons": 4,
-          "name_es": "D-β-Hidroxibutirato"
+          "name_es": "D-β-Hidroxibutirato",
+          "carbonLabels": [
+            "B4",
+            "B3",
+            "B2",
+            "B1"
+          ]
         }
       ],
       "products": [
@@ -41,7 +47,13 @@
           "name": "Acetoacetate",
           "smiles": "CC(=O)CC(=O)O",
           "carbons": 4,
-          "name_es": "Acetoacetato"
+          "name_es": "Acetoacetato",
+          "carbonLabels": [
+            "B4",
+            "B3",
+            "B2",
+            "B1"
+          ]
         }
       ],
       "name_es": "Reacción de la D-β-hidroxibutirato deshidrogenasa",
@@ -63,14 +75,26 @@
           "name": "Acetoacetate",
           "smiles": "CC(=O)CC(=O)O",
           "carbons": 4,
-          "name_es": "Acetoacetato"
+          "name_es": "Acetoacetato",
+          "carbonLabels": [
+            "B4",
+            "B3",
+            "B2",
+            "B1"
+          ]
         },
         {
           "name": "Succinyl-CoA",
           "smiles": "OC(=O)CCC(=O)S*",
           "groupLabel": "CoA",
           "carbons": 4,
-          "name_es": "Succinil-CoA"
+          "name_es": "Succinil-CoA",
+          "carbonLabels": [
+            "S1",
+            "S2",
+            "S3",
+            "S4"
+          ]
         }
       ],
       "products": [
@@ -80,13 +104,25 @@
           "groupLabel": "CoA",
           "carbons": 4,
           "approximateCarbons": true,
-          "name_es": "Acetoacetil-CoA"
+          "name_es": "Acetoacetil-CoA",
+          "carbonLabels": [
+            "B4",
+            "B3",
+            "B2",
+            "B1"
+          ]
         },
         {
           "name": "Succinate",
           "smiles": "OC(=O)CCC(=O)O",
           "carbons": 4,
-          "name_es": "Succinato"
+          "name_es": "Succinato",
+          "carbonLabels": [
+            "S1",
+            "S2",
+            "S3",
+            "S4"
+          ]
         }
       ],
       "name_es": "Reacción de la succinil-CoA:3-cetoácido CoA transferasa",
@@ -116,7 +152,13 @@
           "groupLabel": "CoA",
           "carbons": 4,
           "approximateCarbons": true,
-          "name_es": "Acetoacetil-CoA"
+          "name_es": "Acetoacetil-CoA",
+          "carbonLabels": [
+            "B4",
+            "B3",
+            "B2",
+            "B1"
+          ]
         }
       ],
       "products": [
@@ -127,7 +169,11 @@
           "carbons": 2,
           "approximateCarbons": true,
           "multiplier": 2,
-          "name_es": "Acetil-CoA"
+          "name_es": "Acetil-CoA",
+          "carbonLabels": [
+            "B4/B2",
+            "B3/B1"
+          ]
         }
       ],
       "name_es": "Reacción de la tiolasa",
@@ -162,5 +208,9 @@
   "subtitle_es": "Cuerpos Cetónicos → Acetil-CoA",
   "refs": [
     "lehninger-8e-17"
-  ]
+  ],
+  "carbonNumbering": {
+    "en": "B1–B4 number the ketone body (B1 = carboxyl or thioester carbon, B2 = the CH₂ in the middle, B3 = the carbonyl or hydroxyl carbon, B4 = the methyl). Oxidation and CoA transfer leave the carbon skeleton untouched; the thiolase then cuts between B2 and B3, so one acetyl-CoA carries B3 and B4 (the methyl end) and the other B1 and B2. They are chemically identical, which is why each acetyl-CoA carbon is shown as a pair (B4/B2 = methyl, B3/B1 = carbonyl). S1–S4 number succinyl-CoA (S1 = carboxyl, S4 = thioester carbon); succinate is symmetric, so which end was the thioester is not distinguishable.",
+    "es": "B1–B4 numeran el cuerpo cetónico (B1 = carboxilo o carbono del tioéster, B2 = el CH₂ central, B3 = el carbono carbonilo o hidroxilo, B4 = el metilo). La oxidación y la transferencia de CoA no tocan el esqueleto carbonado; luego la tiolasa corta entre B2 y B3, de modo que un acetil-CoA lleva B3 y B4 (el extremo del metilo) y el otro B1 y B2. Son químicamente idénticos, por eso cada carbono del acetil-CoA se muestra como pareja (B4/B2 = metilo, B3/B1 = carbonilo). S1–S4 numeran el succinil-CoA (S1 = carboxilo, S4 = carbono del tioéster); el succinato es simétrico, así que no se distingue qué extremo era el tioéster."
+  }
 }
