@@ -206,6 +206,21 @@ Besides the reaction itself, a step can carry: `ec` (string or array), `compartm
 
 **ΔG°′ values** are textbook figures (mainly Lehninger, 8th ed.) and were entered only where the value is well established; steps without a trusted value simply omit the field rather than show a guess. They were **not** cross-checked against eQuilibrator or another database. ΔG in the cell is given only for the erythrocyte steps where the literature reports it (hexokinase, PFK-1, pyruvate kinase). Treat the numbers as a teaching aid and verify before citing them.
 
+## Open in EnlaceCraft
+
+Every reaction step has an "Open in EnlaceCraft" link that opens the structures
+drawn in that step, as a one-step reaction, in the
+[EnlaceCraft](https://github.com/MycoPixel/enlacecraft) editor. It is a plain
+link to `https://enlacecraft.vercel.app/#reaction=<token>`: the token (URL-safe
+base64 JSON, in the URL fragment, so nothing goes to a server) carries only each
+structure's SMILES, its multiplier as a coefficient and the CoA/ACP text of a
+`*` atom. Carbon numbering, enzyme, cofactor badges and energetics are not sent.
+Set `VITE_ENLACECRAFT_URL` at build time to point at another deployment. The
+link is built in `src/lib/enlacecraft.ts`, and `npm run validate:data` fails if a
+step has a molecule EnlaceCraft would refuse (format in EnlaceCraft's README,
+"Opening a reaction from a link"). Needs an EnlaceCraft build that includes that
+feature.
+
 ## Carbon numbering
 
 The **Carbon numbering** button (off by default, shown only on pathways that have the data) draws a tracing number next to each carbon. A molecule can carry `carbonLabels`, one string per carbon atom in the order the carbons appear in its SMILES, and the pathway carries a `carbonNumbering` legend (en/es) saying what the numbers mean. Glycolysis is fully labelled with the position of each carbon in the original glucose, so aldolase shows that DHAP is C1–C3 and G3P is C4–C6, and a label such as `3/4` on a ×2 molecule means one carbon from each triose half (glucose C3 in one, C4 in the other). The Python checker verifies that each label array matches the carbon count and that carbons are conserved across every fully labelled step; the other pathways can be added the same way.

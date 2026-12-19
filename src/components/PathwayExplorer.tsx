@@ -1,5 +1,5 @@
 import { AnimatePresence, motion } from "framer-motion";
-import { ChevronRight, ChevronLeft, Eye, EyeOff, CheckCircle2, XCircle, Plus, Zap, Hash } from "lucide-react";
+import { ChevronRight, ChevronLeft, Eye, EyeOff, CheckCircle2, XCircle, Plus, Zap, Hash, ExternalLink } from "lucide-react";
 import { lazy, Suspense, useMemo } from "react";
 import type { Pathway, PathwayStep } from "../types/pathway";
 import { useAppStore } from "../store/useAppStore";
@@ -15,6 +15,7 @@ import RegulationChips from "./RegulationChips";
 import AllostericChips from "./AllostericChips";
 import ExtraQuiz from "./ExtraQuiz";
 import { buildExtraQuestions } from "../lib/quiz";
+import { enlaceCraftUrl } from "../lib/enlacecraft";
 import StepMeta from "./StepMeta";
 import StepNotes from "./StepNotes";
 import { REGULATION_FACTS } from "../data/regulation";
@@ -121,6 +122,9 @@ export default function PathwayExplorer({ pathway, isDark }: { pathway: Pathway;
     if (!step) return [];
     return ALLOSTERIC_FACTS.filter((f) => f.pathwayId === pathway.id && f.stepIds?.includes(step.id));
   }, [pathway.id, step]);
+
+  // Link that opens this step's structures in EnlaceCraft (null for special/overview cards).
+  const enlaceCraftHref = useMemo(() => (step ? enlaceCraftUrl(step) : null), [step]);
 
   // The "Carbon numbering" button only appears for pathways whose data carries carbonLabels.
   const hasCarbonLabels = useMemo(
@@ -542,6 +546,18 @@ export default function PathwayExplorer({ pathway, isDark }: { pathway: Pathway;
                 )}
 
                 {(!quizMode || revealed) && <StepNotes step={step} pathway={pathway} lang={lang} />}
+
+                {(!quizMode || revealed) && enlaceCraftHref && (
+                  <a
+                    href={enlaceCraftHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 mt-3 px-3 py-1.5 rounded-full text-sm bg-parchment-alt dark:bg-chalkboard-alt text-parchment-soft dark:text-chalkboard-soft hover:text-parchment-ink dark:hover:text-chalkboard-ink transition"
+                  >
+                    <ExternalLink size={14} />
+                    {t(lang, "openInEnlaceCraft")}
+                  </a>
+                )}
 
                 {!pathway.hideEnergyTracker && (
                   <div className="flex gap-4 mt-4 pt-4 border-t border-parchment-border dark:border-chalkboard-border">
