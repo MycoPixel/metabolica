@@ -33,13 +33,25 @@
           "name": "Alanine",
           "smiles": "CC(N)C(=O)O",
           "carbons": 3,
-          "name_es": "Alanina"
+          "name_es": "Alanina",
+          "carbonLabels": [
+            "A3",
+            "A2",
+            "A1"
+          ]
         },
         {
           "name": "α-Ketoglutarate",
           "smiles": "OC(=O)CCC(=O)C(=O)O",
           "carbons": 5,
-          "name_es": "α-Cetoglutarato"
+          "name_es": "α-Cetoglutarato",
+          "carbonLabels": [
+            "K5",
+            "K4",
+            "K3",
+            "K2",
+            "K1"
+          ]
         }
       ],
       "products": [
@@ -47,13 +59,25 @@
           "name": "Pyruvate",
           "smiles": "CC(=O)C(=O)O",
           "carbons": 3,
-          "name_es": "Piruvato"
+          "name_es": "Piruvato",
+          "carbonLabels": [
+            "A3",
+            "A2",
+            "A1"
+          ]
         },
         {
           "name": "Glutamate",
           "smiles": "NC(CCC(=O)O)C(=O)O",
           "carbons": 5,
-          "name_es": "Glutamato"
+          "name_es": "Glutamato",
+          "carbonLabels": [
+            "K2",
+            "K3",
+            "K4",
+            "K5",
+            "K1"
+          ]
         }
       ],
       "name_es": "Reacción de la alanina transaminasa",
@@ -88,13 +112,26 @@
           "name": "Aspartate",
           "smiles": "NC(CC(=O)O)C(=O)O",
           "carbons": 4,
-          "name_es": "Aspartato"
+          "name_es": "Aspartato",
+          "carbonLabels": [
+            "D2",
+            "D3",
+            "D4",
+            "D1"
+          ]
         },
         {
           "name": "α-Ketoglutarate",
           "smiles": "OC(=O)CCC(=O)C(=O)O",
           "carbons": 5,
-          "name_es": "α-Cetoglutarato"
+          "name_es": "α-Cetoglutarato",
+          "carbonLabels": [
+            "K5",
+            "K4",
+            "K3",
+            "K2",
+            "K1"
+          ]
         }
       ],
       "products": [
@@ -102,13 +139,26 @@
           "name": "Oxaloacetate",
           "smiles": "OC(=O)CC(=O)C(=O)O",
           "carbons": 4,
-          "name_es": "Oxalacetato"
+          "name_es": "Oxalacetato",
+          "carbonLabels": [
+            "D4",
+            "D3",
+            "D2",
+            "D1"
+          ]
         },
         {
           "name": "Glutamate",
           "smiles": "NC(CCC(=O)O)C(=O)O",
           "carbons": 5,
-          "name_es": "Glutamato"
+          "name_es": "Glutamato",
+          "carbonLabels": [
+            "K2",
+            "K3",
+            "K4",
+            "K5",
+            "K1"
+          ]
         }
       ],
       "name_es": "Reacción de la aspartato transaminasa",
@@ -143,7 +193,14 @@
           "name": "Glutamate",
           "smiles": "NC(CCC(=O)O)C(=O)O",
           "carbons": 5,
-          "name_es": "Glutamato"
+          "name_es": "Glutamato",
+          "carbonLabels": [
+            "K2",
+            "K3",
+            "K4",
+            "K5",
+            "K1"
+          ]
         }
       ],
       "products": [
@@ -151,7 +208,14 @@
           "name": "α-Ketoglutarate",
           "smiles": "OC(=O)CCC(=O)C(=O)O",
           "carbons": 5,
-          "name_es": "α-Cetoglutarato"
+          "name_es": "α-Cetoglutarato",
+          "carbonLabels": [
+            "K5",
+            "K4",
+            "K3",
+            "K2",
+            "K1"
+          ]
         },
         {
           "name": "Ammonium (NH₄⁺)",
@@ -187,7 +251,14 @@
           "name": "Glutamate",
           "smiles": "NC(CCC(=O)O)C(=O)O",
           "carbons": 5,
-          "name_es": "Glutamato"
+          "name_es": "Glutamato",
+          "carbonLabels": [
+            "K2",
+            "K3",
+            "K4",
+            "K5",
+            "K1"
+          ]
         },
         {
           "name": "Ammonium (NH₄⁺)",
@@ -201,7 +272,14 @@
           "name": "Glutamine",
           "smiles": "NC(=O)CCC(N)C(=O)O",
           "carbons": 5,
-          "name_es": "Glutamina"
+          "name_es": "Glutamina",
+          "carbonLabels": [
+            "K5",
+            "K4",
+            "K3",
+            "K2",
+            "K1"
+          ]
         }
       ],
       "ec": "6.3.1.2",
@@ -225,7 +303,14 @@
           "name": "Glutamine",
           "smiles": "NC(=O)CCC(N)C(=O)O",
           "carbons": 5,
-          "name_es": "Glutamina"
+          "name_es": "Glutamina",
+          "carbonLabels": [
+            "K5",
+            "K4",
+            "K3",
+            "K2",
+            "K1"
+          ]
         }
       ],
       "products": [
@@ -233,7 +318,14 @@
           "name": "Glutamate",
           "smiles": "NC(CCC(=O)O)C(=O)O",
           "carbons": 5,
-          "name_es": "Glutamato"
+          "name_es": "Glutamato",
+          "carbonLabels": [
+            "K2",
+            "K3",
+            "K4",
+            "K5",
+            "K1"
+          ]
         },
         {
           "name": "Ammonium (NH₄⁺)",
@@ -297,5 +389,9 @@
   "subtitle_es": "Aminoácidos → Intermediarios del ciclo de Krebs",
   "refs": [
     "lehninger-8e-18"
-  ]
+  ],
+  "carbonNumbering": {
+    "en": "A1–A3 number alanine and pyruvate (A1 = carboxyl, A3 = methyl). K1–K5 number α-ketoglutarate (K1 = carboxyl next to the ketone, K2 = the ketone carbon, K5 = the distal carboxyl); transamination, amination and amidation move nitrogen, not carbon, so glutamate and glutamine keep the K numbers (K2 becomes the α-carbon, K5 the γ-carboxyl or amide carbon). D1–D4 number aspartate and oxaloacetate (D1 = α-carboxyl, D2 = α-carbon, D4 = β-carboxyl). Nothing is lost or gained: only the amino group changes partners.",
+    "es": "A1–A3 numeran alanina y piruvato (A1 = carboxilo, A3 = metilo). K1–K5 numeran el α-cetoglutarato (K1 = carboxilo junto a la cetona, K2 = el carbono cetónico, K5 = el carboxilo distal); la transaminación, la aminación y la amidación mueven nitrógeno, no carbono, así que glutamato y glutamina conservan los números K (K2 pasa a ser el carbono α, K5 el carboxilo γ o el carbono de la amida). D1–D4 numeran aspartato y oxaloacetato (D1 = α-carboxilo, D2 = carbono α, D4 = β-carboxilo). No se pierde ni se gana ningún carbono: solo cambia de pareja el grupo amino."
+  }
 }

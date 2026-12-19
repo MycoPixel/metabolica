@@ -48,7 +48,7 @@ interface LayoutVertex {
 
 // Where each carbon label goes: pushed away from the atom's bonded neighbours (where a hydrogen
 // would be), so it stays clear of the bonds. Returns one entry per carbon in SMILES order.
-function carbonLabelPositions(vertices: LayoutVertex[], labels: string[]) {
+function carbonLabelPositions(vertices: LayoutVertex[], labels: string[], scale = 1) {
   const carbons = vertices.filter((v) => v.value.element === "C").sort((a, b) => a.id - b.id);
   return carbons.slice(0, labels.length).map((v, i) => {
     let dx = 0;
@@ -61,7 +61,7 @@ function carbonLabelPositions(vertices: LayoutVertex[], labels: string[]) {
       }
     }
     const len = Math.hypot(dx, dy) || 1;
-    return { x: v.position.x + (dx / len) * 13, y: v.position.y + (dy / len) * 13, text: labels[i] };
+    return { x: v.position.x + (dx / len) * 13 * scale, y: v.position.y + (dy / len) * 13 * scale, text: labels[i] };
   }).filter((l) => l.text !== "");
 }
 
@@ -116,18 +116,22 @@ export default function MoleculeStructure({ smiles, size = 176, isDark, groupLab
           if (carbonLabels?.length) {
             const theme = isDark ? "dark" : "light";
             const vertices = svgDrawer.preprocessor.graph.vertices as LayoutVertex[];
-            for (const l of carbonLabelPositions(vertices, carbonLabels)) {
+            // Big molecules (triacylglycerol) are shrunk to fit the card, which would make
+            // the labels unreadable: grow them with the drawing, up to a limit.
+            const vb = svg.getAttribute("viewBox")?.split(" ").map(Number);
+            const scale = vb && vb.length === 4 ? Math.min(2.6, Math.max(1, Math.max(vb[2], vb[3]) / size)) : 1;
+            for (const l of carbonLabelPositions(vertices, carbonLabels, scale)) {
               const t = document.createElementNS("http://www.w3.org/2000/svg", "text");
               t.setAttribute("x", String(l.x));
               t.setAttribute("y", String(l.y));
               t.setAttribute("text-anchor", "middle");
               t.setAttribute("dominant-baseline", "central");
-              t.setAttribute("font-size", "10");
+              t.setAttribute("font-size", String(10 * scale));
               t.setAttribute("font-weight", "700");
               t.setAttribute("font-family", "ui-monospace, monospace");
               t.setAttribute("fill", LABEL_COLOR[theme]);
               t.setAttribute("stroke", LABEL_HALO[theme]);
-              t.setAttribute("stroke-width", "3");
+              t.setAttribute("stroke-width", String(3 * scale));
               t.setAttribute("paint-order", "stroke");
               t.textContent = l.text;
               svg.appendChild(t);

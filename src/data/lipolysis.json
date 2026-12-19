@@ -38,7 +38,60 @@
           "name": "Triacylglycerol",
           "name_es": "Triacilglicerol",
           "smiles": "CCCCCCCCCCCCCCCC(=O)OCC(OC(=O)CCCCCCCCCCCCCCC)COC(=O)CCCCCCCCCCCCCCC",
-          "carbons": 51
+          "carbons": 51,
+          "carbonLabels": [
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "a",
+            "G1",
+            "G2",
+            "b",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "G3",
+            "c",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ]
         }
       ],
       "products": [
@@ -46,13 +99,68 @@
           "name": "Diacylglycerol",
           "name_es": "Diacilglicerol",
           "smiles": "CCCCCCCCCCCCCCCC(=O)OCC(O)COC(=O)CCCCCCCCCCCCCCC",
-          "carbons": 35
+          "carbons": 35,
+          "carbonLabels": [
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "a",
+            "G1",
+            "G2",
+            "G3",
+            "c",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ]
         },
         {
           "name": "Palmitate",
           "name_es": "Palmitato",
           "smiles": "CCCCCCCCCCCCCCCC(=O)O",
-          "carbons": 16
+          "carbons": 16,
+          "carbonLabels": [
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "b"
+          ]
         }
       ],
       "ec": "3.1.1.3",
@@ -81,7 +189,44 @@
           "name": "Diacylglycerol",
           "name_es": "Diacilglicerol",
           "smiles": "CCCCCCCCCCCCCCCC(=O)OCC(O)COC(=O)CCCCCCCCCCCCCCC",
-          "carbons": 35
+          "carbons": 35,
+          "carbonLabels": [
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "a",
+            "G1",
+            "G2",
+            "G3",
+            "c",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ]
         }
       ],
       "products": [
@@ -89,13 +234,52 @@
           "name": "Monoacylglycerol",
           "name_es": "Monoacilglicerol",
           "smiles": "CCCCCCCCCCCCCCCC(=O)OCC(O)CO",
-          "carbons": 19
+          "carbons": 19,
+          "carbonLabels": [
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "a",
+            "G1",
+            "G2",
+            "G3"
+          ]
         },
         {
           "name": "Palmitate",
           "name_es": "Palmitato",
           "smiles": "CCCCCCCCCCCCCCCC(=O)O",
-          "carbons": 16
+          "carbons": 16,
+          "carbonLabels": [
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "c"
+          ]
         }
       ],
       "ec": "3.1.1.79",
@@ -117,7 +301,28 @@
           "name": "Monoacylglycerol",
           "name_es": "Monoacilglicerol",
           "smiles": "CCCCCCCCCCCCCCCC(=O)OCC(O)CO",
-          "carbons": 19
+          "carbons": 19,
+          "carbonLabels": [
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "a",
+            "G1",
+            "G2",
+            "G3"
+          ]
         }
       ],
       "products": [
@@ -125,13 +330,36 @@
           "name": "Glycerol",
           "name_es": "Glicerol",
           "smiles": "OCC(O)CO",
-          "carbons": 3
+          "carbons": 3,
+          "carbonLabels": [
+            "G1",
+            "G2",
+            "G3"
+          ]
         },
         {
           "name": "Palmitate",
           "name_es": "Palmitato",
           "smiles": "CCCCCCCCCCCCCCCC(=O)O",
-          "carbons": 16
+          "carbons": 16,
+          "carbonLabels": [
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "a"
+          ]
         }
       ],
       "ec": "3.1.1.23",
@@ -155,5 +383,9 @@
   "refs": [
     "lehninger-8e-17",
     "lehninger-8e-23"
-  ]
+  ],
+  "carbonNumbering": {
+    "en": "G1–G3 are the glycerol carbons (G1 and G3 the CH₂ ends, G2 the central CH). a, b and c mark the carbonyl carbon of the fatty acid esterified at G1, G2 and G3; the other chain carbons are not numbered. As drawn here, ATGL cleaves the ester at G2 (b), HSL then removes the one at G3 (c) and MGL releases the last one (a). Glycerol keeps its three carbons (G1–G3) and goes to the liver, while each fatty acid leaves with its own carbonyl carbon. The drawings carry no stereochemistry, so sn-1/sn-3 are not distinguished.",
+    "es": "G1–G3 son los carbonos del glicerol (G1 y G3 los extremos CH₂, G2 el CH central). a, b y c marcan el carbono carbonilo del ácido graso esterificado en G1, G2 y G3; el resto de la cadena no se numera. Tal como se dibuja aquí, la ATGL corta el éster en G2 (b), la HSL retira luego el de G3 (c) y la MGL libera el último (a). El glicerol conserva sus tres carbonos (G1–G3) y va al hígado, mientras que cada ácido graso sale con su propio carbono carbonilo. Los dibujos no llevan estereoquímica, por lo que no se distingue sn-1 de sn-3."
+  }
 }
