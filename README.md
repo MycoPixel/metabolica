@@ -43,6 +43,11 @@ Adding another pathway is a data-only change — see [Adding a new pathway](#add
 - **Whole-pathway overview screens** — a one-page, at-a-glance table for each pathway (phases, irreversible/regulated steps, net yield) shown before the step-by-step walkthrough
 - **Hormonal regulation screen** — a cross-pathway view of which hormones switch which pathways on/off, toggleable between "by physiological state", "by hormone" and "metabolic" (energy charge, feedback metabolites, kinases such as AMPK and PDK) — see below
 - **Cross-pathway search** — a search bar on the home screen matches enzyme and molecule names across every pathway, in either English or Spanish regardless of the app's current display language, and jumps straight to the matching step
+- **Spaced review** (`#/review`) — a Leitner ladder over every reaction step: each session mixes due steps with new ones and asks "which enzyme catalyses this reaction?" followed by the step's other questions. A step moves up a box when every question on it is answered correctly (back after 1, 3, 7 and 21 days) and returns to the start on a wrong answer. Progress is kept in this browser's `localStorage` only (key `metabolica-progress-v1`); the home screen shows the number due and a mastered bar per pathway
+- **Pathway map** (`#/map`) — how the pathways feed each other (G6P, pyruvate, acetyl-CoA, oxaloacetate, NADPH, the Krebs bicycle…); select a pathway to list what it receives and hands on. Layout and links are data in `src/data/shared/connections.json`, checked by `validate:data`
+- **Printable study sheet** — "Print study sheet" in a pathway lays out every reaction with its structures, enzyme, EC, compartment, ΔG°′, regulation and clinical note on white, then opens the print dialog (print to PDF for a handout)
+- **Sources and data notes** (`#/sources`) — references by pathway, plain statements of what has and has not been checked, and the version, build date and commit
+- **Presentation mode, keyboard shortcuts and deep links** — ←/→ steps, Q quiz, C carbon numbering, P presentation, Esc exits; every screen and step has a shareable `#/…` URL
 - **Light/dark theme** — system-preference detection with localStorage persistence
 - **English/Spanish i18n** — auto-detected from the browser, toggleable, persisted
 
@@ -193,6 +198,11 @@ The whole point of the data-driven architecture: adding a new pathway takes a fe
 It also checks the new metadata (EC format, `compartment` values, cofactor and `refs` ids, `transport` steps), that every overview table lists exactly the reaction numbers the pathway has, and that `allosteric.ts` and `quizExtra.ts` point at real reaction steps and have Spanish text.
 
 What it does **not** check is the biochemistry beyond atom balance: correct cofactor, thermodynamics values, enzyme names. Those still need review by someone who knows the pathway.
+
+## Tests
+
+- `npm run test` — unit tests (Vitest): routes, spaced-repetition logic, quiz generation (exactly one correct option, no duplicate labels, no second name for the same enzyme as a wrong answer, in both languages), and the EnlaceCraft links.
+- `npm run test:e2e` — Playwright smoke tests against the production build (`npm run build` first): every step of every pathway opens through its deep link with all its structures drawn and no console errors, plus language switch, shortcuts, review session, map, study sheet and sources. First time: `npx playwright install chromium`; set `CHROMIUM_PATH` to use an already installed browser. CI runs both.
 
 ## Atom balance
 

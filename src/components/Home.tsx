@@ -18,6 +18,7 @@ export default function Home() {
   const openRegulation = useAppStore((s) => s.openRegulation);
   const openReview = useAppStore((s) => s.openReview);
   const openMap = useAppStore((s) => s.openMap);
+  const openSources = useAppStore((s) => s.openSources);
   const lang = useAppStore((s) => s.lang);
   const records = useProgressStore((s) => s.records);
   const [query, setQuery] = useState("");
@@ -67,6 +68,12 @@ export default function Home() {
               <PathwayCard key={p.id} pathway={p} onOpen={() => openPathway(p.id)} lang={lang} stats={review.byPathway.get(p.id)} />
             ))}
           </div>
+
+          <p className="mt-8 text-xs text-parchment-soft dark:text-chalkboard-soft">
+            <button onClick={openSources} className="underline">
+              {t(lang, "sourcesLink")}
+            </button>
+          </p>
         </>
       )}
     </div>

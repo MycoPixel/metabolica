@@ -9,3 +9,7 @@ vite.config.d.ts
 
 __pycache__/
 *.pyc
+
+# Playwright
+playwright-report/
+test-results/

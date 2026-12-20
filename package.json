@@ -12,7 +12,8 @@
     "validate:balance": "python3 scripts/check-balance.py",
     "test:balance": "python3 -m unittest scripts/test_check_balance.py",
     "test": "vitest run",
-    "check": "npm run validate:data && npm run validate:balance && npm run test:balance && npm run test && npm run lint && npm run build"
+    "check": "npm run validate:data && npm run validate:balance && npm run test:balance && npm run test && npm run lint && npm run build",
+    "test:e2e": "playwright test"
   },
   "dependencies": {
     "framer-motion": "^11.2.10",
@@ -23,6 +24,8 @@
     "zustand": "^4.5.2"
   },
   "devDependencies": {
+    "@playwright/test": "^1.49.1",
+    "@types/node": "^20.19.43",
     "@types/react": "^18.3.3",
     "@types/react-dom": "^18.3.0",
     "@typescript-eslint/eslint-plugin": "^7.13.0",

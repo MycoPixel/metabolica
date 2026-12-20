@@ -11,6 +11,8 @@ interface Props {
   carbonLabels?: string[];
   /** Text alternative for screen readers, e.g. "Structure of pyruvate". */
   ariaLabel?: string;
+  /** Always draw as SVG (vector, and finished synchronously): used by the printable study sheet. */
+  forceSvg?: boolean;
 }
 
 // Atom colors tuned to match the parchment / chalkboard palettes so
@@ -67,14 +69,14 @@ function carbonLabelPositions(vertices: LayoutVertex[], labels: string[], scale 
   }).filter((l) => l.text !== "");
 }
 
-export default function MoleculeStructure({ smiles, size = 176, isDark, groupLabel, carbonLabels, ariaLabel }: Props) {
+export default function MoleculeStructure({ smiles, size = 176, isDark, groupLabel, carbonLabels, ariaLabel, forceSvg }: Props) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const svgRef = useRef<SVGSVGElement>(null);
   const [failed, setFailed] = useState(false);
   const isLoneAtom = LONE_ATOM_PATTERN.test(smiles.trim());
   // Carbon numbering is drawn onto the SVG output (smiles-drawer's "canvas" drawer is just this SVG
   // rasterised, so there is no layout left to place labels on once it has finished).
-  const useSvg = !!groupLabel || isLoneAtom || !!carbonLabels?.length;
+  const useSvg = !!forceSvg || !!groupLabel || isLoneAtom || !!carbonLabels?.length;
 
   // Molecules with a groupLabel (e.g. Acetyl-CoA's "*" standing in for CoA)
   // render through the SVG drawer so we can relabel the wildcard glyph with
@@ -114,6 +116,7 @@ export default function MoleculeStructure({ smiles, size = 176, isDark, groupLab
       (tree: unknown) => {
         try {
           svgDrawer.draw(tree, svg, isDark ? "dark" : "light", null, false);
+          svg.setAttribute("data-drawn", "true");
 
           if (carbonLabels?.length) {
             const theme = isDark ? "dark" : "light";

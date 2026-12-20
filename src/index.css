@@ -36,3 +36,29 @@ html.present {
     transition-duration: 0.001ms !important;
   }
 }
+
+/* Printable study sheet: while printing, only the sheet is shown, on white, in black. */
+.study-sheet {
+  display: none;
+}
+@media print {
+  @page {
+    margin: 12mm;
+  }
+  .app-shell > :not(.study-sheet) {
+    display: none !important;
+  }
+  .study-sheet {
+    display: block;
+    color: #111;
+    background: #fff;
+    font-size: 10pt;
+  }
+  .study-sheet .sheet-step {
+    break-inside: avoid;
+  }
+  html,
+  body {
+    background: #fff !important;
+  }
+}

@@ -13,6 +13,8 @@ const PathwayExplorer = lazy(() => import("./components/PathwayExplorer"));
 const RegulationScreen = lazy(() => import("./components/RegulationScreen"));
 const ReviewScreen = lazy(() => import("./components/ReviewScreen"));
 const MapScreen = lazy(() => import("./components/MapScreen"));
+const SourcesScreen = lazy(() => import("./components/SourcesScreen"));
+const StudySheet = lazy(() => import("./components/StudySheet"));
 
 function AppLoadingFallback() {
   return <div className="px-4 py-10 text-sm text-parchment-soft dark:text-chalkboard-soft">Loading pathway…</div>;
@@ -26,6 +28,7 @@ export default function App() {
   const activePathway = activePathwayId ? getPathway(activePathwayId) : undefined;
   const lang = useAppStore((s) => s.lang);
   const presentMode = useAppStore((s) => s.presentMode);
+  const printing = useAppStore((s) => s.printing);
 
   useHashRoute();
   useShortcuts(screen === "pathway" && !!activePathway, (activePathway?.steps?.length ?? 1) - 1);
@@ -39,7 +42,7 @@ export default function App() {
   }, [presentMode, screen]);
 
   return (
-    <div className="min-h-screen w-full font-sans bg-parchment-bg text-parchment-ink dark:bg-chalkboard-bg dark:text-chalkboard-ink transition-colors duration-300">
+    <div className="app-shell min-h-screen w-full font-sans bg-parchment-bg text-parchment-ink dark:bg-chalkboard-bg dark:text-chalkboard-ink transition-colors duration-300">
       <a
         href="#main"
         onClick={(e) => {
@@ -68,6 +71,11 @@ export default function App() {
           <ReviewScreen />
         </Suspense>
       )}
+      {screen === "sources" && (
+        <Suspense fallback={<AppLoadingFallback />}>
+          <SourcesScreen />
+        </Suspense>
+      )}
       {screen === "map" && (
         <Suspense fallback={<AppLoadingFallback />}>
           <MapScreen />
@@ -75,6 +83,11 @@ export default function App() {
       )}
       </main>
       <PwaToast />
+      {printing && screen === "pathway" && activePathway && (
+        <Suspense fallback={null}>
+          <StudySheet pathway={activePathway} lang={lang} />
+        </Suspense>
+      )}
     </div>
   );
 }

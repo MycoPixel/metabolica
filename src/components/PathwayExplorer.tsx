@@ -1,5 +1,5 @@
 import { AnimatePresence, motion } from "framer-motion";
-import { ChevronRight, ChevronLeft, Eye, EyeOff, CheckCircle2, XCircle, Plus, Zap, Hash, ExternalLink, Link2, Copy, Maximize2, Map as MapIcon } from "lucide-react";
+import { ChevronRight, ChevronLeft, Eye, EyeOff, CheckCircle2, XCircle, Plus, Zap, Hash, ExternalLink, Link2, Copy, Maximize2, Map as MapIcon, Printer } from "lucide-react";
 import { lazy, Suspense, useEffect, useMemo } from "react";
 import type { Pathway, PathwayStep } from "../types/pathway";
 import { useAppStore } from "../store/useAppStore";
@@ -90,6 +90,8 @@ export default function PathwayExplorer({ pathway, isDark }: { pathway: Pathway;
   const togglePresentMode = useAppStore((s) => s.togglePresentMode);
   const submitGuess = useAppStore((s) => s.submitGuess);
   const openMap = useAppStore((s) => s.openMap);
+  const printing = useAppStore((s) => s.printing);
+  const setPrinting = useAppStore((s) => s.setPrinting);
   const recordAnswer = useProgressStore((s) => s.answer);
   const endSitting = useProgressStore((s) => s.endSitting);
   const lang = useAppStore((s) => s.lang);
@@ -301,6 +303,14 @@ export default function PathwayExplorer({ pathway, isDark }: { pathway: Pathway;
           >
             <Maximize2 size={14} />
             {t(lang, "presentMode")}
+          </button>
+          <button
+            onClick={() => setPrinting(true)}
+            disabled={printing}
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-full transition text-sm bg-parchment-alt dark:bg-chalkboard-alt text-parchment-soft dark:text-chalkboard-soft"
+          >
+            <Printer size={14} />
+            {printing ? t(lang, "sheetPreparing") : t(lang, "sheetPrint")}
           </button>
           <button
             onClick={() => openMap(pathway.id)}

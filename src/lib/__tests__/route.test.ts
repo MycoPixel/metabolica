@@ -5,7 +5,7 @@ const known = (id: string) => (id === "glycolysis" ? [1, 2, 3, 10] : id === "tca
 
 describe("route", () => {
   it("round-trips every kind of route", () => {
-    for (const hash of ["#/", "#/regulation", "#/review", "#/map", "#/glycolysis", "#/glycolysis/10"]) {
+    for (const hash of ["#/", "#/regulation", "#/review", "#/map", "#/sources", "#/glycolysis", "#/glycolysis/10"]) {
       expect(formatRoute(parseRoute(hash, known))).toBe(hash);
     }
   });

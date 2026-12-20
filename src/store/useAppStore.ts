@@ -1,6 +1,6 @@
 import { create } from "zustand";
 
-export type Screen = "home" | "pathway" | "regulation" | "review" | "map";
+export type Screen = "home" | "pathway" | "regulation" | "review" | "map" | "sources";
 export type Lang = "en" | "es";
 
 const LANG_KEY = "metabolica-lang";
@@ -21,6 +21,9 @@ interface AppState {
   showCarbons: boolean;
   /** Projector mode: larger type and structures, less chrome. Not persisted. */
   presentMode: boolean;
+  /** True while the printable study sheet is mounted and waiting to be printed. */
+  printing: boolean;
+  setPrinting: (on: boolean) => void;
   /** Pathway to highlight on the map screen (the one the student came from). Not persisted. */
   mapHighlight: string | null;
   revealed: boolean;
@@ -32,6 +35,7 @@ interface AppState {
   openRegulation: () => void;
   openReview: () => void;
   openMap: (highlightPathwayId?: string | null) => void;
+  openSources: () => void;
   goHome: () => void;
   goToStep: (index: number) => void;
   nextStep: (max: number) => void;
@@ -52,6 +56,8 @@ export const useAppStore = create<AppState>((set) => ({
   quizMode: false,
   showCarbons: false,
   presentMode: false,
+  printing: false,
+  setPrinting: (on) => set({ printing: on }),
   mapHighlight: null,
   revealed: false,
   guessResult: null,
@@ -80,6 +86,8 @@ export const useAppStore = create<AppState>((set) => ({
       mapHighlight: highlightPathwayId ?? (s.screen === "pathway" ? s.activePathwayId : null),
       activePathwayId: null,
     })),
+
+  openSources: () => set({ screen: "sources", activePathwayId: null }),
 
   goHome: () => set({ screen: "home", activePathwayId: null }),
 

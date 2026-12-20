@@ -5,6 +5,7 @@
 //   #/regulation            cross-pathway regulation
 //   #/review                spaced-repetition review
 //   #/map                   map of how the pathways connect
+//   #/sources               references, data notes and build info
 //   #/<pathway-id>          a pathway, first card
 //   #/<pathway-id>/<n>      a pathway, step with id n
 //
@@ -16,9 +17,10 @@ export type Route =
   | { screen: "regulation" }
   | { screen: "review" }
   | { screen: "map" }
+  | { screen: "sources" }
   | { screen: "pathway"; pathwayId: string; stepId?: number };
 
-const STATIC_SCREENS = ["regulation", "review", "map"] as const;
+const STATIC_SCREENS = ["regulation", "review", "map", "sources"] as const;
 
 export function formatRoute(route: Route): string {
   switch (route.screen) {
@@ -27,6 +29,7 @@ export function formatRoute(route: Route): string {
     case "regulation":
     case "review":
     case "map":
+    case "sources":
       return `#/${route.screen}`;
     case "pathway":
       return route.stepId === undefined ? `#/${route.pathwayId}` : `#/${route.pathwayId}/${route.stepId}`;
