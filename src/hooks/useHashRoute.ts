@@ -7,7 +7,7 @@ const stepIdsOf = (id: string) => getPathway(id)?.steps?.map((s) => s.id) ?? nul
 
 function routeOfState(): Route {
   const { screen, activePathwayId, stepIndex } = useAppStore.getState();
-  if (screen === "regulation") return { screen: "regulation" };
+  if (screen === "regulation" || screen === "review" || screen === "map") return { screen };
   if (screen === "pathway" && activePathwayId) {
     return { screen: "pathway", pathwayId: activePathwayId, stepId: getPathway(activePathwayId)?.steps?.[stepIndex]?.id };
   }
@@ -18,6 +18,8 @@ function applyRoute(route: Route) {
   const s = useAppStore.getState();
   if (route.screen === "home") s.goHome();
   else if (route.screen === "regulation") s.openRegulation();
+  else if (route.screen === "review") s.openReview();
+  else if (route.screen === "map") s.openMap();
   else {
     const steps = getPathway(route.pathwayId)?.steps ?? [];
     const index = route.stepId === undefined ? 0 : Math.max(0, steps.findIndex((x) => x.id === route.stepId));

@@ -3,6 +3,8 @@
 //
 //   #/                      home
 //   #/regulation            cross-pathway regulation
+//   #/review                spaced-repetition review
+//   #/map                   map of how the pathways connect
 //   #/<pathway-id>          a pathway, first card
 //   #/<pathway-id>/<n>      a pathway, step with id n
 //
@@ -12,16 +14,20 @@
 export type Route =
   | { screen: "home" }
   | { screen: "regulation" }
+  | { screen: "review" }
+  | { screen: "map" }
   | { screen: "pathway"; pathwayId: string; stepId?: number };
 
-const STATIC_SCREENS = ["regulation"] as const;
+const STATIC_SCREENS = ["regulation", "review", "map"] as const;
 
 export function formatRoute(route: Route): string {
   switch (route.screen) {
     case "home":
       return "#/";
     case "regulation":
-      return "#/regulation";
+    case "review":
+    case "map":
+      return `#/${route.screen}`;
     case "pathway":
       return route.stepId === undefined ? `#/${route.pathwayId}` : `#/${route.pathwayId}/${route.stepId}`;
   }
@@ -32,7 +38,7 @@ export function parseRoute(hash: string, stepIdsOf: (pathwayId: string) => numbe
   const parts = hash.replace(/^#\/?/, "").split("/").filter(Boolean);
   if (parts.length === 0) return { screen: "home" };
   const [head, tail] = parts;
-  if ((STATIC_SCREENS as readonly string[]).includes(head)) return { screen: head as "regulation" };
+  if ((STATIC_SCREENS as readonly string[]).includes(head)) return { screen: head as (typeof STATIC_SCREENS)[number] };
   const stepIds = stepIdsOf(head);
   if (!stepIds) return { screen: "home" };
   if (tail === undefined) return { screen: "pathway", pathwayId: head };

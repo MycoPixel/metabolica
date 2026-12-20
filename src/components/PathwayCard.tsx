@@ -1,16 +1,19 @@
 import { Droplet, Lock } from "lucide-react";
 import type { Pathway } from "../types/pathway";
 import type { Lang } from "../store/useAppStore";
-import { t } from "../lib/i18n";
+import { t, tf } from "../lib/i18n";
+import type { PathwayStats } from "../lib/progress";
 import { lPathwayName, lPathwaySubtitle } from "../lib/localize";
 
 interface Props {
   pathway: Pathway;
   onOpen: () => void;
   lang: Lang;
+  /** Review progress on this pathway; the bar shows only once something has been quizzed. */
+  stats?: PathwayStats;
 }
 
-export default function PathwayCard({ pathway, onOpen, lang }: Props) {
+export default function PathwayCard({ pathway, onOpen, lang, stats }: Props) {
   const { color, active } = pathway;
 
   return (
@@ -50,6 +53,23 @@ export default function PathwayCard({ pathway, onOpen, lang }: Props) {
       <div className="text-sm mt-1 text-parchment-soft dark:text-chalkboard-soft">
         {lPathwaySubtitle(pathway, lang)}
       </div>
+      {stats && stats.seen > 0 && stats.total > 0 && (
+        <div className="mt-3">
+          <div
+            role="progressbar"
+            aria-valuemin={0}
+            aria-valuemax={stats.total}
+            aria-valuenow={stats.mastered}
+            aria-label={tf(lang, "progressMastered", { n: stats.mastered, total: stats.total })}
+            className="h-1.5 rounded-full overflow-hidden bg-parchment-border dark:bg-chalkboard-border"
+          >
+            <div className="h-full rounded-full" style={{ width: `${(100 * stats.mastered) / stats.total}%`, background: color }} />
+          </div>
+          <div className="mt-1 text-[0.7rem] font-mono text-parchment-soft dark:text-chalkboard-soft">
+            {tf(lang, "progressMastered", { n: stats.mastered, total: stats.total })}
+          </div>
+        </div>
+      )}
     </button>
   );
 }

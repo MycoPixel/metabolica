@@ -1,6 +1,6 @@
 import { create } from "zustand";
 
-export type Screen = "home" | "pathway" | "regulation";
+export type Screen = "home" | "pathway" | "regulation" | "review" | "map";
 export type Lang = "en" | "es";
 
 const LANG_KEY = "metabolica-lang";
@@ -21,6 +21,8 @@ interface AppState {
   showCarbons: boolean;
   /** Projector mode: larger type and structures, less chrome. Not persisted. */
   presentMode: boolean;
+  /** Pathway to highlight on the map screen (the one the student came from). Not persisted. */
+  mapHighlight: string | null;
   revealed: boolean;
   guessResult: "correct" | "wrong" | null;
   lang: Lang;
@@ -28,6 +30,8 @@ interface AppState {
   openPathway: (id: string) => void;
   openPathwayAtStep: (id: string, stepIndex: number) => void;
   openRegulation: () => void;
+  openReview: () => void;
+  openMap: (highlightPathwayId?: string | null) => void;
   goHome: () => void;
   goToStep: (index: number) => void;
   nextStep: (max: number) => void;
@@ -48,6 +52,7 @@ export const useAppStore = create<AppState>((set) => ({
   quizMode: false,
   showCarbons: false,
   presentMode: false,
+  mapHighlight: null,
   revealed: false,
   guessResult: null,
   lang: getInitialLang(),
@@ -66,6 +71,15 @@ export const useAppStore = create<AppState>((set) => ({
     }),
 
   openRegulation: () => set({ screen: "regulation", activePathwayId: null }),
+
+  openReview: () => set({ screen: "review", activePathwayId: null }),
+
+  openMap: (highlightPathwayId = null) =>
+    set((s) => ({
+      screen: "map",
+      mapHighlight: highlightPathwayId ?? (s.screen === "pathway" ? s.activePathwayId : null),
+      activePathwayId: null,
+    })),
 
   goHome: () => set({ screen: "home", activePathwayId: null }),
 

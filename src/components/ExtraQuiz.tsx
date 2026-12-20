@@ -14,10 +14,13 @@ export default function ExtraQuiz({
   questions,
   lang,
   children,
+  onAnswer,
 }: {
   questions: QuizQuestion[];
   lang: Lang;
-  children: ReactNode;
+  children?: ReactNode;
+  /** Called once per question, the first time the student picks an option. */
+  onAnswer?: (questionId: string, correct: boolean) => void;
 }) {
   const [chosen, setChosen] = useState<Record<string, number>>({});
   const [skipped, setSkipped] = useState(false);
@@ -44,7 +47,10 @@ export default function ExtraQuiz({
                     <button
                       key={o.label}
                       disabled={answered}
-                      onClick={() => setChosen((c) => ({ ...c, [q.id]: i }))}
+                      onClick={() => {
+                        setChosen((c) => ({ ...c, [q.id]: i }));
+                        onAnswer?.(q.id, o.correct);
+                      }}
                       className={`text-left text-xs px-3 py-2 rounded-lg border transition-colors ${
                         show
                           ? o.correct

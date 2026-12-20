@@ -1,6 +1,6 @@
 import { AnimatePresence, motion } from "framer-motion";
-import { ChevronRight, ChevronLeft, Eye, EyeOff, CheckCircle2, XCircle, Plus, Zap, Hash, ExternalLink, Link2, Copy, Maximize2 } from "lucide-react";
-import { lazy, Suspense, useMemo } from "react";
+import { ChevronRight, ChevronLeft, Eye, EyeOff, CheckCircle2, XCircle, Plus, Zap, Hash, ExternalLink, Link2, Copy, Maximize2, Map as MapIcon } from "lucide-react";
+import { lazy, Suspense, useEffect, useMemo } from "react";
 import type { Pathway, PathwayStep } from "../types/pathway";
 import { useAppStore } from "../store/useAppStore";
 import { t } from "../lib/i18n";
@@ -14,6 +14,7 @@ import RichText from "./RichText";
 import RegulationChips from "./RegulationChips";
 import AllostericChips from "./AllostericChips";
 import ExtraQuiz from "./ExtraQuiz";
+import { useProgressStore } from "../store/useProgressStore";
 import { buildExtraQuestions } from "../lib/quiz";
 import { enlaceCraftUrl, reactionSmiles } from "../lib/enlacecraft";
 import CopyButton from "./CopyButton";
@@ -88,9 +89,17 @@ export default function PathwayExplorer({ pathway, isDark }: { pathway: Pathway;
   const presentMode = useAppStore((s) => s.presentMode);
   const togglePresentMode = useAppStore((s) => s.togglePresentMode);
   const submitGuess = useAppStore((s) => s.submitGuess);
+  const openMap = useAppStore((s) => s.openMap);
+  const recordAnswer = useProgressStore((s) => s.answer);
+  const endSitting = useProgressStore((s) => s.endSitting);
   const lang = useAppStore((s) => s.lang);
 
   const step = steps[stepIndex];
+
+  // A new step (or leaving quiz mode) starts a fresh sitting for the spaced-review record.
+  useEffect(() => {
+    endSitting();
+  }, [pathway.id, stepIndex, quizMode, endSitting]);
 
   const substrateColor = isDark ? COLOR.substrateDark : COLOR.substrateLight;
   const atpColor = isDark ? COLOR.atpDark : COLOR.atpLight;
@@ -293,6 +302,13 @@ export default function PathwayExplorer({ pathway, isDark }: { pathway: Pathway;
             <Maximize2 size={14} />
             {t(lang, "presentMode")}
           </button>
+          <button
+            onClick={() => openMap(pathway.id)}
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-full transition text-sm bg-parchment-alt dark:bg-chalkboard-alt text-parchment-soft dark:text-chalkboard-soft"
+          >
+            <MapIcon size={14} />
+            {t(lang, "mapTitle")}
+          </button>
           </div>
         </div>
 
@@ -486,7 +502,10 @@ export default function PathwayExplorer({ pathway, isDark }: { pathway: Pathway;
                         {productOptions.map((opt) => (
                           <button
                             key={opt.key}
-                            onClick={() => submitGuess(opt.correct)}
+                            onClick={() => {
+                              submitGuess(opt.correct);
+                              if (step) recordAnswer(pathway.id, step.id, opt.correct);
+                            }}
                             className="text-xs px-2.5 py-1.5 rounded-full border bg-parchment-surface border-parchment-border dark:bg-chalkboard-surface dark:border-chalkboard-border text-parchment-ink dark:text-chalkboard-ink"
                           >
                             {opt.label}
@@ -546,7 +565,12 @@ export default function PathwayExplorer({ pathway, isDark }: { pathway: Pathway;
                   if (!quizMode) return details;
                   if (extraQuestions.length > 0)
                     return (
-                      <ExtraQuiz key={`${pathway.id}:${step.id}:${lang}`} questions={extraQuestions} lang={lang}>
+                      <ExtraQuiz
+                        key={`${pathway.id}:${step.id}:${lang}`}
+                        questions={extraQuestions}
+                        lang={lang}
+                        onAnswer={(_, correct) => recordAnswer(pathway.id, step.id, correct)}
+                      >
                         {details}
                       </ExtraQuiz>
                     );

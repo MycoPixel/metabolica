@@ -11,6 +11,8 @@ import PwaToast from "./components/PwaToast";
 
 const PathwayExplorer = lazy(() => import("./components/PathwayExplorer"));
 const RegulationScreen = lazy(() => import("./components/RegulationScreen"));
+const ReviewScreen = lazy(() => import("./components/ReviewScreen"));
+const MapScreen = lazy(() => import("./components/MapScreen"));
 
 function AppLoadingFallback() {
   return <div className="px-4 py-10 text-sm text-parchment-soft dark:text-chalkboard-soft">Loading pathway…</div>;
@@ -59,6 +61,16 @@ export default function App() {
       {screen === "regulation" && (
         <Suspense fallback={<AppLoadingFallback />}>
           <RegulationScreen />
+        </Suspense>
+      )}
+      {screen === "review" && (
+        <Suspense fallback={<AppLoadingFallback />}>
+          <ReviewScreen />
+        </Suspense>
+      )}
+      {screen === "map" && (
+        <Suspense fallback={<AppLoadingFallback />}>
+          <MapScreen />
         </Suspense>
       )}
       </main>

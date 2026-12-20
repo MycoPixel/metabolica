@@ -255,6 +255,32 @@ for (const [label, e] of Object.entries(COFACTOR_STRUCTURES)) {
   if (e.smiles.length > 2000 || !EC_SMILES.test(e.smiles)) err("cofactorStructures.json", `${label}: SMILES not accepted by EnlaceCraft links`);
 }
 
+// Pathway map (src/data/shared/connections.json): every pathway has exactly one node, every edge joins two
+// nodes and is described in both languages, and nothing sits outside the 1000 x 640 drawing box.
+{
+  const conn = JSON.parse(readFileSync(join(dataDir, "shared", "connections.json"), "utf8"));
+  const nodeIds = new Set();
+  for (const n of conn.nodes) {
+    if (nodeIds.has(n.id)) err("connections.json", `duplicate node "${n.id}"`);
+    nodeIds.add(n.id);
+    if (!byId.has(n.id)) err("connections.json", `node "${n.id}" is not a pathway`);
+    if (!(n.x >= 60 && n.x <= 940 && n.y >= 30 && n.y <= 610)) err("connections.json", `node "${n.id}" is outside the drawing box`);
+  }
+  for (const id of byId.keys()) if (!nodeIds.has(id)) err("connections.json", `pathway "${id}" has no node`);
+  const seenEdges = new Set();
+  for (const e of conn.edges) {
+    const at = `connections.json ${e.from} -> ${e.to}`;
+    if (!nodeIds.has(e.from) || !nodeIds.has(e.to)) err(at, "edge joins an unknown node");
+    if (e.from === e.to) err(at, "edge joins a node to itself");
+    if (!e.via || !e.via_es) err(at, "needs via and via_es");
+    else if (e.via === e.via_es && /[a-z]{4}/i.test(e.via) && !/^[A-Za-z0-9₂⁺ ]+$/.test(e.via)) warnings.push(`${at}: via_es identical to via`);
+    const key = [e.from, e.to].sort().join("|");
+    if (seenEdges.has(key)) err(at, "duplicate edge between the same two pathways");
+    seenEdges.add(key);
+  }
+  for (const id of nodeIds) if (!conn.edges.some((e) => e.from === id || e.to === id)) err("connections.json", `node "${id}" has no edges`);
+}
+
 for (const w of warnings) console.warn(`warning  ${w}`);
 for (const e of errors) console.error(`error    ${e}`);
 console.log(`\nchecked ${pathways.size} pathways: ${errors.length} error(s), ${warnings.length} warning(s)`);

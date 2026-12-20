@@ -134,3 +134,51 @@ export function buildExtraQuestions(step: PathwayStep, pathway: Pathway, lang: L
 
   return out.filter((q): q is QuizQuestion => q !== null);
 }
+
+// ---------------------------------------------------------------------------------------------------------
+// Review-mode question: name the enzyme. Shown only in the spaced-review flow, never in the pathway
+// explorer, because there the step title and enzyme chip already give the answer away.
+// ---------------------------------------------------------------------------------------------------------
+
+/** Enzyme names compared without parenthetical aliases, so "Hexokinase (HK)" and "Hexokinase" count as one. */
+export const enzymeKey = (label: string) => label.toLowerCase().replace(/\(.*?\)/g, "").replace(/\s+/g, " ").trim();
+
+const ecList = (s: PathwayStep): string[] => (s.ec === undefined ? [] : Array.isArray(s.ec) ? s.ec : [s.ec]);
+
+export function buildEnzymeQuestion(step: PathwayStep, pathway: Pathway, lang: Lang): QuizQuestion | null {
+  if (step.specialContent || step.transport) return null;
+  const es = lang === "es";
+  const correct = lEnzyme(step, lang);
+  const correctKey = enzymeKey(correct);
+  const correctEc = new Set(ecList(step));
+
+  const fromPathway = (p: Pathway) => (p.steps ?? []).filter((s) => !s.specialContent && !s.transport && s !== step);
+  // Same-pathway enzymes first (plausible neighbours), then the rest of the app.
+  const candidates = [
+    ...shuffle(fromPathway(pathway)),
+    ...shuffle(PATHWAYS.filter((p) => p.id !== pathway.id).flatMap(fromPathway)),
+  ];
+
+  const seen = new Set([correctKey]);
+  const distractors: string[] = [];
+  for (const c of candidates) {
+    const label = lEnzyme(c, lang);
+    const key = enzymeKey(label);
+    // Skip another name for the same enzyme: same normalised name or a shared EC number.
+    if (seen.has(key) || ecList(c).some((e) => correctEc.has(e))) continue;
+    seen.add(key);
+    distractors.push(label);
+    if (distractors.length === 3) break;
+  }
+
+  const side = (ms: PathwayStep["substrates"]) => ms.map((m) => (es && m.name_es ? m.name_es : m.name)).join(" + ");
+  const flow = `${side(step.substrates)} → ${side(step.products)}`;
+  const ec = ecList(step).join(", ");
+  return build(
+    `${pathway.id}:${step.id}:enzyme`,
+    es ? `¿Qué enzima cataliza esta reacción?  ${flow}` : `Which enzyme catalyses this reaction?  ${flow}`,
+    correct,
+    distractors,
+    ec ? `${correct} (EC ${ec}).` : undefined
+  );
+}
