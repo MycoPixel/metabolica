@@ -1,4 +1,6 @@
 import type { Molecule, PathwayStep } from "../types/pathway";
+import { getCofactorBadges, type CofactorBadge } from "./cofactors";
+import COFACTOR_TABLE from "../data/shared/cofactorStructures.json";
 
 /**
  * "Open in EnlaceCraft": a link that hands the structures shown in a step to
@@ -6,9 +8,10 @@ import type { Molecule, PathwayStep } from "../types/pathway";
  * EnlaceCraft's README ("Opening a reaction from a link"): a `#reaction=` URL
  * fragment holding URL-safe base64 JSON, so nothing is sent to a server.
  *
- * Only what the reaction card draws goes over: each structure's SMILES, its
- * stoichiometric multiplier and the CoA/ACP text of a `*` atom. Carbon labels,
- * enzyme names, cofactor badges and energetics deliberately stay behind.
+ * Only what the reaction card shows goes over: each structure's SMILES, its
+ * stoichiometric multiplier, the CoA/ACP text of a `*` atom, and the cofactors
+ * the card shows as badges (ATP, NADH...) drawn from src/data/shared/cofactorStructures.json.
+ * Carbon labels, enzyme names and energetics deliberately stay behind.
  */
 
 export const ENLACECRAFT_URL: string =
@@ -33,20 +36,44 @@ function toWire(m: Molecule): WireComponent {
   return wire;
 }
 
-/** Why a step can't be sent, or null when it can. Also used by the data validator. */
+const COFACTOR_STRUCTURES = COFACTOR_TABLE.structures as Record<string, { smiles: string }>;
+
+/** A cofactor badge (ATP, NAD⁺...) as a structure; null if the table has no drawing for it. */
+function badgeToWire(b: CofactorBadge): WireComponent | null {
+  const entry = COFACTOR_STRUCTURES[b.label];
+  if (!entry) return null;
+  return { s: entry.smiles, ...(b.multiplier > 1 ? { c: String(b.multiplier) } : {}) };
+}
+
+/** What the card shows on each side: the drawn molecules, then the cofactor badges. */
+function sides(step: PathwayStep): { reactants: WireComponent[]; products: WireComponent[]; missing: string[] } {
+  const { substrateBadges, productBadges } = getCofactorBadges(step);
+  const missing: string[] = [];
+  const add = (badges: CofactorBadge[]) =>
+    badges.flatMap((b) => {
+      const w = badgeToWire(b);
+      if (!w) missing.push(b.label);
+      return w ? [w] : [];
+    });
+  return {
+    reactants: [...step.substrates.map(toWire), ...add(substrateBadges)],
+    products: [...step.products.map(toWire), ...add(productBadges)],
+    missing,
+  };
+}
+
+/** Why a step can't be sent, or null when it can. */
 export function enlaceCraftProblem(step: PathwayStep): string | null {
-  const { substrates, products } = step;
-  if (step.specialContent || !substrates?.length || !products?.length) return "no structures";
-  if (substrates.length > ENLACECRAFT_LIMITS.maxPerSide || products.length > ENLACECRAFT_LIMITS.maxPerSide) {
+  if (step.specialContent || !step.substrates?.length || !step.products?.length) return "no structures";
+  const { reactants, products, missing } = sides(step);
+  if (missing.length) return `no structure for ${missing.join(", ")}`;
+  if (reactants.length > ENLACECRAFT_LIMITS.maxPerSide || products.length > ENLACECRAFT_LIMITS.maxPerSide) {
     return "too many structures";
   }
-  for (const m of [...substrates, ...products]) {
-    const w = toWire(m);
-    if (w.s.length > ENLACECRAFT_LIMITS.maxSmilesChars || !SMILES_PATTERN.test(w.s)) {
-      return `unsupported SMILES for ${m.name}`;
-    }
-    if (w.c && !COEFFICIENT_PATTERN.test(w.c)) return `unsupported coefficient for ${m.name}`;
-    if (w.l && !LABEL_PATTERN.test(w.l)) return `unsupported group label for ${m.name}`;
+  for (const w of [...reactants, ...products]) {
+    if (w.s.length > ENLACECRAFT_LIMITS.maxSmilesChars || !SMILES_PATTERN.test(w.s)) return `unsupported SMILES ${w.s}`;
+    if (w.c && !COEFFICIENT_PATTERN.test(w.c)) return `unsupported coefficient ${w.c}`;
+    if (w.l && !LABEL_PATTERN.test(w.l)) return `unsupported group label ${w.l}`;
   }
   return null;
 }
@@ -61,12 +88,8 @@ function base64Url(text: string): string {
 /** The link for a step, or null when the step has nothing EnlaceCraft could draw. */
 export function enlaceCraftUrl(step: PathwayStep, base: string = ENLACECRAFT_URL): string | null {
   if (enlaceCraftProblem(step)) return null;
-  const doc = {
-    v: 1,
-    source: "Metabolica",
-    reactants: step.substrates.map(toWire),
-    products: step.products.map(toWire),
-  };
+  const { reactants, products } = sides(step);
+  const doc = { v: 1, source: "Metabolica", reactants, products };
   const url = new URL(base);
   url.hash = `reaction=${base64Url(JSON.stringify(doc))}`;
   return url.toString();

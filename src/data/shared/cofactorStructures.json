@@ -1,0 +1,120 @@
+{
+  "_comment": "Structures drawn for the cofactor badges when a step is opened in EnlaceCraft (src/lib/enlacecraft.ts). Keys are the badge labels from src/lib/cofactors.ts and atpBadgeOverride. Drawn flat (no stereochemistry), NAD+/NADP+ as the usual zwitterion. 'atoms' = heavy-atom counts (C,N,O,P,S), verified against the SMILES by scripts/check-balance.py.",
+  "structures": {
+    "ATP": {
+      "smiles": "Nc1ncnc2c1ncn2C1OC(COP(=O)(O)OP(=O)(O)OP(=O)(O)O)C(O)C1O",
+      "atoms": {
+        "C": 10,
+        "N": 5,
+        "O": 13,
+        "P": 3
+      }
+    },
+    "ADP": {
+      "smiles": "Nc1ncnc2c1ncn2C1OC(COP(=O)(O)OP(=O)(O)O)C(O)C1O",
+      "atoms": {
+        "C": 10,
+        "N": 5,
+        "O": 10,
+        "P": 2
+      }
+    },
+    "AMP": {
+      "smiles": "Nc1ncnc2c1ncn2C1OC(COP(=O)(O)O)C(O)C1O",
+      "atoms": {
+        "C": 10,
+        "N": 5,
+        "O": 7,
+        "P": 1
+      }
+    },
+    "GTP": {
+      "smiles": "Nc1nc2n(cnc2c(=O)[nH]1)C1OC(COP(=O)(O)OP(=O)(O)OP(=O)(O)O)C(O)C1O",
+      "atoms": {
+        "C": 10,
+        "N": 5,
+        "O": 14,
+        "P": 3
+      }
+    },
+    "GDP": {
+      "smiles": "Nc1nc2n(cnc2c(=O)[nH]1)C1OC(COP(=O)(O)OP(=O)(O)O)C(O)C1O",
+      "atoms": {
+        "C": 10,
+        "N": 5,
+        "O": 11,
+        "P": 2
+      }
+    },
+    "UTP": {
+      "smiles": "O=c1ccn(C2OC(COP(=O)(O)OP(=O)(O)OP(=O)(O)O)C(O)C2O)c(=O)[nH]1",
+      "atoms": {
+        "C": 9,
+        "N": 2,
+        "O": 15,
+        "P": 3
+      }
+    },
+    "PPi": {
+      "smiles": "OP(=O)(O)OP(=O)(O)O",
+      "atoms": {
+        "O": 7,
+        "P": 2
+      }
+    },
+    "NAD⁺": {
+      "smiles": "NC(=O)c1ccc[n+](c1)C1OC(COP(=O)([O-])OP(=O)(O)OCC2OC(C(O)C2O)n2cnc3c(N)ncnc32)C(O)C1O",
+      "atoms": {
+        "C": 21,
+        "N": 7,
+        "O": 14,
+        "P": 2
+      }
+    },
+    "NADH": {
+      "smiles": "NC(=O)C1=CN(C=CC1)C1OC(COP(O)(=O)OP(O)(=O)OCC2OC(C(O)C2O)n2cnc3c(N)ncnc32)C(O)C1O",
+      "atoms": {
+        "C": 21,
+        "N": 7,
+        "O": 14,
+        "P": 2
+      }
+    },
+    "NADP⁺": {
+      "smiles": "NC(=O)c1ccc[n+](c1)C1OC(COP(=O)([O-])OP(=O)(O)OCC2OC(C(OP(=O)(O)O)C2O)n2cnc3c(N)ncnc32)C(O)C1O",
+      "atoms": {
+        "C": 21,
+        "N": 7,
+        "O": 17,
+        "P": 3
+      }
+    },
+    "NADPH": {
+      "smiles": "NC(=O)C1=CN(C=CC1)C1OC(COP(O)(=O)OP(O)(=O)OCC2OC(C(OP(=O)(O)O)C2O)n2cnc3c(N)ncnc32)C(O)C1O",
+      "atoms": {
+        "C": 21,
+        "N": 7,
+        "O": 17,
+        "P": 3
+      }
+    },
+    "FAD": {
+      "smiles": "Cc1cc2nc3c(=O)[nH]c(=O)nc-3n(CC(O)C(O)C(O)COP(O)(=O)OP(O)(=O)OCC3OC(C(O)C3O)n3cnc4c(N)ncnc34)c2cc1C",
+      "atoms": {
+        "C": 27,
+        "N": 9,
+        "O": 15,
+        "P": 2
+      }
+    },
+    "FADH₂": {
+      "smiles": "Cc1cc2NC3=C(N(CC(O)C(O)C(O)COP(O)(=O)OP(O)(=O)OCC4OC(C(O)C4O)n4cnc5c(N)ncnc45)c2cc1C)NC(=O)NC3=O",
+      "atoms": {
+        "C": 27,
+        "N": 9,
+        "O": 15,
+        "P": 2
+      }
+    }
+  }
+}

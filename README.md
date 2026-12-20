@@ -214,7 +214,10 @@ drawn in that step, as a one-step reaction, in the
 link to `https://enlacecraft.vercel.app/#reaction=<token>`: the token (URL-safe
 base64 JSON, in the URL fragment, so nothing goes to a server) carries only each
 structure's SMILES, its multiplier as a coefficient and the CoA/ACP text of a
-`*` atom. Carbon numbering, enzyme, cofactor badges and energetics are not sent.
+`*` atom, plus the cofactors the card shows as badges (ATP/ADP, NAD⁺/NADH, FAD/FADH₂,
+NADP⁺/NADPH, AMP, PPi, GTP/GDP, UTP), drawn from
+`src/data/shared/cofactorStructures.json` (flat structures; `check-balance.py` verifies
+their atom counts). Carbon numbering, enzyme and energetics are not sent.
 Set `VITE_ENLACECRAFT_URL` at build time to point at another deployment. The
 link is built in `src/lib/enlacecraft.ts`, and `npm run validate:data` fails if a
 step has a molecule EnlaceCraft would refuse (format in EnlaceCraft's README,

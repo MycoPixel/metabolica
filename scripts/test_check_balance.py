@@ -142,5 +142,26 @@ class BalanceTests(unittest.TestCase):
         self.assertGreater(checked, 100)
 
 
+class CofactorStructureTests(unittest.TestCase):
+    def table(self, **entries):
+        d = tempfile.mkdtemp()
+        p = Path(d) / "cofactorStructures.json"
+        p.write_text(json.dumps({"structures": entries}))
+        (Path(d) / "x.json").write_text(json.dumps({"id": "x", "steps": []}))
+        return d, p
+
+    def test_real_table_is_consistent(self):
+        root = Path(__file__).resolve().parent.parent
+        self.assertEqual(cb.check_cofactor_structures(root / "src" / "data", root / "src" / "data" / "shared" / "cofactorStructures.json"), [])
+
+    def test_missing_label_and_wrong_atoms_and_bad_smiles(self):
+        d, p = self.table(ATP={"smiles": "OP(=O)(O)O", "atoms": {"C": 10}}, ADP={"smiles": "C((", "atoms": {"C": 1}})
+        errors = cb.check_cofactor_structures(d, p)
+        self.assertTrue(any("no structure for badge label 'NADH'" in e for e in errors))
+        self.assertTrue(any("ATP: atoms" in e for e in errors))
+        self.assertTrue(any("ADP: SMILES does not parse" in e for e in errors))
+
+
+
 if __name__ == "__main__":
     unittest.main()

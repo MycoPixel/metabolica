@@ -222,10 +222,39 @@ def check(data_dir, known, pi_substrate=()):
     return errors, warnings, checked, used
 
 
+# Labels that can reach the "Open in EnlaceCraft" link as cofactor badges (src/lib/cofactors.ts)
+BASE_BADGE_LABELS = ["ADP", "ATP", "NAD\u207a", "NADH", "FAD", "FADH\u2082", "NADP\u207a", "NADPH"]
+
+
+def check_cofactor_structures(data_dir, table_path):
+    """src/data/shared/cofactorStructures.json: every badge label a step can show has a structure, each SMILES
+    parses, and its C/N/O/P/S counts match the declared ones (so a typo in a 100-character NAD SMILES is caught)."""
+    errors = []
+    table = json.loads(Path(table_path).read_text()).get("structures", {})
+    needed = set(BASE_BADGE_LABELS)
+    for f in sorted(Path(data_dir).glob("*.json")):
+        for st in json.loads(f.read_text()).get("steps", []):
+            o = st.get("atpBadgeOverride") or {}
+            for side in ("substrates", "products"):
+                needed.update(x["label"] for x in o.get(side, []))
+    for label in sorted(needed - set(table)):
+        errors.append(f"cofactorStructures.json: no structure for badge label {label!r}")
+    for label, entry in table.items():
+        mol = Chem.MolFromSmiles(entry["smiles"])
+        if mol is None:
+            errors.append(f"cofactorStructures.json: {label}: SMILES does not parse")
+            continue
+        got = dict(Counter(a.GetSymbol() for a in mol.GetAtoms() if a.GetSymbol() in "CNOPS"))
+        if got != entry["atoms"]:
+            errors.append(f"cofactorStructures.json: {label}: atoms {got} do not match declared {entry['atoms']}")
+    return errors
+
+
 def main():
     kp = ROOT / "scripts" / "balance-known.json"
     cfg = json.loads(kp.read_text()) if kp.exists() else {}
     errors, warnings, checked, used = check(DATA, cfg.get("exceptions", {}), cfg.get("phosphate_as_substrate", {}))
+    errors += check_cofactor_structures(DATA, ROOT / "src" / "data" / "shared" / "cofactorStructures.json")
     for e in errors:
         print("error   ", e)
     print(f"balance: checked {checked} steps, {len(errors)} error(s), {len(used)} known exception(s)")

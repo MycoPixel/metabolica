@@ -215,17 +215,39 @@ for (const e of errors) console.error(`error    ${e}`);
 console.log(`\nchecked ${pathways.size} pathways: ${errors.length} error(s), ${warnings.length} warning(s)`);
 process.exit(errors.length > 0 || (strict && warnings.length > 0) ? 1 : 0);
 
-// "Open in EnlaceCraft" (src/lib/enlacecraft.ts) sends each step's structures in a link that
-// EnlaceCraft validates strictly; a molecule it would refuse must fail here, not in a student's browser.
-// Keep these limits in sync with EnlaceCraft's src/io/reactionLink.ts.
+// "Open in EnlaceCraft" (src/lib/enlacecraft.ts) sends each step's structures, plus the cofactors the card
+// shows as badges, in a link that EnlaceCraft validates strictly; a step it would refuse must fail here, not in
+// a student's browser. Keep these limits in sync with EnlaceCraft's src/io/reactionLink.ts, and the badge
+// derivation in sync with src/lib/cofactors.ts.
 const EC_SMILES = /^[A-Za-z0-9@+\-[\]()=#$%/.\\*:]+$/;
-const EC_LABEL = /^[\p{L}\p{N}'′+-]{1,12}$/u;
+const EC_LABEL = /^[\p{L}\p{N}'\u2032+-]{1,12}$/u;
+const COFACTOR_STRUCTURES = JSON.parse(readFileSync(join(dataDir, "shared", "cofactorStructures.json"), "utf8")).structures;
+const DRAWN_COFACTOR_NAMES = new Set(["atp", "adp", "nad+", "nadh", "fad", "fadh2", "nadp+", "nadph"]);
+const norm = (n) => n.toLowerCase().replace(/\u2082/g, "2").replace(/\u207a/g, "+").trim();
+function badgeLabels(s) {
+  const sub = [], prod = [];
+  if ([...s.substrates, ...s.products].some((m) => DRAWN_COFACTOR_NAMES.has(norm(m.name)))) return { sub, prod };
+  const pair = (v, low, high) => {
+    if (!v || !Number.isInteger(v)) return;
+    if (v > 0) { sub.push(low); prod.push(high); } else { sub.push(high); prod.push(low); }
+  };
+  if (s.atpBadgeOverride) {
+    sub.push(...s.atpBadgeOverride.substrates.map((x) => x.label));
+    prod.push(...s.atpBadgeOverride.products.map((x) => x.label));
+  } else pair(s.atp_change, "ADP", "ATP");
+  pair(s.nadh_change, "NAD\u207a", "NADH");
+  pair(s.fadh2_change, "FAD", "FADH\u2082");
+  pair(s.nadph_change, "NADP\u207a", "NADPH");
+  return { sub, prod };
+}
 for (const p of pathways.values()) {
   for (const s of p.steps) {
     if (s.specialContent) continue;
     const at = `${p.id} step ${s.id}`;
-    for (const side of ["substrates", "products"]) {
-      if ((s[side] ?? []).length > 8) err(at, `${side}: more than 8 structures cannot be opened in EnlaceCraft`);
+    const badges = badgeLabels(s);
+    for (const [side, extra] of [["substrates", badges.sub], ["products", badges.prod]]) {
+      if ((s[side] ?? []).length + extra.length > 8) err(at, `${side}: more than 8 structures (with cofactors) cannot be opened in EnlaceCraft`);
+      for (const label of extra) if (!COFACTOR_STRUCTURES[label]) err(at, `no structure for cofactor badge "${label}" in cofactorStructures.json`);
       for (const m of s[side] ?? []) {
         if (m.smiles.length > 2000 || !EC_SMILES.test(m.smiles)) err(at, `${m.name}: SMILES not accepted by EnlaceCraft links`);
         if (m.multiplier && m.multiplier > 1 && !/^\d{1,3}$/.test(String(m.multiplier))) err(at, `${m.name}: multiplier not accepted by EnlaceCraft links`);
@@ -233,4 +255,7 @@ for (const p of pathways.values()) {
       }
     }
   }
+}
+for (const [label, e] of Object.entries(COFACTOR_STRUCTURES)) {
+  if (e.smiles.length > 2000 || !EC_SMILES.test(e.smiles)) err("cofactorStructures.json", `${label}: SMILES not accepted by EnlaceCraft links`);
 }
