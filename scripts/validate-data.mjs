@@ -210,17 +210,12 @@ checkFacts("regulation.ts", "regulation", []);
 checkFacts("allosteric.ts", "allosteric", ["enzyme_es", "regulator_es", "mechanism_es"]);
 checkFacts("quizExtra.ts", "quizExtra", ["question_es", "explanation_es"]);
 
-for (const w of warnings) console.warn(`warning  ${w}`);
-for (const e of errors) console.error(`error    ${e}`);
-console.log(`\nchecked ${pathways.size} pathways: ${errors.length} error(s), ${warnings.length} warning(s)`);
-process.exit(errors.length > 0 || (strict && warnings.length > 0) ? 1 : 0);
-
 // "Open in EnlaceCraft" (src/lib/enlacecraft.ts) sends each step's structures, plus the cofactors the card
 // shows as badges, in a link that EnlaceCraft validates strictly; a step it would refuse must fail here, not in
 // a student's browser. Keep these limits in sync with EnlaceCraft's src/io/reactionLink.ts, and the badge
 // derivation in sync with src/lib/cofactors.ts.
 const EC_SMILES = /^[A-Za-z0-9@+\-[\]()=#$%/.\\*:]+$/;
-const EC_LABEL = /^[\p{L}\p{N}'\u2032+-]{1,12}$/u;
+const EC_LABEL = /^[\p{L}\p{N}'\u2032+\-\u2212(),.]{1,12}$/u;
 const COFACTOR_STRUCTURES = JSON.parse(readFileSync(join(dataDir, "shared", "cofactorStructures.json"), "utf8")).structures;
 const DRAWN_COFACTOR_NAMES = new Set(["atp", "adp", "nad+", "nadh", "fad", "fadh2", "nadp+", "nadph"]);
 const norm = (n) => n.toLowerCase().replace(/\u2082/g, "2").replace(/\u207a/g, "+").trim();
@@ -259,3 +254,8 @@ for (const p of pathways.values()) {
 for (const [label, e] of Object.entries(COFACTOR_STRUCTURES)) {
   if (e.smiles.length > 2000 || !EC_SMILES.test(e.smiles)) err("cofactorStructures.json", `${label}: SMILES not accepted by EnlaceCraft links`);
 }
+
+for (const w of warnings) console.warn(`warning  ${w}`);
+for (const e of errors) console.error(`error    ${e}`);
+console.log(`\nchecked ${pathways.size} pathways: ${errors.length} error(s), ${warnings.length} warning(s)`);
+process.exit(errors.length > 0 || (strict && warnings.length > 0) ? 1 : 0);

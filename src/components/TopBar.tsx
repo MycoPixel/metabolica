@@ -1,4 +1,4 @@
-import { ArrowLeft, FlaskConical, Moon, Sun } from "lucide-react";
+import { ArrowLeft, FlaskConical, Minimize2, Moon, Sun } from "lucide-react";
 import { useAppStore } from "../store/useAppStore";
 import { t } from "../lib/i18n";
 
@@ -12,9 +12,11 @@ export default function TopBar({ isDark, toggleTheme }: Props) {
   const goHome = useAppStore((s) => s.goHome);
   const lang = useAppStore((s) => s.lang);
   const toggleLanguage = useAppStore((s) => s.toggleLanguage);
+  const presentMode = useAppStore((s) => s.presentMode);
+  const setPresentMode = useAppStore((s) => s.setPresentMode);
 
   return (
-    <div
+    <header
       className="sticky top-0 z-20 flex items-center justify-between px-4 sm:px-8 py-4
                  border-b transition-colors
                  bg-parchment-bg border-parchment-border
@@ -38,6 +40,15 @@ export default function TopBar({ isDark, toggleTheme }: Props) {
       </div>
 
       <div className="flex items-center gap-2">
+        {presentMode && screen === "pathway" && (
+          <button
+            onClick={() => setPresentMode(false)}
+            className="flex items-center gap-1.5 px-3 h-10 rounded-full text-sm bg-atp dark:bg-atp-dark text-white"
+          >
+            <Minimize2 size={15} />
+            {t(lang, "exitPresent")}
+          </button>
+        )}
         <button
           onClick={toggleLanguage}
           aria-label={t(lang, "toggleLanguage")}
@@ -63,6 +74,6 @@ export default function TopBar({ isDark, toggleTheme }: Props) {
           )}
         </button>
       </div>
-    </div>
+    </header>
   );
 }

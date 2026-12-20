@@ -19,6 +19,8 @@ interface AppState {
   quizMode: boolean;
   /** Draw tracing numbers next to carbons (only where the pathway data has carbonLabels). Off by default. */
   showCarbons: boolean;
+  /** Projector mode: larger type and structures, less chrome. Not persisted. */
+  presentMode: boolean;
   revealed: boolean;
   guessResult: "correct" | "wrong" | null;
   lang: Lang;
@@ -32,6 +34,8 @@ interface AppState {
   prevStep: () => void;
   toggleQuizMode: () => void;
   toggleCarbons: () => void;
+  togglePresentMode: () => void;
+  setPresentMode: (on: boolean) => void;
   reveal: () => void;
   submitGuess: (isCorrect: boolean) => void;
   toggleLanguage: () => void;
@@ -43,6 +47,7 @@ export const useAppStore = create<AppState>((set) => ({
   stepIndex: 0,
   quizMode: false,
   showCarbons: false,
+  presentMode: false,
   revealed: false,
   guessResult: null,
   lang: getInitialLang(),
@@ -83,6 +88,10 @@ export const useAppStore = create<AppState>((set) => ({
   toggleQuizMode: () => set((s) => ({ quizMode: !s.quizMode, revealed: false, guessResult: null })),
 
   toggleCarbons: () => set((s) => ({ showCarbons: !s.showCarbons })),
+
+  togglePresentMode: () => set((s) => ({ presentMode: !s.presentMode })),
+
+  setPresentMode: (on) => set({ presentMode: on }),
 
   reveal: () => set({ revealed: true }),
 

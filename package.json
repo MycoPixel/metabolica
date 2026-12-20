@@ -11,7 +11,8 @@
     "validate:data": "node scripts/validate-data.mjs --strict",
     "validate:balance": "python3 scripts/check-balance.py",
     "test:balance": "python3 -m unittest scripts/test_check_balance.py",
-    "check": "npm run validate:data && npm run validate:balance && npm run test:balance && npm run lint && npm run build"
+    "test": "vitest run",
+    "check": "npm run validate:data && npm run validate:balance && npm run test:balance && npm run test && npm run lint && npm run build"
   },
   "dependencies": {
     "framer-motion": "^11.2.10",
@@ -35,6 +36,7 @@
     "tailwindcss": "^3.4.4",
     "typescript": "^5.4.5",
     "vite": "^5.2.13",
-    "vite-plugin-pwa": "^0.20.0"
+    "vite-plugin-pwa": "^0.20.0",
+    "vitest": "^2.1.9"
   }
 }

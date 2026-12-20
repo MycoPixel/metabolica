@@ -20,7 +20,7 @@ export const ENLACECRAFT_URL: string =
 /** Limits EnlaceCraft enforces on the receiving side (src/io/reactionLink.ts). */
 export const ENLACECRAFT_LIMITS = { maxPerSide: 8, maxSmilesChars: 2000, maxLabelChars: 12 } as const;
 export const SMILES_PATTERN = /^[A-Za-z0-9@+\-[\]()=#$%/.\\*:]+$/;
-export const LABEL_PATTERN = /^[\p{L}\p{N}'′+-]{1,12}$/u;
+export const LABEL_PATTERN = /^[\p{L}\p{N}'′+\-−(),.]{1,12}$/u;
 const COEFFICIENT_PATTERN = /^\d{1,3}(\/\d{1,3})?$/;
 
 interface WireComponent {
@@ -93,4 +93,14 @@ export function enlaceCraftUrl(step: PathwayStep, base: string = ENLACECRAFT_URL
   const url = new URL(base);
   url.hash = `reaction=${base64Url(JSON.stringify(doc))}`;
   return url.toString();
+}
+
+/** The step as a reaction SMILES ("reactants>>products", cofactors included), or null when it has none. */
+export function reactionSmiles(step: PathwayStep): string | null {
+  if (enlaceCraftProblem(step)) return null;
+  const { reactants, products } = sides(step);
+  // Reaction SMILES has no coefficients: a molecule that appears twice is written twice.
+  const join = (side: WireComponent[]) =>
+    side.flatMap((w) => Array.from({ length: /^\d+$/.test(w.c ?? "") ? Number(w.c) : 1 }, () => w.s)).join(".");
+  return `${join(reactants)}>>${join(products)}`;
 }

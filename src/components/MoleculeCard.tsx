@@ -3,6 +3,7 @@ import type { Lang } from "../store/useAppStore";
 import { lMoleculeName } from "../lib/localize";
 import MoleculeStructure from "./MoleculeStructure";
 import { useAppStore } from "../store/useAppStore";
+import { t } from "../lib/i18n";
 
 interface Props {
   molecule: Molecule;
@@ -13,6 +14,8 @@ interface Props {
 
 export default function MoleculeCard({ molecule, color, isDark, lang }: Props) {
   const showCarbons = useAppStore((s) => s.showCarbons);
+  const presentMode = useAppStore((s) => s.presentMode);
+  const name = lMoleculeName(molecule, lang);
   return (
     <div
       className="flex flex-col items-center gap-2 rounded-xl border px-3 py-3"
@@ -22,7 +25,8 @@ export default function MoleculeCard({ molecule, color, isDark, lang }: Props) {
         <MoleculeStructure
           smiles={molecule.smiles}
           isDark={isDark}
-          size={176}
+          size={presentMode ? 240 : 176}
+          ariaLabel={`${t(lang, "structureOf")} ${name}`}
           groupLabel={molecule.groupLabel}
           carbonLabels={showCarbons ? molecule.carbonLabels : undefined}
         />

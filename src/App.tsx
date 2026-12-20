@@ -1,5 +1,8 @@
-import { lazy, Suspense } from "react";
+import { lazy, Suspense, useEffect } from "react";
 import { useTheme } from "./hooks/useTheme";
+import { useHashRoute } from "./hooks/useHashRoute";
+import { useShortcuts } from "./hooks/useShortcuts";
+import { t } from "./lib/i18n";
 import { useAppStore } from "./store/useAppStore";
 import { getPathway } from "./data/pathways";
 import TopBar from "./components/TopBar";
@@ -19,10 +22,34 @@ export default function App() {
   const activePathwayId = useAppStore((s) => s.activePathwayId);
 
   const activePathway = activePathwayId ? getPathway(activePathwayId) : undefined;
+  const lang = useAppStore((s) => s.lang);
+  const presentMode = useAppStore((s) => s.presentMode);
+
+  useHashRoute();
+  useShortcuts(screen === "pathway" && !!activePathway, (activePathway?.steps?.length ?? 1) - 1);
+
+  // Screen readers pick the language from <html lang>; presentation mode scales the type via a root class.
+  useEffect(() => {
+    document.documentElement.lang = lang;
+  }, [lang]);
+  useEffect(() => {
+    document.documentElement.classList.toggle("present", presentMode && screen === "pathway");
+  }, [presentMode, screen]);
 
   return (
     <div className="min-h-screen w-full font-sans bg-parchment-bg text-parchment-ink dark:bg-chalkboard-bg dark:text-chalkboard-ink transition-colors duration-300">
+      <a
+        href="#main"
+        onClick={(e) => {
+          e.preventDefault();
+          document.getElementById("main")?.focus();
+        }}
+        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:px-3 focus:py-2 focus:rounded-lg focus:bg-substrate focus:text-white"
+      >
+        {t(lang, "skipToContent")}
+      </a>
       <TopBar isDark={isDark} toggleTheme={toggleTheme} />
+      <main id="main" tabIndex={-1} className="outline-none">
       {screen === "home" && <Home />}
       {screen === "pathway" && activePathway && (
         <Suspense fallback={<AppLoadingFallback />}>
@@ -34,6 +61,7 @@ export default function App() {
           <RegulationScreen />
         </Suspense>
       )}
+      </main>
       <PwaToast />
     </div>
   );

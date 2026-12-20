@@ -13,6 +13,20 @@ body {
   transition: background-color 0.4s ease, color 0.4s ease;
 }
 
+/* Visible keyboard focus everywhere (mouse clicks do not trigger it). */
+:focus-visible {
+  outline: 2px solid #0d6e63;
+  outline-offset: 2px;
+}
+.dark :focus-visible {
+  outline-color: #3fcfb6;
+}
+
+/* Presentation mode: everything is sized in rem, so scaling the root enlarges text and controls together. */
+html.present {
+  font-size: 125%;
+}
+
 /* Respect reduced-motion preferences */
 @media (prefers-reduced-motion: reduce) {
   *,

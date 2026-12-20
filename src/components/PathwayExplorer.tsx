@@ -1,5 +1,5 @@
 import { AnimatePresence, motion } from "framer-motion";
-import { ChevronRight, ChevronLeft, Eye, EyeOff, CheckCircle2, XCircle, Plus, Zap, Hash, ExternalLink } from "lucide-react";
+import { ChevronRight, ChevronLeft, Eye, EyeOff, CheckCircle2, XCircle, Plus, Zap, Hash, ExternalLink, Link2, Copy, Maximize2 } from "lucide-react";
 import { lazy, Suspense, useMemo } from "react";
 import type { Pathway, PathwayStep } from "../types/pathway";
 import { useAppStore } from "../store/useAppStore";
@@ -15,7 +15,8 @@ import RegulationChips from "./RegulationChips";
 import AllostericChips from "./AllostericChips";
 import ExtraQuiz from "./ExtraQuiz";
 import { buildExtraQuestions } from "../lib/quiz";
-import { enlaceCraftUrl } from "../lib/enlacecraft";
+import { enlaceCraftUrl, reactionSmiles } from "../lib/enlacecraft";
+import CopyButton from "./CopyButton";
 import StepMeta from "./StepMeta";
 import StepNotes from "./StepNotes";
 import { REGULATION_FACTS } from "../data/regulation";
@@ -84,6 +85,8 @@ export default function PathwayExplorer({ pathway, isDark }: { pathway: Pathway;
   const toggleQuizMode = useAppStore((s) => s.toggleQuizMode);
   const showCarbons = useAppStore((s) => s.showCarbons);
   const toggleCarbons = useAppStore((s) => s.toggleCarbons);
+  const presentMode = useAppStore((s) => s.presentMode);
+  const togglePresentMode = useAppStore((s) => s.togglePresentMode);
   const submitGuess = useAppStore((s) => s.submitGuess);
   const lang = useAppStore((s) => s.lang);
 
@@ -125,6 +128,7 @@ export default function PathwayExplorer({ pathway, isDark }: { pathway: Pathway;
 
   // Link that opens this step's structures in EnlaceCraft (null for special/overview cards).
   const enlaceCraftHref = useMemo(() => (step ? enlaceCraftUrl(step) : null), [step]);
+  const smilesText = useMemo(() => (step ? reactionSmiles(step) : null), [step]);
 
   // The "Carbon numbering" button only appears for pathways whose data carries carbonLabels.
   const hasCarbonLabels = useMemo(
@@ -189,6 +193,7 @@ export default function PathwayExplorer({ pathway, isDark }: { pathway: Pathway;
             <button
               key={s.id}
               onClick={() => goToStep(i)}
+              aria-current={i === stepIndex ? "step" : undefined}
               className={`text-left px-3 py-2 rounded-lg transition-colors text-[0.82rem] border ${
                 i === stepIndex
                   ? "bg-parchment-alt border-parchment-border dark:bg-chalkboard-alt dark:border-chalkboard-border text-parchment-ink dark:text-chalkboard-ink"
@@ -208,7 +213,14 @@ export default function PathwayExplorer({ pathway, isDark }: { pathway: Pathway;
       <div>
         {/* progress */}
         <div className="flex items-center gap-3 mb-5">
-          <div className="flex-1 h-1.5 rounded-full overflow-hidden bg-parchment-alt dark:bg-chalkboard-alt">
+          <div
+            role="progressbar"
+            aria-label={t(lang, "progressLabel")}
+            aria-valuemin={1}
+            aria-valuemax={steps.length}
+            aria-valuenow={stepIndex + 1}
+            className="flex-1 h-1.5 rounded-full overflow-hidden bg-parchment-alt dark:bg-chalkboard-alt"
+          >
             <motion.div
               className="h-full rounded-full bg-substrate dark:bg-substrate-dark"
               animate={{ width: `${((stepIndex + 1) / steps.length) * 100}%` }}
@@ -259,6 +271,7 @@ export default function PathwayExplorer({ pathway, isDark }: { pathway: Pathway;
           )}
           <button
             onClick={toggleQuizMode}
+            aria-pressed={quizMode}
             className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full transition text-sm ${
               quizMode
                 ? "bg-atp dark:bg-atp-dark text-white"
@@ -267,6 +280,18 @@ export default function PathwayExplorer({ pathway, isDark }: { pathway: Pathway;
           >
             {quizMode ? <Eye size={14} /> : <EyeOff size={14} />}
             {quizMode ? t(lang, "quizMode") : t(lang, "studyMode")}
+          </button>
+          <button
+            onClick={togglePresentMode}
+            aria-pressed={presentMode}
+            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full transition text-sm ${
+              presentMode
+                ? "bg-substrate dark:bg-substrate-dark text-white"
+                : "bg-parchment-alt dark:bg-chalkboard-alt text-parchment-soft dark:text-chalkboard-soft"
+            }`}
+          >
+            <Maximize2 size={14} />
+            {t(lang, "presentMode")}
           </button>
           </div>
         </div>
@@ -530,6 +555,7 @@ export default function PathwayExplorer({ pathway, isDark }: { pathway: Pathway;
 
                 {revealed && guessResult && (
                   <div
+                    role="status"
                     className={`flex items-center gap-1.5 mb-4 text-sm ${
                       guessResult === "correct" ? "text-substrate dark:text-substrate-dark" : "text-atp dark:text-atp-dark"
                     }`}
@@ -547,16 +573,34 @@ export default function PathwayExplorer({ pathway, isDark }: { pathway: Pathway;
 
                 {(!quizMode || revealed) && <StepNotes step={step} pathway={pathway} lang={lang} />}
 
-                {(!quizMode || revealed) && enlaceCraftHref && (
-                  <a
-                    href={enlaceCraftHref}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 mt-3 px-3 py-1.5 rounded-full text-sm bg-parchment-alt dark:bg-chalkboard-alt text-parchment-soft dark:text-chalkboard-soft hover:text-parchment-ink dark:hover:text-chalkboard-ink transition"
-                  >
-                    <ExternalLink size={14} />
-                    {t(lang, "openInEnlaceCraft")}
-                  </a>
+                {(!quizMode || revealed) && (
+                  <div className="flex flex-wrap gap-2 mt-3">
+                    {enlaceCraftHref && (
+                      <a
+                        href={enlaceCraftHref}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-sm bg-parchment-alt dark:bg-chalkboard-alt text-parchment-soft dark:text-chalkboard-soft hover:text-parchment-ink dark:hover:text-chalkboard-ink transition"
+                      >
+                        <ExternalLink size={14} />
+                        {t(lang, "openInEnlaceCraft")}
+                      </a>
+                    )}
+                    <CopyButton
+                      icon={<Link2 size={14} />}
+                      label={t(lang, "copyLink")}
+                      copiedLabel={t(lang, "copied")}
+                      getText={() => window.location.href}
+                    />
+                    {smilesText && (
+                      <CopyButton
+                        icon={<Copy size={14} />}
+                        label={t(lang, "copySmiles")}
+                        copiedLabel={t(lang, "copied")}
+                        getText={() => smilesText}
+                      />
+                    )}
+                  </div>
                 )}
 
                 {!pathway.hideEnergyTracker && (
@@ -591,6 +635,10 @@ export default function PathwayExplorer({ pathway, isDark }: { pathway: Pathway;
             {t(lang, "next")} <ChevronRight size={18} />
           </button>
         </div>
+
+        <p className="hidden lg:block mt-3 text-center text-[0.7rem] font-mono text-parchment-soft dark:text-chalkboard-soft">
+          {t(lang, "shortcutsHint")}
+        </p>
 
         {/* MOBILE energy tracker */}
         {!pathway.hideEnergyTracker && (

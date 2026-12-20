@@ -9,6 +9,8 @@ interface Props {
   groupLabel?: string;
   /** Tracing label for each carbon, in SMILES order; drawn beside the atom when present. */
   carbonLabels?: string[];
+  /** Text alternative for screen readers, e.g. "Structure of pyruvate". */
+  ariaLabel?: string;
 }
 
 // Atom colors tuned to match the parchment / chalkboard palettes so
@@ -65,7 +67,7 @@ function carbonLabelPositions(vertices: LayoutVertex[], labels: string[], scale 
   }).filter((l) => l.text !== "");
 }
 
-export default function MoleculeStructure({ smiles, size = 176, isDark, groupLabel, carbonLabels }: Props) {
+export default function MoleculeStructure({ smiles, size = 176, isDark, groupLabel, carbonLabels, ariaLabel }: Props) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const svgRef = useRef<SVGSVGElement>(null);
   const [failed, setFailed] = useState(false);
@@ -234,6 +236,8 @@ export default function MoleculeStructure({ smiles, size = 176, isDark, groupLab
       <div
         className="flex items-center justify-center rounded-lg text-[0.7rem] text-center px-2 bg-parchment-alt dark:bg-chalkboard-alt text-parchment-soft dark:text-chalkboard-soft"
         style={{ width: size, height: size }}
+        role="img"
+        aria-label={ariaLabel}
       >
         Structure unavailable
       </div>
@@ -241,8 +245,8 @@ export default function MoleculeStructure({ smiles, size = 176, isDark, groupLab
   }
 
   if (useSvg) {
-    return <svg ref={svgRef} style={{ width: size, height: size }} />;
+    return <svg ref={svgRef} role="img" aria-label={ariaLabel} style={{ width: size, height: size }} />;
   }
 
-  return <canvas ref={canvasRef} style={{ width: size, height: size }} />;
+  return <canvas ref={canvasRef} role="img" aria-label={ariaLabel} style={{ width: size, height: size }} />;
 }
