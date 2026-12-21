@@ -19,6 +19,8 @@ import nadhShuttles from "./nadh-shuttles.json";
 import glyoxylateCycle from "./glyoxylate-cycle.json";
 import polyolPathway from "./polyol-pathway.json";
 import cholesterolSynthesis from "./cholesterol-synthesis.json";
+import pyrimidineSynthesis from "./pyrimidine-synthesis.json";
+import purineCatabolism from "./purine-catabolism.json";
 
 /**
  * PATHWAY REGISTRY
@@ -55,6 +57,8 @@ export const PATHWAYS: Pathway[] = [
   glyoxylateCycle as Pathway,
   polyolPathway as Pathway,
   cholesterolSynthesis as Pathway,
+  pyrimidineSynthesis as Pathway,
+  purineCatabolism as Pathway,
 ];
 
 export function getPathway(id: string): Pathway | undefined {

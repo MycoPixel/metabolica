@@ -84,7 +84,7 @@ export default function MapScreen() {
       <p className="text-sm mb-4 text-parchment-soft dark:text-chalkboard-soft">{t(lang, "mapIntro")}</p>
 
       <div className="overflow-x-auto rounded-2xl border bg-parchment-surface border-parchment-border dark:bg-chalkboard-surface dark:border-chalkboard-border">
-        <svg viewBox="0 0 1000 640" role="group" aria-label={t(lang, "mapAria")} className="min-w-[760px] w-full h-auto">
+        <svg viewBox="0 -80 1000 720" role="group" aria-label={t(lang, "mapAria")} className="min-w-[760px] w-full h-auto">
           <defs>
             <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto-start-reverse">
               <path d="M0,0 L10,5 L0,10 z" fill="currentColor" />

@@ -257,7 +257,7 @@ for (const [label, e] of Object.entries(COFACTOR_STRUCTURES)) {
 }
 
 // Pathway map (src/data/shared/connections.json): every pathway has exactly one node, every edge joins two
-// nodes and is described in both languages, and nothing sits outside the 1000 x 640 drawing box.
+// nodes and is described in both languages, and nothing sits outside the drawing box (x 0–1000, y −80–640).
 {
   const conn = JSON.parse(readFileSync(join(dataDir, "shared", "connections.json"), "utf8"));
   const nodeIds = new Set();
@@ -265,7 +265,7 @@ for (const [label, e] of Object.entries(COFACTOR_STRUCTURES)) {
     if (nodeIds.has(n.id)) err("connections.json", `duplicate node "${n.id}"`);
     nodeIds.add(n.id);
     if (!byId.has(n.id)) err("connections.json", `node "${n.id}" is not a pathway`);
-    if (!(n.x >= 60 && n.x <= 940 && n.y >= 30 && n.y <= 610)) err("connections.json", `node "${n.id}" is outside the drawing box`);
+    if (!(n.x >= 60 && n.x <= 940 && n.y >= -50 && n.y <= 610)) err("connections.json", `node "${n.id}" is outside the drawing box`);
   }
   for (const id of byId.keys()) if (!nodeIds.has(id)) err("connections.json", `pathway "${id}" has no node`);
   const seenEdges = new Set();

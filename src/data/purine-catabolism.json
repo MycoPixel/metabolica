@@ -1,0 +1,300 @@
+{
+  "id": "purine-catabolism",
+  "name": "Purine Catabolism",
+  "subtitle": "AMP / GMP → Uric Acid",
+  "color": "#7E22CE",
+  "active": true,
+  "name_es": "Catabolismo de purinas",
+  "subtitle_es": "AMP / GMP → Ácido úrico",
+  "refs": [
+    "lehninger-8e-22"
+  ],
+  "steps": [
+    {
+      "id": 1,
+      "name": "Adenine and guanine nucleotides to uric acid, at a glance",
+      "enzyme": "",
+      "atp_change": 0,
+      "nadh_change": 0,
+      "fadh2_change": 0,
+      "specialContent": "note",
+      "description": "Purine nucleotides are broken down to **uric acid**, which humans excrete in urine. AMP is deaminated to IMP, IMP loses its phosphate to give inosine, and purine nucleoside phosphorylase splits off the base hypoxanthine. Guanine nucleotides follow the same nucleotidase and phosphorylase steps to guanine, which is deaminated to xanthine. **Xanthine oxidase** then oxidises hypoxanthine to xanthine and xanthine to uric acid. Most of the purine bases are not degraded at all but salvaged back to nucleotides (HGPRT and APRT, not drawn here). In most mammals urate is oxidised further to allantoin; humans and other apes have lost that enzyme, so urate is the end product and its poor solubility makes gout possible.",
+      "substrates": [],
+      "products": [],
+      "name_es": "De nucleótidos de adenina y guanina a ácido úrico, de un vistazo",
+      "enzyme_es": "",
+      "description_es": "Los nucleótidos de purina se degradan hasta **ácido úrico**, que los humanos excretan por la orina. El AMP se desamina a IMP, el IMP pierde su fosfato y da inosina, y la purina nucleósido fosforilasa libera la base hipoxantina. Los nucleótidos de guanina siguen los mismos pasos de nucleotidasa y fosforilasa hasta la guanina, que se desamina a xantina. La **xantina oxidasa** oxida luego la hipoxantina a xantina y la xantina a ácido úrico. La mayoría de las bases púricas no se degradan sino que se recuperan como nucleótidos (HGPRT y APRT, no dibujadas aquí). En la mayoría de los mamíferos el urato se oxida además a alantoína; los humanos y otros simios han perdido esa enzima, así que el urato es el producto final y su baja solubilidad hace posible la gota."
+    },
+    {
+      "id": 2,
+      "name": "AMP deaminase reaction",
+      "enzyme": "AMP deaminase",
+      "atp_change": 0,
+      "nadh_change": 0,
+      "fadh2_change": 0,
+      "description": "Water replaces the amino group at C6 of adenine, releasing ammonia and turning AMP into IMP. In exercising muscle this reaction, together with adenylate kinase, removes AMP and helps keep the ATP/ADP ratio up (the purine nucleotide cycle).",
+      "substrates": [
+        {
+          "name": "AMP",
+          "smiles": "Nc1ncnc2c1ncn2C1OC(COP(=O)(O)O)C(O)C1O",
+          "carbons": 10,
+          "name_es": "AMP"
+        }
+      ],
+      "products": [
+        {
+          "name": "IMP",
+          "smiles": "O=c1[nH]cnc2c1ncn2C1OC(COP(=O)(O)O)C(O)C1O",
+          "carbons": 10,
+          "name_es": "IMP"
+        }
+      ],
+      "name_es": "Reacción de la AMP desaminasa",
+      "enzyme_es": "AMP desaminasa",
+      "description_es": "El agua sustituye al grupo amino del C6 de la adenina, liberando amoníaco y convirtiendo el AMP en IMP. En el músculo en ejercicio esta reacción, junto con la adenilato quinasa, elimina AMP y ayuda a mantener alta la relación ATP/ADP (el ciclo de los nucleótidos de purina).",
+      "ec": "3.5.4.6",
+      "compartment": "cytosol",
+      "refs": [
+        "lehninger-8e-22"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "5′-Nucleotidase reaction",
+      "enzyme": "5′-Nucleotidase",
+      "atp_change": 0,
+      "nadh_change": 0,
+      "fadh2_change": 0,
+      "description": "Hydrolysis of the phosphate ester releases inosine and phosphate. Removing the phosphate lets the nucleoside cross membranes and commits the purine to degradation instead of re-use.",
+      "substrates": [
+        {
+          "name": "IMP",
+          "smiles": "O=c1[nH]cnc2c1ncn2C1OC(COP(=O)(O)O)C(O)C1O",
+          "carbons": 10,
+          "name_es": "IMP"
+        }
+      ],
+      "products": [
+        {
+          "name": "Inosine",
+          "smiles": "O=c1[nH]cnc2c1ncn2C1OC(CO)C(O)C1O",
+          "carbons": 10,
+          "name_es": "Inosina"
+        },
+        {
+          "name": "Phosphate (Pi)",
+          "smiles": "OP(=O)(O)O",
+          "carbons": 0,
+          "name_es": "Fosfato (Pi)"
+        }
+      ],
+      "name_es": "Reacción de la 5′-nucleotidasa",
+      "enzyme_es": "5′-Nucleotidasa",
+      "description_es": "La hidrólisis del éster fosfato libera inosina y fosfato. Quitar el fosfato permite que el nucleósido cruce membranas y compromete a la purina con la degradación en lugar de su reutilización.",
+      "ec": "3.1.3.5",
+      "compartment": "cytosol",
+      "refs": [
+        "lehninger-8e-22"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "Purine nucleoside phosphorylase reaction",
+      "enzyme": "Purine nucleoside phosphorylase (PNP)",
+      "atp_change": 0,
+      "nadh_change": 0,
+      "fadh2_change": 0,
+      "description": "Phosphate, not water, attacks the glycosidic bond (phosphorolysis), giving hypoxanthine and ribose-1-phosphate. The sugar phosphate can be turned into ribose-5-phosphate by phosphopentomutase and re-enter the pentose phosphate pathway.",
+      "substrates": [
+        {
+          "name": "Inosine",
+          "smiles": "O=c1[nH]cnc2c1ncn2C1OC(CO)C(O)C1O",
+          "carbons": 10,
+          "name_es": "Inosina"
+        },
+        {
+          "name": "Phosphate (Pi)",
+          "smiles": "OP(=O)(O)O",
+          "carbons": 0,
+          "name_es": "Fosfato (Pi)"
+        }
+      ],
+      "products": [
+        {
+          "name": "Hypoxanthine",
+          "smiles": "O=c1[nH]cnc2[nH]cnc12",
+          "carbons": 5,
+          "name_es": "Hipoxantina"
+        },
+        {
+          "name": "Ribose-1-phosphate",
+          "smiles": "OCC1OC(OP(=O)(O)O)C(O)C1O",
+          "carbons": 5,
+          "name_es": "Ribosa-1-fosfato"
+        }
+      ],
+      "name_es": "Reacción de la purina nucleósido fosforilasa",
+      "enzyme_es": "Purina nucleósido fosforilasa (PNP)",
+      "description_es": "El fosfato, y no el agua, ataca el enlace glucosídico (fosforólisis), dando hipoxantina y ribosa-1-fosfato. El fosfoazúcar puede convertirse en ribosa-5-fosfato por la fosfopentomutasa y volver a la vía de las pentosas fosfato.",
+      "ec": "2.4.2.1",
+      "compartment": "cytosol",
+      "clinical": "PNP deficiency causes a profound T-cell immunodeficiency: deoxyguanosine accumulates, is phosphorylated to dGTP and is toxic to T cells. Adenosine deaminase deficiency, the next enzyme upstream in the adenosine route, causes severe combined immunodeficiency (SCID) by a similar mechanism.",
+      "clinical_es": "El déficit de PNP causa una inmunodeficiencia profunda de linfocitos T: se acumula desoxiguanosina, que se fosforila a dGTP y es tóxica para los T. El déficit de adenosina desaminasa, la enzima que actúa antes en la vía de la adenosina, causa inmunodeficiencia combinada grave (SCID) por un mecanismo similar.",
+      "refs": [
+        "lehninger-8e-22",
+        "ommbid"
+      ]
+    },
+    {
+      "id": 5,
+      "name": "Xanthine oxidase reaction (hypoxanthine)",
+      "enzyme": "Xanthine oxidase (xanthine oxidoreductase)",
+      "atp_change": 0,
+      "nadh_change": 0,
+      "fadh2_change": 0,
+      "description": "A molybdenum-containing enzyme hydroxylates hypoxanthine at C2, with O₂ as the electron acceptor, giving xanthine and hydrogen peroxide. In this form the enzyme uses O₂, so reactive oxygen species are a by-product.",
+      "substrates": [
+        {
+          "name": "Hypoxanthine",
+          "smiles": "O=c1[nH]cnc2[nH]cnc12",
+          "carbons": 5,
+          "name_es": "Hipoxantina"
+        },
+        {
+          "name": "O₂",
+          "smiles": "O=O",
+          "carbons": 0,
+          "name_es": "O₂"
+        }
+      ],
+      "products": [
+        {
+          "name": "Xanthine",
+          "smiles": "O=c1[nH]c(=O)c2[nH]cnc2[nH]1",
+          "carbons": 5,
+          "name_es": "Xantina"
+        },
+        {
+          "name": "H₂O₂",
+          "smiles": "OO",
+          "carbons": 0,
+          "name_es": "H₂O₂"
+        }
+      ],
+      "name_es": "Reacción de la xantina oxidasa (hipoxantina)",
+      "enzyme_es": "Xantina oxidasa (xantina oxidorreductasa)",
+      "description_es": "Una enzima con molibdeno hidroxila la hipoxantina en C2, con O₂ como aceptor de electrones, dando xantina y peróxido de hidrógeno. En esta forma la enzima usa O₂, de modo que se forman especies reactivas de oxígeno como subproducto.",
+      "ec": "1.17.3.2",
+      "compartment": "cytosol",
+      "cofactors": [
+        {
+          "name": "Molybdenum cofactor",
+          "name_es": "Cofactor de molibdeno"
+        },
+        {
+          "name": "FAD",
+          "name_es": "FAD",
+          "vitamin": "B₂"
+        }
+      ],
+      "clinical": "Allopurinol, a hypoxanthine analogue that is converted to oxypurinol, inhibits xanthine oxidase and is the standard drug for lowering urate in gout and in tumour lysis. Hypoxanthine and xanthine are more soluble than urate, so the load is excreted instead of crystallising.",
+      "clinical_es": "El alopurinol, un análogo de la hipoxantina que se convierte en oxipurinol, inhibe la xantina oxidasa y es el fármaco estándar para bajar el urato en la gota y en el síndrome de lisis tumoral. La hipoxantina y la xantina son más solubles que el urato, así que la carga se excreta en lugar de cristalizar.",
+      "refs": [
+        "lehninger-8e-22",
+        "ommbid"
+      ]
+    },
+    {
+      "id": 6,
+      "name": "Guanine deaminase reaction",
+      "enzyme": "Guanine deaminase (guanase)",
+      "atp_change": 0,
+      "nadh_change": 0,
+      "fadh2_change": 0,
+      "description": "Guanine arrives here from GMP by the same two steps as above (a nucleotidase to guanosine, then purine nucleoside phosphorylase to guanine; not drawn separately). Water replaces its C2 amino group, releasing ammonia and giving xanthine, where the adenine and guanine routes meet.",
+      "substrates": [
+        {
+          "name": "Guanine",
+          "smiles": "Nc1nc2[nH]cnc2c(=O)[nH]1",
+          "carbons": 5,
+          "name_es": "Guanina"
+        }
+      ],
+      "products": [
+        {
+          "name": "Xanthine",
+          "smiles": "O=c1[nH]c(=O)c2[nH]cnc2[nH]1",
+          "carbons": 5,
+          "name_es": "Xantina"
+        }
+      ],
+      "name_es": "Reacción de la guanina desaminasa",
+      "enzyme_es": "Guanina desaminasa (guanasa)",
+      "description_es": "La guanina llega aquí desde el GMP por los mismos dos pasos de arriba (una nucleotidasa hasta guanosina y luego la purina nucleósido fosforilasa hasta guanina; no se dibujan por separado). El agua sustituye a su grupo amino del C2, liberando amoníaco y dando xantina, donde se encuentran las rutas de la adenina y la guanina.",
+      "ec": "3.5.4.3",
+      "compartment": "cytosol",
+      "refs": [
+        "lehninger-8e-22"
+      ]
+    },
+    {
+      "id": 7,
+      "name": "Xanthine oxidase reaction (xanthine)",
+      "enzyme": "Xanthine oxidase (xanthine oxidoreductase)",
+      "atp_change": 0,
+      "nadh_change": 0,
+      "fadh2_change": 0,
+      "description": "The same enzyme hydroxylates xanthine at C8, giving uric acid. Urate is the end product in humans; it is excreted by the kidney, and a rise above about 6.8 mg/dL (its solubility limit) in plasma allows monosodium urate crystals to form.",
+      "substrates": [
+        {
+          "name": "Xanthine",
+          "smiles": "O=c1[nH]c(=O)c2[nH]cnc2[nH]1",
+          "carbons": 5,
+          "name_es": "Xantina"
+        },
+        {
+          "name": "O₂",
+          "smiles": "O=O",
+          "carbons": 0,
+          "name_es": "O₂"
+        }
+      ],
+      "products": [
+        {
+          "name": "Uric acid",
+          "smiles": "O=c1[nH]c(=O)c2[nH]c(=O)[nH]c2[nH]1",
+          "carbons": 5,
+          "name_es": "Ácido úrico"
+        },
+        {
+          "name": "H₂O₂",
+          "smiles": "OO",
+          "carbons": 0,
+          "name_es": "H₂O₂"
+        }
+      ],
+      "name_es": "Reacción de la xantina oxidasa (xantina)",
+      "enzyme_es": "Xantina oxidasa (xantina oxidorreductasa)",
+      "description_es": "La misma enzima hidroxila la xantina en C8 y da ácido úrico. El urato es el producto final en humanos; lo excreta el riñón, y un aumento plasmático por encima de unos 6,8 mg/dL (su límite de solubilidad) permite que se formen cristales de urato monosódico.",
+      "ec": "1.17.3.2",
+      "compartment": "cytosol",
+      "cofactors": [
+        {
+          "name": "Molybdenum cofactor",
+          "name_es": "Cofactor de molibdeno"
+        },
+        {
+          "name": "FAD",
+          "name_es": "FAD",
+          "vitamin": "B₂"
+        }
+      ],
+      "clinical": "Gout results from urate crystals in joints after chronic hyperuricaemia, from underexcretion (most cases) or overproduction. In Lesch–Nyhan syndrome, deficiency of the salvage enzyme HGPRT sends hypoxanthine and guanine to urate and causes severe gout, with neurological disease.",
+      "clinical_es": "La gota resulta de cristales de urato en las articulaciones tras una hiperuricemia crónica, por subexcreción (la mayoría) o sobreproducción. En el síndrome de Lesch–Nyhan, el déficit de la enzima de recuperación HGPRT envía hipoxantina y guanina al urato y causa gota grave, con enfermedad neurológica.",
+      "refs": [
+        "lehninger-8e-22",
+        "ommbid"
+      ]
+    }
+  ]
+}

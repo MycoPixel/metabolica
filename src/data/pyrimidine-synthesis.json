@@ -1,0 +1,409 @@
+{
+  "id": "pyrimidine-synthesis",
+  "name": "Pyrimidine Synthesis",
+  "subtitle": "Gln + CO₂ + Asp → UMP → CTP",
+  "color": "#1E40AF",
+  "active": true,
+  "name_es": "Síntesis de pirimidinas",
+  "subtitle_es": "Gln + CO₂ + Asp → UMP → CTP",
+  "refs": [
+    "lehninger-8e-22"
+  ],
+  "steps": [
+    {
+      "id": 1,
+      "name": "Building UMP and CTP from scratch, at a glance",
+      "enzyme": "",
+      "atp_change": 0,
+      "nadh_change": 0,
+      "fadh2_change": 0,
+      "specialContent": "note",
+      "description": "De novo pyrimidine synthesis builds the **ring first** and only then attaches it to ribose (purines do the opposite, building on ribose phosphate). Carbamoyl phosphate (from glutamine, CO₂ and 2 ATP) supplies C2 and N3; aspartate supplies N1, C4, C5 and C6. Closing the ring gives dihydroorotate, oxidised to **orotate**; PRPP then provides the ribose phosphate, and decarboxylation gives **UMP**. Two kinases make UTP and CTP synthetase turns it into CTP. In animals the first three reactions are one polypeptide (CAD) and the PRPP transfer and decarboxylation are two domains of another (UMP synthase), which keeps the intermediates channelled. The regulated step in animals is carbamoyl phosphate synthetase II.",
+      "substrates": [],
+      "products": [],
+      "name_es": "Construcción de UMP y CTP desde cero, de un vistazo",
+      "enzyme_es": "",
+      "description_es": "La síntesis de novo de pirimidinas construye **primero el anillo** y solo después lo une a la ribosa (las purinas hacen lo contrario, construyen sobre ribosa fosfato). El carbamoil fosfato (de glutamina, CO₂ y 2 ATP) aporta C2 y N3; el aspartato aporta N1, C4, C5 y C6. Al cerrarse el anillo se obtiene dihidroorotato, que se oxida a **orotato**; el PRPP aporta luego la ribosa fosfato y la descarboxilación da **UMP**. Dos quinasas forman UTP y la CTP sintetasa lo convierte en CTP. En animales las tres primeras reacciones son un solo polipéptido (CAD) y la transferencia de PRPP y la descarboxilación son dos dominios de otro (UMP sintasa), lo que canaliza los intermediarios. El paso regulado en animales es la carbamoil fosfato sintetasa II."
+    },
+    {
+      "id": 2,
+      "name": "Carbamoyl phosphate synthetase II reaction",
+      "enzyme": "Carbamoyl phosphate synthetase II (CPS II, part of CAD)",
+      "atp_change": -2,
+      "nadh_change": 0,
+      "fadh2_change": 0,
+      "description": "Glutamine gives up its amide nitrogen, bicarbonate (drawn as CO₂) is phosphorylated by one ATP and the carbamate is phosphorylated by a second, leaving carbamoyl phosphate. This is the cytosolic isozyme that uses glutamine and serves pyrimidine synthesis; the mitochondrial CPS I of the urea cycle uses ammonia and is a different gene.",
+      "substrates": [
+        {
+          "name": "Glutamine",
+          "smiles": "NC(=O)CCC(N)C(=O)O",
+          "carbons": 5,
+          "name_es": "Glutamina"
+        },
+        {
+          "name": "CO₂",
+          "smiles": "O=C=O",
+          "carbons": 1,
+          "name_es": "CO₂"
+        }
+      ],
+      "products": [
+        {
+          "name": "Carbamoyl phosphate",
+          "smiles": "NC(=O)OP(=O)(O)O",
+          "carbons": 1,
+          "name_es": "Carbamoil fosfato"
+        },
+        {
+          "name": "Glutamate",
+          "smiles": "NC(CCC(=O)O)C(=O)O",
+          "carbons": 5,
+          "name_es": "Glutamato"
+        }
+      ],
+      "name_es": "Reacción de la carbamoil fosfato sintetasa II",
+      "enzyme_es": "Carbamoil fosfato sintetasa II (CPS II, parte de CAD)",
+      "description_es": "La glutamina cede su nitrógeno amida, el bicarbonato (dibujado como CO₂) se fosforila con un ATP y el carbamato se fosforila con un segundo, quedando carbamoil fosfato. Es la isoenzima citosólica que usa glutamina y sirve a la síntesis de pirimidinas; la CPS I mitocondrial del ciclo de la urea usa amoníaco y es otro gen.",
+      "ec": "6.3.5.5",
+      "compartment": "cytosol",
+      "refs": [
+        "lehninger-8e-22"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "Aspartate transcarbamoylase reaction",
+      "enzyme": "Aspartate transcarbamoylase (ATCase, part of CAD)",
+      "atp_change": 0,
+      "nadh_change": 0,
+      "fadh2_change": 0,
+      "description": "The amino group of aspartate attacks carbamoyl phosphate, which transfers its carbamoyl group and releases phosphate. This is the committed step in bacteria, where ATCase is the classic allosteric enzyme (inhibited by CTP, activated by ATP).",
+      "substrates": [
+        {
+          "name": "Carbamoyl phosphate",
+          "smiles": "NC(=O)OP(=O)(O)O",
+          "carbons": 1,
+          "name_es": "Carbamoil fosfato"
+        },
+        {
+          "name": "Aspartate",
+          "smiles": "NC(CC(=O)O)C(=O)O",
+          "carbons": 4,
+          "name_es": "Aspartato"
+        }
+      ],
+      "products": [
+        {
+          "name": "N-Carbamoylaspartate",
+          "smiles": "NC(=O)NC(CC(=O)O)C(=O)O",
+          "carbons": 5,
+          "name_es": "N-Carbamoilaspartato"
+        }
+      ],
+      "name_es": "Reacción de la aspartato transcarbamoilasa",
+      "enzyme_es": "Aspartato transcarbamoilasa (ATCasa, parte de CAD)",
+      "description_es": "El grupo amino del aspartato ataca al carbamoil fosfato, que transfiere su grupo carbamoilo y libera fosfato. Es el paso comprometido en bacterias, donde la ATCasa es la enzima alostérica clásica (inhibida por CTP, activada por ATP).",
+      "ec": "2.1.3.2",
+      "compartment": "cytosol",
+      "clinical": "In ornithine transcarbamylase deficiency, carbamoyl phosphate leaves the mitochondrion and enters this pathway, so orotic acid is raised in urine together with hyperammonaemia. Orotate helps tell this urea-cycle defect from others.",
+      "clinical_es": "En el déficit de ornitina transcarbamilasa, el carbamoil fosfato sale de la mitocondria y entra en esta vía, de modo que aumenta el ácido orótico en orina junto con la hiperamonemia. El orotato ayuda a distinguir este defecto del ciclo de la urea de otros.",
+      "refs": [
+        "lehninger-8e-22",
+        "ommbid"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "Dihydroorotase reaction",
+      "enzyme": "Dihydroorotase (part of CAD)",
+      "atp_change": 0,
+      "nadh_change": 0,
+      "fadh2_change": 0,
+      "description": "The free amino group of carbamoylaspartate attacks the side-chain carboxyl and water is lost, closing the six-membered ring of dihydroorotate.",
+      "substrates": [
+        {
+          "name": "N-Carbamoylaspartate",
+          "smiles": "NC(=O)NC(CC(=O)O)C(=O)O",
+          "carbons": 5,
+          "name_es": "N-Carbamoilaspartato"
+        }
+      ],
+      "products": [
+        {
+          "name": "Dihydroorotate",
+          "smiles": "O=C1CC(C(=O)O)NC(=O)N1",
+          "carbons": 5,
+          "name_es": "Dihidroorotato"
+        }
+      ],
+      "name_es": "Reacción de la dihidroorotasa",
+      "enzyme_es": "Dihidroorotasa (parte de CAD)",
+      "description_es": "El grupo amino libre del carbamoilaspartato ataca al carboxilo de la cadena lateral y se pierde agua, cerrando el anillo de seis miembros del dihidroorotato.",
+      "ec": "3.5.2.3",
+      "compartment": "cytosol",
+      "refs": [
+        "lehninger-8e-22"
+      ]
+    },
+    {
+      "id": 5,
+      "name": "Dihydroorotate dehydrogenase reaction",
+      "enzyme": "Dihydroorotate dehydrogenase (DHODH)",
+      "atp_change": 0,
+      "nadh_change": 0,
+      "fadh2_change": 0,
+      "description": "The ring is oxidised to the aromatic orotate. DHODH is the only enzyme of the pathway in mitochondria: it sits on the outer face of the inner membrane and passes its electrons, through FMN, to ubiquinone (drawn only in words) and then to complex III, so pyrimidine synthesis is coupled to the respiratory chain.",
+      "substrates": [
+        {
+          "name": "Dihydroorotate",
+          "smiles": "O=C1CC(C(=O)O)NC(=O)N1",
+          "carbons": 5,
+          "name_es": "Dihidroorotato"
+        }
+      ],
+      "products": [
+        {
+          "name": "Orotate",
+          "smiles": "O=C1C=C(C(=O)O)NC(=O)N1",
+          "carbons": 5,
+          "name_es": "Orotato"
+        }
+      ],
+      "name_es": "Reacción de la dihidroorotato deshidrogenasa",
+      "enzyme_es": "Dihidroorotato deshidrogenasa (DHODH)",
+      "description_es": "El anillo se oxida a orotato aromático. La DHODH es la única enzima de la vía que está en la mitocondria: se sitúa en la cara externa de la membrana interna y pasa sus electrones, a través del FMN, a la ubiquinona (que solo se menciona, no se dibuja) y de ahí al complejo III, de modo que la síntesis de pirimidinas está acoplada a la cadena respiratoria.",
+      "ec": "1.3.5.2",
+      "compartment": "inner_membrane",
+      "cofactors": [
+        {
+          "name": "FMN",
+          "name_es": "FMN",
+          "vitamin": "B₂"
+        },
+        {
+          "name": "Ubiquinone (coenzyme Q)",
+          "name_es": "Ubiquinona (coenzima Q)"
+        }
+      ],
+      "clinical": "Leflunomide (its metabolite teriflunomide) inhibits DHODH and is used in rheumatoid arthritis and multiple sclerosis: activated lymphocytes depend on de novo pyrimidine synthesis for proliferation.",
+      "clinical_es": "La leflunomida (su metabolito teriflunomida) inhibe la DHODH y se usa en artritis reumatoide y esclerosis múltiple: los linfocitos activados dependen de la síntesis de novo de pirimidinas para proliferar.",
+      "refs": [
+        "lehninger-8e-22",
+        "ommbid"
+      ]
+    },
+    {
+      "id": 6,
+      "name": "Orotate phosphoribosyltransferase reaction",
+      "enzyme": "Orotate phosphoribosyltransferase (domain of UMP synthase)",
+      "atp_change": 0,
+      "nadh_change": 0,
+      "fadh2_change": 0,
+      "description": "Orotate takes the ribose 5-phosphate of PRPP, which releases pyrophosphate; hydrolysis of that pyrophosphate by pyrophosphatase pulls the reaction. The product is orotidine 5′-monophosphate (OMP), the first nucleotide of the pathway.",
+      "substrates": [
+        {
+          "name": "Orotate",
+          "smiles": "O=C1C=C(C(=O)O)NC(=O)N1",
+          "carbons": 5,
+          "name_es": "Orotato"
+        },
+        {
+          "name": "PRPP",
+          "smiles": "OC1C(O)C(OP(=O)(O)OP(=O)(O)O)OC1COP(=O)(O)O",
+          "carbons": 5,
+          "name_es": "PRPP"
+        }
+      ],
+      "products": [
+        {
+          "name": "Orotidine 5′-monophosphate (OMP)",
+          "smiles": "O=C(O)C1=CC(=O)NC(=O)N1C1OC(COP(=O)(O)O)C(O)C1O",
+          "carbons": 10,
+          "name_es": "Orotidina 5′-monofosfato (OMP)"
+        },
+        {
+          "name": "Pyrophosphate (PPi)",
+          "smiles": "OP(=O)(O)OP(=O)(O)O",
+          "carbons": 0,
+          "name_es": "Pirofosfato (PPi)"
+        }
+      ],
+      "name_es": "Reacción de la orotato fosforribosiltransferasa",
+      "enzyme_es": "Orotato fosforribosiltransferasa (dominio de la UMP sintasa)",
+      "description_es": "El orotato toma la ribosa 5-fosfato del PRPP, lo que libera pirofosfato; la hidrólisis de ese pirofosfato por la pirofosfatasa impulsa la reacción. El producto es orotidina 5′-monofosfato (OMP), el primer nucleótido de la vía.",
+      "ec": "2.4.2.10",
+      "compartment": "cytosol",
+      "refs": [
+        "lehninger-8e-22"
+      ]
+    },
+    {
+      "id": 7,
+      "name": "OMP decarboxylase reaction",
+      "enzyme": "OMP decarboxylase (domain of UMP synthase)",
+      "atp_change": 0,
+      "nadh_change": 0,
+      "fadh2_change": 0,
+      "description": "The carboxyl group of OMP is removed as CO₂, giving UMP. This enzyme uses no metal or cofactor and speeds the reaction by a factor of about 10¹⁷, one of the largest known rate enhancements.",
+      "substrates": [
+        {
+          "name": "Orotidine 5′-monophosphate (OMP)",
+          "smiles": "O=C(O)C1=CC(=O)NC(=O)N1C1OC(COP(=O)(O)O)C(O)C1O",
+          "carbons": 10,
+          "name_es": "Orotidina 5′-monofosfato (OMP)"
+        }
+      ],
+      "products": [
+        {
+          "name": "UMP",
+          "smiles": "O=C1C=CN(C(=O)N1)C1OC(COP(=O)(O)O)C(O)C1O",
+          "carbons": 9,
+          "name_es": "UMP"
+        },
+        {
+          "name": "CO₂",
+          "smiles": "O=C=O",
+          "carbons": 1,
+          "name_es": "CO₂"
+        }
+      ],
+      "name_es": "Reacción de la OMP descarboxilasa",
+      "enzyme_es": "OMP descarboxilasa (dominio de la UMP sintasa)",
+      "description_es": "El grupo carboxilo del OMP se elimina como CO₂ y se obtiene UMP. Esta enzima no usa metal ni cofactor y acelera la reacción unas 10¹⁷ veces, uno de los mayores aumentos de velocidad conocidos.",
+      "ec": "4.1.1.23",
+      "compartment": "cytosol",
+      "clinical": "Hereditary orotic aciduria (UMP synthase deficiency) causes megaloblastic anaemia that does not respond to vitamin B₁₂ or folate, with orotic acid crystals in urine. It is treated with uridine, which bypasses the block and also feeds back to shut off CPS II.",
+      "clinical_es": "La aciduria orótica hereditaria (déficit de UMP sintasa) causa anemia megaloblástica que no responde a vitamina B₁₂ ni folato, con cristales de ácido orótico en orina. Se trata con uridina, que evita el bloqueo y además inhibe por retroalimentación a la CPS II.",
+      "refs": [
+        "lehninger-8e-22",
+        "ommbid"
+      ]
+    },
+    {
+      "id": 8,
+      "name": "UMP kinase reaction",
+      "enzyme": "UMP/CMP kinase",
+      "atp_change": -1,
+      "nadh_change": 0,
+      "fadh2_change": 0,
+      "description": "ATP gives a phosphate to UMP, making UDP. The same enzyme handles CMP, so it serves both pyrimidine nucleotides.",
+      "substrates": [
+        {
+          "name": "UMP",
+          "smiles": "O=C1C=CN(C(=O)N1)C1OC(COP(=O)(O)O)C(O)C1O",
+          "carbons": 9,
+          "name_es": "UMP"
+        }
+      ],
+      "products": [
+        {
+          "name": "UDP",
+          "smiles": "O=C1C=CN(C(=O)N1)C1OC(COP(=O)(O)OP(=O)(O)O)C(O)C1O",
+          "carbons": 9,
+          "name_es": "UDP"
+        }
+      ],
+      "name_es": "Reacción de la UMP quinasa",
+      "enzyme_es": "UMP/CMP quinasa",
+      "description_es": "El ATP cede un fosfato al UMP, formando UDP. La misma enzima trata el CMP, por lo que sirve a ambos nucleótidos de pirimidina.",
+      "ec": "2.7.4.14",
+      "compartment": "cytosol",
+      "refs": [
+        "lehninger-8e-22"
+      ]
+    },
+    {
+      "id": 9,
+      "name": "Nucleoside diphosphate kinase reaction",
+      "enzyme": "Nucleoside diphosphate kinase",
+      "atp_change": -1,
+      "nadh_change": 0,
+      "fadh2_change": 0,
+      "description": "A non-specific kinase, via a phosphorylated histidine in the enzyme, moves the terminal phosphate of ATP to UDP, giving UTP. The reaction is reversible, so the NTP/NDP ratios of the cell stay near equilibrium with ATP.",
+      "substrates": [
+        {
+          "name": "UDP",
+          "smiles": "O=C1C=CN(C(=O)N1)C1OC(COP(=O)(O)OP(=O)(O)O)C(O)C1O",
+          "carbons": 9,
+          "name_es": "UDP"
+        }
+      ],
+      "products": [
+        {
+          "name": "UTP",
+          "smiles": "O=C1C=CN(C(=O)N1)C1OC(COP(=O)(O)OP(=O)(O)OP(=O)(O)O)C(O)C1O",
+          "carbons": 9,
+          "name_es": "UTP"
+        }
+      ],
+      "name_es": "Reacción de la nucleósido difosfato quinasa",
+      "enzyme_es": "Nucleósido difosfato quinasa",
+      "description_es": "Una quinasa poco específica, mediante una histidina fosforilada de la enzima, pasa el fosfato terminal del ATP al UDP, dando UTP. La reacción es reversible, de modo que las relaciones NTP/NDP de la célula quedan cerca del equilibrio con el ATP.",
+      "ec": "2.7.4.6",
+      "compartment": "cytosol",
+      "refs": [
+        "lehninger-8e-22"
+      ]
+    },
+    {
+      "id": 10,
+      "name": "CTP synthetase reaction",
+      "enzyme": "CTP synthetase",
+      "atp_change": -1,
+      "nadh_change": 0,
+      "fadh2_change": 0,
+      "description": "ATP phosphorylates the 4-oxygen of UTP, and ammonia from glutamine replaces that phosphate, turning the carbonyl into an amino group and giving CTP. It is activated by GTP and inhibited by its product CTP, which balances the pools of the two nucleotides.",
+      "substrates": [
+        {
+          "name": "UTP",
+          "smiles": "O=C1C=CN(C(=O)N1)C1OC(COP(=O)(O)OP(=O)(O)OP(=O)(O)O)C(O)C1O",
+          "carbons": 9,
+          "name_es": "UTP"
+        },
+        {
+          "name": "Glutamine",
+          "smiles": "NC(=O)CCC(N)C(=O)O",
+          "carbons": 5,
+          "name_es": "Glutamina"
+        }
+      ],
+      "products": [
+        {
+          "name": "CTP",
+          "smiles": "NC1=NC(=O)N(C=C1)C1OC(COP(=O)(O)OP(=O)(O)OP(=O)(O)O)C(O)C1O",
+          "carbons": 9,
+          "name_es": "CTP"
+        },
+        {
+          "name": "Glutamate",
+          "smiles": "NC(CCC(=O)O)C(=O)O",
+          "carbons": 5,
+          "name_es": "Glutamato"
+        }
+      ],
+      "name_es": "Reacción de la CTP sintetasa",
+      "enzyme_es": "CTP sintetasa",
+      "description_es": "El ATP fosforila el oxígeno 4 del UTP y el amoníaco de la glutamina sustituye a ese fosfato, convirtiendo el carbonilo en un grupo amino y dando CTP. La activa el GTP y la inhibe su producto, el CTP, lo que equilibra los conjuntos de ambos nucleótidos.",
+      "ec": "6.3.4.2",
+      "compartment": "cytosol",
+      "refs": [
+        "lehninger-8e-22"
+      ]
+    },
+    {
+      "id": 11,
+      "name": "What it costs, and what it is for",
+      "enzyme": "",
+      "atp_change": 0,
+      "nadh_change": 0,
+      "fadh2_change": 0,
+      "specialContent": "note",
+      "description": "From glutamine, CO₂ and aspartate to UMP the pathway spends 2 ATP (in CPS II) plus the two ATP-equivalents used to make PRPP, which are not drawn here; the last three reactions (UMP kinase, nucleoside diphosphate kinase and CTP synthetase) spend one ATP each. The pyrimidines for DNA are made by reducing the ribose of the diphosphates (ribonucleotide reductase), and thymidylate by thymidylate synthase, neither shown here. Rapidly dividing cells depend on this pathway, which is why DHODH, thymidylate synthase and ribonucleotide reductase are targets for immunosuppressants and cancer drugs.",
+      "substrates": [],
+      "products": [],
+      "name_es": "Qué cuesta y para qué sirve",
+      "enzyme_es": "",
+      "description_es": "Desde glutamina, CO₂ y aspartato hasta UMP la vía gasta 2 ATP (en la CPS II) más los dos equivalentes de ATP usados para hacer PRPP, que no se dibujan aquí; el las tres últimas reacciones (UMP quinasa, nucleósido difosfato quinasa y CTP sintetasa) gastan un ATP cada una. Las pirimidinas del ADN se hacen reduciendo la ribosa de los difosfatos (ribonucleótido reductasa), y el timidilato con la timidilato sintasa, nada de lo cual se muestra aquí. Las células que se dividen rápido dependen de esta vía, por eso la DHODH, la timidilato sintasa y la ribonucleótido reductasa son dianas de inmunosupresores y fármacos contra el cáncer."
+    }
+  ]
+}

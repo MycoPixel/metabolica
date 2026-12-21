@@ -1,5 +1,5 @@
 {
-  "_comment": "Layout and links for the pathway map screen. Coordinates live in a 1000 x 640 box. 'both' draws an arrowhead at each end. Validated by scripts/validate-data.mjs.",
+  "_comment": "Layout and links for the pathway map screen. Coordinates live in a 1000 x 720 box (y runs from -80 to 640). 'both' draws an arrowhead at each end. Validated by scripts/validate-data.mjs.",
   "nodes": [
     { "id": "glycogenesis", "x": 90, "y": 80 },
     { "id": "glycogenolysis", "x": 90, "y": 200 },
@@ -20,7 +20,9 @@
     { "id": "urea", "x": 900, "y": 450 },
     { "id": "glyoxylate-cycle", "x": 520, "y": 440 },
     { "id": "polyol-pathway", "x": 430, "y": 272 },
-    { "id": "cholesterol-synthesis", "x": 690, "y": 70 }
+    { "id": "cholesterol-synthesis", "x": 690, "y": 70 },
+    { "id": "pyrimidine-synthesis", "x": 190, "y": -10 },
+    { "id": "purine-catabolism", "x": 410, "y": -10 }
   ],
   "edges": [
     { "from": "glycogenolysis", "to": "glycolysis", "via": "Glucose 6-phosphate", "via_es": "Glucosa 6-fosfato" },
@@ -52,6 +54,8 @@
     { "from": "glycolysis", "to": "polyol-pathway", "both": true, "via": "Glucose goes out as sorbitol; fructose comes back (as fructose 6-phosphate or fructose 1-phosphate)", "via_es": "La glucosa sale como sorbitol; la fructosa vuelve (como fructosa 6-fosfato o fructosa 1-fosfato)" },
     { "from": "tca", "to": "cholesterol-synthesis", "via": "Citrate (carries acetyl-CoA out of the mitochondrion)", "via_es": "Citrato (saca el acetil-CoA de la mitocondria)" },
     { "from": "fatty-acid-synthesis", "to": "cholesterol-synthesis", "both": true, "via": "Compete for the same cytosolic acetyl-CoA and NADPH", "via_es": "Compiten por el mismo acetil-CoA y NADPH citosólicos" },
+    { "from": "ppp", "to": "pyrimidine-synthesis", "via": "Ribose 5-phosphate, as PRPP", "via_es": "Ribosa 5-fosfato, como PRPP" },
+    { "from": "purine-catabolism", "to": "ppp", "via": "Ribose 1-phosphate (becomes ribose 5-phosphate)", "via_es": "Ribosa 1-fosfato (se convierte en ribosa 5-fosfato)" },
     { "from": "urea", "to": "tca", "both": true, "via": "Fumarate and aspartate (the Krebs bicycle)", "via_es": "Fumarato y aspartato (la bicicleta de Krebs)" }
   ]
 }
