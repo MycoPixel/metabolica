@@ -1,9 +1,6 @@
 {
   "exceptions": {
-    "etc:6": "ATP synthase is drawn as ADP -> ATP with atp_change 2.5, the P/O ratio per NADH, which is a yield per electron pair and not a stoichiometric coefficient",
-    "glycogenesis:5": "Glycogen is drawn with one identical simplified SMILES for the chain before and after (a single glucosyl unit), so adding or removing a residue cannot balance atom by atom",
-    "glycogenolysis:2": "Same simplification as glycogenesis:5: the glycogen chain SMILES is not extended or shortened by one residue",
-    "glycogenolysis:4": "Same simplification: the debranching step moves a block of glucosyl residues between chains that are drawn with the same SMILES"
+    "etc:6": "ATP synthase is drawn as ADP -> ATP with atp_change 2.5, the P/O ratio per NADH, which is a yield per electron pair and not a stoichiometric coefficient"
   },
   "phosphate_as_substrate": {
     "glycolysis:7": "GAPDH: glyceraldehyde-3-phosphate + NAD+ + Pi -> 1,3-bisphosphoglycerate + NADH (Pi is a true substrate)",

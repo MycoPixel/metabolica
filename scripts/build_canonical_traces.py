@@ -171,6 +171,22 @@ f("kl-scot-no-ketone-carbon", "ketolysis", 3, "products", "Succinate", None, Non
 f("kl-thiolase-methyl", "ketolysis", 4, "products", "Acetyl-CoA", "[CH3]", "B4/B2", T, L8 + " ch. 17", "Thiolase cuts between C2 and C3: each acetyl-CoA methyl is C4 or C2 (the two acetyl-CoA are identical).", "La tiolasa corta entre C2 y C3: cada metilo de acetil-CoA es el C4 o el C2 (los dos acetil-CoA son idénticos).")
 f("kl-thiolase-carbonyl", "ketolysis", 4, "products", "Acetyl-CoA", "[CX3]=O", "B3/B1", T, L8 + " ch. 17", "Each acetyl-CoA carbonyl is C3 or C1.", "Cada carbonilo de acetil-CoA es el C3 o el C1.")
 
+# ---- Glycogen: numbers are the positions in each glucosyl residue (C1-C6), every residue numbered separately
+PHOS_C1 = "[CX4;R]([OX2][PX4])"
+PHOS_C6 = "[CH2][OX2][PX4]"
+TERMINAL_C1 = "[CX4;R;$([CX4;R]1([OX2][CX4;R])[OX2;R][CX4;R]([CH2][OX2H])[CX4;R]([OX2H])[CX4;R]([OX2H])[CX4;R]1[OX2H])]"
+f("gs-pgm-g6p-c6", "glycogenesis", 2, "substrates", "Glucose-6-phosphate", PHOS_C6, "6", T, L8 + " ch. 15", "Glucose 6-phosphate carries its phosphate on C6.", "La glucosa 6-fosfato lleva el fosfato en el C6.")
+f("gs-pgm-g1p-c1", "glycogenesis", 2, "products", "Glucose-1-phosphate", PHOS_C1, "1", T, L8 + " ch. 15", "Phosphoglucomutase leaves the phosphate on C1, the anomeric carbon.", "La fosfoglucomutasa deja el fosfato en el C1, el carbono anomérico.")
+f("gs-uppase-udpg-c1", "glycogenesis", 3, "products", "UDP-glucose", "[CX4;R]([OX2][#0])", "1", T, L8 + " ch. 15", "UDP is attached to the anomeric carbon (C1) of glucose.", "El UDP está unido al carbono anomérico (C1) de la glucosa.")
+f("gs-synthase-new-c1", "glycogenesis", 5, "products", "Glycogen (n+1 residues)", TERMINAL_C1, "1", T, L8 + " ch. 15", "The glucose added by glycogen synthase joins through its C1 (α-1,4 bond to the 4-OH of the chain end), and its own 4-OH is the new free end.", "La glucosa añadida por la glucógeno sintasa se une por su C1 (enlace α-1,4 al 4-OH del extremo de la cadena) y su propio 4-OH es el nuevo extremo libre.")
+f("gs-branch-c6", "glycogenesis", 7, "products", "Glycogen (new α-1,6 branch point)", "[CH2;$(C[OX2][CX4;R])]", "6", T, L8 + " ch. 15", "The branch is attached to the C6 oxygen of a residue inside the chain.", "La rama se une al oxígeno del C6 de un residuo del interior de la cadena.")
+f("gs-branch-c1", "glycogenesis", 7, "products", "Glycogen (new α-1,6 branch point)", "[CX4;R;$([CX4;R]([OX2][CH2])[OX2;R])]", "1", T, L8 + " ch. 15", "The transferred block joins the branch point through its C1 (α-1,6 bond).", "El bloque transferido se une al punto de ramificación por su C1 (enlace α-1,6).")
+f("gl-gp-g1p-c1", "glycogenolysis", 2, "products", "Glucose-1-phosphate", PHOS_C1, "1", T, L8 + " ch. 15", "Phosphorolysis puts the phosphate on C1 of the residue released from the chain end.", "La fosforólisis pone el fosfato en el C1 del residuo liberado del extremo de la cadena.")
+f("gl-debranch-glucose-c1", "glycogenolysis", 4, "products", "Glucose", ANOMERIC, "1", T, L8 + " ch. 15", "The free glucose released at the branch point is the residue that was α-1,6-linked, so it leaves from its C1.", "La glucosa libre que sale en el punto de ramificación es el residuo unido por α-1,6, por lo que sale por su C1.")
+f("gl-debranch-c6-free", "glycogenolysis", 4, "products", "Branch-point residue with a free 6-OH", CH2OH, "6", T, L8 + " ch. 15", "Hydrolysing the α-1,6 bond leaves a free 6-OH on the branch-point residue.", "La hidrólisis del enlace α-1,6 deja un 6-OH libre en el residuo del punto de ramificación.")
+f("gl-pgm-g1p-c1", "glycogenolysis", 5, "substrates", "Glucose-1-phosphate", PHOS_C1, "1", T, L8 + " ch. 15", "Phosphoglucomutase starts from the phosphate on C1.", "La fosfoglucomutasa parte del fosfato en el C1.")
+f("gl-pgm-g6p-c6", "glycogenolysis", 5, "products", "Glucose-6-phosphate", PHOS_C6, "6", T, L8 + " ch. 15", "and moves it to C6.", "y lo traslada al C6.")
+
 out = Path(__file__).resolve().parents[1] / "src/data/shared/canonicalTraces.json"
 ids = [x["id"] for x in FACTS]
 assert len(ids) == len(set(ids)), "duplicate ids"

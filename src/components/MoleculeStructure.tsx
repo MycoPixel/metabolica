@@ -144,14 +144,13 @@ export default function MoleculeStructure({ smiles, size = 176, isDark, groupLab
           }
 
           if (groupLabel) {
-            // Find the wildcard atom's text and swap "*" for the real label.
+            // Find every wildcard atom's text and swap "*" for the real label (a few molecules have several).
             const tspans = svg.querySelectorAll("tspan");
             for (const tspan of Array.from(tspans)) {
               if (tspan.textContent?.trim() === "*") {
                 tspan.textContent = groupLabel;
                 const textEl = tspan.closest("text");
                 textEl?.setAttribute("font-weight", "600");
-                break;
               }
             }
 

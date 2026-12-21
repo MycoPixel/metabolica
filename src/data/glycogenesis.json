@@ -4,6 +4,15 @@
   "subtitle": "Glucose-6-P → Glycogen",
   "color": "#4338CA",
   "active": true,
+  "name_es": "Glucogénesis",
+  "subtitle_es": "Glucosa-6-P → Glucógeno",
+  "refs": [
+    "lehninger-8e-15"
+  ],
+  "carbonNumbering": {
+    "en": "Each number is the position of that carbon in its own glucose residue (C1–C6). In the chain fragments every residue is numbered separately, so each number appears once per residue drawn.",
+    "es": "Cada número es la posición de ese carbono en su propio residuo de glucosa (C1–C6). En los fragmentos de cadena cada residuo se numera por separado, así que cada número aparece una vez por residuo dibujado."
+  },
   "steps": [
     {
       "id": 1,
@@ -33,7 +42,15 @@
           "name": "Glucose-6-phosphate",
           "smiles": "OC1C(O)C(O)C(O)C(COP(=O)(O)O)O1",
           "carbons": 6,
-          "name_es": "Glucosa-6-fosfato"
+          "name_es": "Glucosa-6-fosfato",
+          "carbonLabels": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6"
+          ]
         }
       ],
       "products": [
@@ -41,7 +58,15 @@
           "name": "Glucose-1-phosphate",
           "smiles": "O=P(O)(O)OC1C(O)C(O)C(O)C(CO)O1",
           "carbons": 6,
-          "name_es": "Glucosa-1-fosfato"
+          "name_es": "Glucosa-1-fosfato",
+          "carbonLabels": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6"
+          ]
         }
       ],
       "name_es": "Reacción de la fosfoglucomutasa",
@@ -79,7 +104,15 @@
           "name": "Glucose-1-phosphate",
           "smiles": "O=P(O)(O)OC1C(O)C(O)C(O)C(CO)O1",
           "carbons": 6,
-          "name_es": "Glucosa-1-fosfato"
+          "name_es": "Glucosa-1-fosfato",
+          "carbonLabels": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6"
+          ]
         }
       ],
       "products": [
@@ -89,7 +122,15 @@
           "groupLabel": "UDP",
           "carbons": 6,
           "approximateCarbons": true,
-          "name_es": "UDP-glucosa"
+          "name_es": "UDP-glucosa",
+          "carbonLabels": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6"
+          ]
         }
       ],
       "name_es": "Reacción de la UDP-glucosa pirofosforilasa",
@@ -116,7 +157,15 @@
           "groupLabel": "UDP",
           "carbons": 6,
           "approximateCarbons": true,
-          "name_es": "UDP-glucosa"
+          "name_es": "UDP-glucosa",
+          "carbonLabels": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6"
+          ]
         },
         {
           "name": "Glycogenin (Tyr-195)",
@@ -127,12 +176,20 @@
       ],
       "products": [
         {
-          "name": "Glycogenin primer (~8 glucose residues)",
-          "smiles": "*OC1C(O)C(O)C(O)C(CO)O1",
-          "groupLabel": "α-1,4",
+          "name": "Glycogenin–glucose (first residue of the primer)",
+          "smiles": "*OC1OC(CO)C(O)C(O)C1O",
+          "groupLabel": "Glycogenin",
           "carbons": 6,
           "approximateCarbons": true,
-          "name_es": "Cebador de glucogenina (~8 residuos de glucosa)"
+          "name_es": "Glucogenina–glucosa (primer residuo del cebador)",
+          "carbonLabels": [
+            "1",
+            "5",
+            "6",
+            "4",
+            "3",
+            "2"
+          ]
         }
       ],
       "ec": "2.4.1.186",
@@ -147,7 +204,7 @@
       "atp_change": 0,
       "nadh_change": 0,
       "fadh2_change": 0,
-      "description": "The pathway's committed, rate-limiting step. Glycogen synthase transfers the glucose from UDP-glucose onto the C4 hydroxyl of the growing chain's non-reducing end, forming a new α-1,4 glycosidic bond and releasing UDP. It can only extend an existing chain — it needs a small primer to start from, provided by the protein glycogenin. Glycogen synthase is switched on by insulin (via dephosphorylation) and switched off by glucagon and epinephrine, the mirror image of how glycogen phosphorylase is regulated.",
+      "description": "The pathway's committed, rate-limiting step. Glycogen synthase transfers the glucose from UDP-glucose onto the C4 hydroxyl of the growing chain's non-reducing end, forming a new α-1,4 glycosidic bond and releasing UDP. It can only extend an existing chain — it needs a small primer to start from, provided by the protein glycogenin. Glycogen synthase is switched on by insulin (via dephosphorylation) and switched off by glucagon and epinephrine, the mirror image of how glycogen phosphorylase is regulated. Only the last residues of the chain are drawn; the label stands for the rest of it.",
       "substrates": [
         {
           "name": "UDP-glucose",
@@ -155,30 +212,72 @@
           "groupLabel": "UDP",
           "carbons": 6,
           "approximateCarbons": true,
-          "name_es": "UDP-glucosa"
+          "name_es": "UDP-glucosa",
+          "carbonLabels": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6"
+          ]
         },
         {
           "name": "Glycogen (n residues)",
-          "smiles": "*OC1C(O)C(O)C(O)C(CO)O1",
-          "groupLabel": "(n)",
-          "carbons": 6,
+          "smiles": "*OC1OC(CO)C(OC2OC(CO)C(O)C(O)C2O)C(O)C1O",
+          "groupLabel": "(n−2)",
+          "carbons": 12,
           "approximateCarbons": true,
-          "name_es": "Glucógeno (n residuos)"
+          "name_es": "Glucógeno (n residuos)",
+          "carbonLabels": [
+            "1",
+            "5",
+            "6",
+            "4",
+            "1",
+            "5",
+            "6",
+            "4",
+            "3",
+            "2",
+            "3",
+            "2"
+          ]
         }
       ],
       "products": [
         {
           "name": "Glycogen (n+1 residues)",
-          "smiles": "*OC1C(O)C(O)C(O)C(CO)O1",
-          "groupLabel": "(n+1)",
-          "carbons": 6,
+          "smiles": "*OC1OC(CO)C(OC2OC(CO)C(OC3OC(CO)C(O)C(O)C3O)C(O)C2O)C(O)C1O",
+          "groupLabel": "(n−2)",
+          "carbons": 18,
           "approximateCarbons": true,
-          "name_es": "Glucógeno (n+1 residuos)"
+          "name_es": "Glucógeno (n+1 residuos)",
+          "carbonLabels": [
+            "1",
+            "5",
+            "6",
+            "4",
+            "1",
+            "5",
+            "6",
+            "4",
+            "1",
+            "5",
+            "6",
+            "4",
+            "3",
+            "2",
+            "3",
+            "2",
+            "3",
+            "2"
+          ]
         }
       ],
       "name_es": "Reacción de la glucógeno sintasa",
       "enzyme_es": "Glucógeno sintasa",
-      "description_es": "El paso comprometido y limitante de la velocidad de la vía. La glucógeno sintasa transfiere la glucosa de la UDP-glucosa hacia el hidroxilo C4 del extremo no reductor de la cadena en crecimiento, formando un nuevo enlace glicosídico α-1,4 y liberando UDP. Solo puede extender una cadena ya existente — necesita un pequeño cebador desde el cual comenzar, proporcionado por la proteína glucogenina. La glucógeno sintasa se activa por la insulina (mediante desfosforilación) y se inactiva por el glucagón y la epinefrina, la imagen especular de cómo se regula la glucógeno fosforilasa.",
+      "description_es": "El paso comprometido y limitante de la velocidad de la vía. La glucógeno sintasa transfiere la glucosa de la UDP-glucosa hacia el hidroxilo C4 del extremo no reductor de la cadena en crecimiento, formando un nuevo enlace glicosídico α-1,4 y liberando UDP. Solo puede extender una cadena ya existente — necesita un pequeño cebador desde el cual comenzar, proporcionado por la proteína glucogenina. La glucógeno sintasa se activa por la insulina (mediante desfosforilación) y se inactiva por el glucagón y la epinefrina, la imagen especular de cómo se regula la glucógeno fosforilasa. Solo se dibujan los últimos residuos de la cadena; la etiqueta representa el resto.",
       "ec": "2.4.1.11",
       "compartment": "cytosol",
       "clinical": "Liver glycogen synthase (GYS2) deficiency is glycogen storage disease 0: fasting hypoglycaemia and ketosis with post-meal hyperglycaemia and hyperlactataemia, with little glycogen stored.",
@@ -210,30 +309,70 @@
       "atp_change": 0,
       "nadh_change": 0,
       "fadh2_change": 0,
-      "description": "Once a chain reaches about eleven residues, the branching enzyme snaps off a block of roughly seven glucose units from its end and reattaches it partway along the same or a nearby chain, this time through an α-1,6 bond instead of α-1,4. Each new branch point creates a fresh non-reducing end that glycogen synthase can keep extending, and — just as importantly — that glycogen phosphorylase can later attack independently. More branches mean more simultaneous release points, which is exactly what makes glycogen useful for a fast glucose supply.",
+      "description": "Once a chain reaches about eleven residues, the branching enzyme snaps off a block of roughly seven glucose units from its end and reattaches it partway along the same or a nearby chain, this time through an α-1,6 bond instead of α-1,4. Each new branch point creates a fresh non-reducing end that glycogen synthase can keep extending, and — just as importantly — that glycogen phosphorylase can later attack independently. More branches mean more simultaneous release points, which is exactly what makes glycogen useful for a fast glucose supply. In the drawing, the last residue stands for the block that is moved: its C1 leaves the C4 oxygen of the neighbouring residue and joins the C6 oxygen of the residue three places in.",
       "substrates": [
         {
           "name": "Glycogen (unbranched stretch)",
-          "smiles": "*OC1C(O)C(O)C(O)C(CO)O1",
-          "groupLabel": "α-1,4",
-          "carbons": 6,
+          "smiles": "*OC1OC(CO)C(OC2OC(CO)C(OC3OC(CO)C(O)C(O)C3O)C(O)C2O)C(O)C1O",
+          "groupLabel": "(n−3)",
+          "carbons": 18,
           "approximateCarbons": true,
-          "name_es": "Glucógeno (tramo sin ramificar)"
+          "name_es": "Glucógeno (tramo sin ramificar)",
+          "carbonLabels": [
+            "1",
+            "5",
+            "6",
+            "4",
+            "1",
+            "5",
+            "6",
+            "4",
+            "1",
+            "5",
+            "6",
+            "4",
+            "3",
+            "2",
+            "3",
+            "2",
+            "3",
+            "2"
+          ]
         }
       ],
       "products": [
         {
           "name": "Glycogen (new α-1,6 branch point)",
-          "smiles": "*OC1C(O)C(O)C(O)C(CO)O1",
-          "groupLabel": "α-1,6",
-          "carbons": 6,
+          "smiles": "*OC1OC(COC3OC(CO)C(O)C(O)C3O)C(OC2OC(CO)C(O)C(O)C2O)C(O)C1O",
+          "groupLabel": "(n−3)",
+          "carbons": 18,
           "approximateCarbons": true,
-          "name_es": "Glucógeno (nuevo punto de ramificación α-1,6)"
+          "name_es": "Glucógeno (nuevo punto de ramificación α-1,6)",
+          "carbonLabels": [
+            "1",
+            "5",
+            "6",
+            "1",
+            "5",
+            "6",
+            "4",
+            "3",
+            "2",
+            "4",
+            "1",
+            "5",
+            "6",
+            "4",
+            "3",
+            "2",
+            "3",
+            "2"
+          ]
         }
       ],
       "name_es": "Reacción de la enzima ramificadora",
       "enzyme_es": "Enzima ramificadora del glucógeno (amilo-(1,4→1,6)-transglucosilasa)",
-      "description_es": "Una vez que una cadena alcanza unos once residuos, la enzima ramificadora corta un bloque de aproximadamente siete unidades de glucosa desde su extremo y lo reinserta a mitad de camino en la misma cadena o en una cercana, esta vez mediante un enlace α-1,6 en lugar de α-1,4. Cada nuevo punto de ramificación crea un extremo no reductor nuevo que la glucógeno sintasa puede seguir extendiendo y — igual de importante — que la glucógeno fosforilasa podrá atacar después de forma independiente. Más ramificaciones significan más puntos de liberación simultáneos, que es exactamente lo que hace útil al glucógeno para un suministro rápido de glucosa.",
+      "description_es": "Una vez que una cadena alcanza unos once residuos, la enzima ramificadora corta un bloque de aproximadamente siete unidades de glucosa desde su extremo y lo reinserta a mitad de camino en la misma cadena o en una cercana, esta vez mediante un enlace α-1,6 en lugar de α-1,4. Cada nuevo punto de ramificación crea un extremo no reductor nuevo que la glucógeno sintasa puede seguir extendiendo y — igual de importante — que la glucógeno fosforilasa podrá atacar después de forma independiente. Más ramificaciones significan más puntos de liberación simultáneos, que es exactamente lo que hace útil al glucógeno para un suministro rápido de glucosa. En el dibujo, el último residuo representa el bloque que se mueve: su C1 deja el oxígeno del C4 del residuo vecino y se une al oxígeno del C6 del residuo situado tres posiciones más adentro.",
       "ec": "2.4.1.18",
       "compartment": "cytosol",
       "clinical": "Branching-enzyme (GBE1) deficiency is glycogen storage disease IV (Andersen): long, unbranched, poorly soluble glycogen causes hepatosplenomegaly and progressive cirrhosis.",
@@ -243,10 +382,5 @@
         "ommbid"
       ]
     }
-  ],
-  "name_es": "Glucogénesis",
-  "subtitle_es": "Glucosa-6-P → Glucógeno",
-  "refs": [
-    "lehninger-8e-15"
   ]
 }

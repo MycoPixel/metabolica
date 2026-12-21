@@ -21,7 +21,7 @@ const NOTES: Record<Lang, { title: string; text: string }[]> = {
     },
     {
       title: "Atom balance",
-      text: "Every reaction step is checked automatically with RDKit: atoms and charge must balance. Four steps are listed as known exceptions, each with its reason: ATP synthase (a yield per electron pair, not a stoichiometry) and three glycogen steps (glycogen is drawn as a single simplified residue). Two further steps take inorganic phosphate as a true substrate and are handled explicitly.",
+      text: "Every reaction step is checked automatically with RDKit: atoms and charge must balance. One step is listed as a known exception, with its reason: ATP synthase (a yield per electron pair, not a stoichiometry). Glycogen steps are drawn as the last residues of a chain and balance atom by atom. Two further steps take inorganic phosphate as a true substrate and are handled explicitly.",
     },
     {
       title: "Free-energy values (ΔG°′)",
@@ -47,7 +47,7 @@ const NOTES: Record<Lang, { title: string; text: string }[]> = {
     },
     {
       title: "Balance de átomos",
-      text: "Cada reacción se comprueba automáticamente con RDKit: los átomos y la carga deben balancear. Cuatro pasos figuran como excepciones conocidas, cada una con su motivo: la ATP sintasa (un rendimiento por par de electrones, no una estequiometría) y tres pasos del glucógeno (el glucógeno se dibuja como un único residuo simplificado). Otros dos pasos toman fosfato inorgánico como sustrato real y se tratan de forma explícita.",
+      text: "Cada reacción se comprueba automáticamente con RDKit: los átomos y la carga deben balancear. Un paso figura como excepción conocida, con su motivo: la ATP sintasa (un rendimiento por par de electrones, no una estequiometría). Los pasos del glucógeno se dibujan como los últimos residuos de una cadena y balancean átomo por átomo. Otros dos pasos toman fosfato inorgánico como sustrato real y se tratan de forma explícita.",
     },
     {
       title: "Valores de energía libre (ΔG°′)",

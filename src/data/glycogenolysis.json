@@ -4,6 +4,15 @@
   "subtitle": "Glycogen → Glucose-6-P",
   "color": "#A16207",
   "active": true,
+  "name_es": "Glucogenólisis",
+  "subtitle_es": "Glucógeno → Glucosa-6-P",
+  "refs": [
+    "lehninger-8e-15"
+  ],
+  "carbonNumbering": {
+    "en": "Each number is the position of that carbon in its own glucose residue (C1–C6). In the chain fragments every residue is numbered separately, so each number appears once per residue drawn.",
+    "es": "Cada número es la posición de ese carbono en su propio residuo de glucosa (C1–C6). En los fragmentos de cadena cada residuo se numera por separado, así que cada número aparece una vez por residuo dibujado."
+  },
   "steps": [
     {
       "id": 1,
@@ -27,15 +36,29 @@
       "atp_change": 0,
       "nadh_change": 0,
       "fadh2_change": 0,
-      "description": "Glycogen phosphorylase cleaves the α-1,4 bond at a chain's non-reducing end using phosphate as the attacking group — phosphorolysis, not hydrolysis, which is what lets the released sugar come off already phosphorylated, at no ATP cost. This is the pathway's rate-limiting, hormonally regulated step: activated by glucagon and epinephrine (via phosphorylation) and, in muscle, by the calcium and AMP that flood in during contraction.",
+      "description": "Glycogen phosphorylase cleaves the α-1,4 bond at a chain's non-reducing end using phosphate as the attacking group — phosphorolysis, not hydrolysis, which is what lets the released sugar come off already phosphorylated, at no ATP cost. This is the pathway's rate-limiting, hormonally regulated step: activated by glucagon and epinephrine (via phosphorylation) and, in muscle, by the calcium and AMP that flood in during contraction. Only the last residues of the chain are drawn; the label stands for the rest of it.",
       "substrates": [
         {
           "name": "Glycogen (n residues)",
-          "smiles": "*OC1C(O)C(O)C(O)C(CO)O1",
-          "groupLabel": "(n)",
-          "carbons": 6,
+          "smiles": "*OC1OC(CO)C(OC2OC(CO)C(O)C(O)C2O)C(O)C1O",
+          "groupLabel": "(n−2)",
+          "carbons": 12,
           "approximateCarbons": true,
-          "name_es": "Glucógeno (n residuos)"
+          "name_es": "Glucógeno (n residuos)",
+          "carbonLabels": [
+            "1",
+            "5",
+            "6",
+            "4",
+            "1",
+            "5",
+            "6",
+            "4",
+            "3",
+            "2",
+            "3",
+            "2"
+          ]
         },
         {
           "name": "Phosphate (Pi)",
@@ -46,22 +69,38 @@
       "products": [
         {
           "name": "Glycogen (n−1 residues)",
-          "smiles": "*OC1C(O)C(O)C(O)C(CO)O1",
-          "groupLabel": "(n−1)",
+          "smiles": "*OC1OC(CO)C(O)C(O)C1O",
+          "groupLabel": "(n−2)",
           "carbons": 6,
           "approximateCarbons": true,
-          "name_es": "Glucógeno (n−1 residuos)"
+          "name_es": "Glucógeno (n−1 residuos)",
+          "carbonLabels": [
+            "1",
+            "5",
+            "6",
+            "4",
+            "3",
+            "2"
+          ]
         },
         {
           "name": "Glucose-1-phosphate",
           "smiles": "O=P(O)(O)OC1C(O)C(O)C(O)C(CO)O1",
           "carbons": 6,
-          "name_es": "Glucosa-1-fosfato"
+          "name_es": "Glucosa-1-fosfato",
+          "carbonLabels": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6"
+          ]
         }
       ],
       "name_es": "Reacción de la glucógeno fosforilasa",
       "enzyme_es": "Glucógeno fosforilasa",
-      "description_es": "La glucógeno fosforilasa rompe el enlace α-1,4 en el extremo no reductor de una cadena usando fosfato como grupo atacante — fosforólisis, no hidrólisis, lo cual es lo que permite que el azúcar liberado salga ya fosforilado, sin gasto de ATP. Este es el paso limitante y regulado hormonalmente de la vía: se activa por el glucagón y la epinefrina (mediante fosforilación) y, en el músculo, por el calcio y el AMP que inundan la célula durante la contracción.",
+      "description_es": "La glucógeno fosforilasa rompe el enlace α-1,4 en el extremo no reductor de una cadena usando fosfato como grupo atacante — fosforólisis, no hidrólisis, lo cual es lo que permite que el azúcar liberado salga ya fosforilado, sin gasto de ATP. Este es el paso limitante y regulado hormonalmente de la vía: se activa por el glucagón y la epinefrina (mediante fosforilación) y, en el músculo, por el calcio y el AMP que inundan la célula durante la contracción. Solo se dibujan los últimos residuos de la cadena; la etiqueta representa el resto.",
       "ec": "2.4.1.1",
       "compartment": "cytosol",
       "dG0prime": 3.1,
@@ -102,36 +141,98 @@
       "atp_change": 0,
       "nadh_change": 0,
       "fadh2_change": 0,
-      "description": "A single bifunctional enzyme clears the branch point in two steps. Its transferase activity moves a block of three glucose residues from the branch onto a nearby chain end, reattaching them by a fresh α-1,4 bond — extending that chain so phosphorylase can resume on it. That leaves just one glucose sitting alone on the α-1,6 bond; the enzyme's glucosidase activity hydrolyzes that bond directly, releasing it as **free glucose** rather than glucose-1-phosphate. Because only about one in ten glycogen residues sits at a branch point, roughly 90% of mobilized glycogen exits as glucose-1-phosphate and about 10% as free glucose.",
+      "description": "A single bifunctional enzyme clears the branch point in two steps. Its transferase activity moves a block of three glucose residues from the branch onto a nearby chain end, reattaching them by a fresh α-1,4 bond — extending that chain so phosphorylase can resume on it. That leaves just one glucose sitting alone on the α-1,6 bond; the enzyme's glucosidase activity hydrolyzes that bond directly, releasing it as **free glucose** rather than glucose-1-phosphate. Because only about one in ten glycogen residues sits at a branch point, roughly 90% of mobilized glycogen exits as glucose-1-phosphate and about 10% as free glucose. In the drawing \"chain\" stands for the rest of a glycogen chain. The branch carries four residues (the stub phosphorylase leaves behind) and only the one on the α-1,6 bond is drawn: the transferase moves the outer three to the end of the neighbouring chain, and the glucosidase hydrolyses the last one, which leaves as free glucose.",
       "substrates": [
         {
-          "name": "Glycogen (near branch point)",
-          "smiles": "*OC1C(O)C(O)C(O)C(CO)O1",
-          "groupLabel": "α-1,6",
+          "name": "Glycogen branch point with a 4-residue stub on the α-1,6 bond (outer 3 residues not drawn)",
+          "smiles": "*OC1OC(COC2OC(CO)C(O*)C(O)C2O)C(O*)C(O)C1O",
+          "groupLabel": "chain",
+          "carbons": 12,
+          "approximateCarbons": true,
+          "name_es": "Punto de ramificación del glucógeno con un ramal de 4 residuos en el enlace α-1,6 (los 3 residuos externos no se dibujan)",
+          "carbonLabels": [
+            "1",
+            "5",
+            "6",
+            "1",
+            "5",
+            "6",
+            "4",
+            "3",
+            "2",
+            "4",
+            "3",
+            "2"
+          ]
+        },
+        {
+          "name": "Neighbouring chain end",
+          "smiles": "*OC1OC(CO)C(O)C(O)C1O",
+          "groupLabel": "chain",
           "carbons": 6,
           "approximateCarbons": true,
-          "name_es": "Glucógeno (cerca del punto de ramificación)"
+          "name_es": "Extremo de una cadena vecina",
+          "carbonLabels": [
+            "1",
+            "5",
+            "6",
+            "4",
+            "3",
+            "2"
+          ]
         }
       ],
       "products": [
         {
-          "name": "Glycogen (debranched)",
-          "smiles": "*OC1C(O)C(O)C(O)C(CO)O1",
-          "groupLabel": "(n)",
+          "name": "Neighbouring chain extended by the 3 transferred residues (not drawn)",
+          "smiles": "*OC1OC(CO)C(O*)C(O)C1O",
+          "groupLabel": "chain",
           "carbons": 6,
           "approximateCarbons": true,
-          "name_es": "Glucógeno (desramificado)"
+          "name_es": "Cadena vecina alargada con los 3 residuos transferidos (no dibujados)",
+          "carbonLabels": [
+            "1",
+            "5",
+            "6",
+            "4",
+            "3",
+            "2"
+          ]
+        },
+        {
+          "name": "Branch-point residue with a free 6-OH",
+          "smiles": "*OC1OC(CO)C(O*)C(O)C1O",
+          "groupLabel": "chain",
+          "carbons": 6,
+          "approximateCarbons": true,
+          "name_es": "Residuo del punto de ramificación con el 6-OH libre",
+          "carbonLabels": [
+            "1",
+            "5",
+            "6",
+            "4",
+            "3",
+            "2"
+          ]
         },
         {
           "name": "Glucose",
           "smiles": "OC1C(O)C(O)C(O)C(CO)O1",
           "carbons": 6,
-          "name_es": "Glucosa"
+          "name_es": "Glucosa",
+          "carbonLabels": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6"
+          ]
         }
       ],
       "name_es": "Reacción de la enzima desramificante",
       "enzyme_es": "Enzima desramificante del glucógeno",
-      "description_es": "Una única enzima bifuncional despeja el punto de ramificación en dos pasos. Su actividad de transferasa mueve un bloque de tres residuos de glucosa desde la ramificación hacia el extremo de una cadena cercana, reuniéndolos mediante un nuevo enlace α-1,4 — extendiendo esa cadena para que la fosforilasa pueda reanudar su trabajo en ella. Eso deja una sola glucosa sola sobre el enlace α-1,6; la actividad de glucosidasa de la enzima hidroliza ese enlace directamente, liberándola como **glucosa libre** en lugar de glucosa-1-fosfato. Como solo alrededor de uno de cada diez residuos de glucógeno se encuentra en un punto de ramificación, aproximadamente el 90% del glucógeno movilizado sale como glucosa-1-fosfato y cerca del 10% como glucosa libre.",
+      "description_es": "Una única enzima bifuncional despeja el punto de ramificación en dos pasos. Su actividad de transferasa mueve un bloque de tres residuos de glucosa desde la ramificación hacia el extremo de una cadena cercana, reuniéndolos mediante un nuevo enlace α-1,4 — extendiendo esa cadena para que la fosforilasa pueda reanudar su trabajo en ella. Eso deja una sola glucosa sola sobre el enlace α-1,6; la actividad de glucosidasa de la enzima hidroliza ese enlace directamente, liberándola como **glucosa libre** en lugar de glucosa-1-fosfato. Como solo alrededor de uno de cada diez residuos de glucógeno se encuentra en un punto de ramificación, aproximadamente el 90% del glucógeno movilizado sale como glucosa-1-fosfato y cerca del 10% como glucosa libre. En el dibujo «chain» representa el resto de una cadena de glucógeno. La rama lleva cuatro residuos (el ramal que deja la fosforilasa) y solo se dibuja el que está en el enlace α-1,6: la transferasa mueve los tres externos al extremo de la cadena vecina y la glucosidasa hidroliza el último, que sale como glucosa libre.",
       "ec": [
         "2.4.1.25",
         "3.2.1.33"
@@ -157,7 +258,15 @@
           "name": "Glucose-1-phosphate",
           "smiles": "O=P(O)(O)OC1C(O)C(O)C(O)C(CO)O1",
           "carbons": 6,
-          "name_es": "Glucosa-1-fosfato"
+          "name_es": "Glucosa-1-fosfato",
+          "carbonLabels": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6"
+          ]
         }
       ],
       "products": [
@@ -165,7 +274,15 @@
           "name": "Glucose-6-phosphate",
           "smiles": "OC1C(O)C(O)C(O)C(COP(=O)(O)O)O1",
           "carbons": 6,
-          "name_es": "Glucosa-6-fosfato"
+          "name_es": "Glucosa-6-fosfato",
+          "carbonLabels": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6"
+          ]
         }
       ],
       "name_es": "Reacción de la fosfoglucomutasa",
@@ -191,10 +308,5 @@
       "enzyme_es": "",
       "description_es": "A partir de aquí, el hígado y el músculo toman caminos distintos. Las células del **hígado** expresan glucosa-6-fosfatasa, que elimina el fosfato por completo, permitiendo que la glucosa libre salga de la célula y entre al torrente sanguíneo — así es como el hígado defiende los niveles de glucosa en sangre entre comidas. Las células del **músculo** carecen de esa enzima, así que su glucosa-6-fosfato no puede salir; se dirige directamente a la glucólisis para alimentar la propia contracción muscular. Esa es también la razón por la que el glucógeno muscular no puede elevar directamente el azúcar en sangre para el resto del cuerpo, sin importar cuánto haya."
     }
-  ],
-  "name_es": "Glucogenólisis",
-  "subtitle_es": "Glucógeno → Glucosa-6-P",
-  "refs": [
-    "lehninger-8e-15"
   ]
 }

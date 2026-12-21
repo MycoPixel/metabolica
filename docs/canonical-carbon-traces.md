@@ -4,7 +4,7 @@
 
 Tabla de revisión: qué carbono va adónde, según los libros de texto o el mecanismo de reacción, y que `npm run validate:traces` comprueba contra las etiquetas de `carbonLabels` de cada vía. / Review table: where each carbon goes according to textbooks or the reaction mechanism, checked by `npm run validate:traces` against the `carbonLabels` of each pathway.
 
-**111 hechos / facts** (101 *textbook*, 10 *mechanism*).
+**122 hechos / facts** (112 *textbook*, 10 *mechanism*).
 
 - **textbook**: un hecho que los libros de texto enuncian / a fact textbooks state (capítulo citado).
 - **mechanism**: deducido del mecanismo, no citado de una tabla; revisar primero / derived from the mechanism, not quoted from a table; review these first.
@@ -214,3 +214,28 @@ Los capítulos de Lehninger citados indican dónde se trata el tema; no se ha co
 | 3 Reacción de la succinil-CoA:3-cetoácido CoA transferasa | Succinate (producto) | ninguna de B1, B2, B3, B4 | textbook | Ningún carbono del cuerpo cetónico entra al succinato.<br>*No ketone-body carbon enters succinate.* |
 | 4 Reacción de la tiolasa | Acetyl-CoA (producto) | `B4/B2` | textbook | La tiolasa corta entre C2 y C3: cada metilo de acetil-CoA es el C4 o el C2 (los dos acetil-CoA son idénticos).<br>*Thiolase cuts between C2 and C3: each acetyl-CoA methyl is C4 or C2 (the two acetyl-CoA are identical).* |
 | 4 Reacción de la tiolasa | Acetyl-CoA (producto) | `B3/B1` | textbook | Cada carbonilo de acetil-CoA es el C3 o el C1.<br>*Each acetyl-CoA carbonyl is C3 or C1.* |
+
+## Glycogen Synthesis (`glycogenesis`)
+
+> Cada número es la posición de ese carbono en su propio residuo de glucosa (C1–C6). En los fragmentos de cadena cada residuo se numera por separado, así que cada número aparece una vez por residuo dibujado.
+
+| Paso | Molécula | Etiqueta | Base | Afirmación / Claim |
+|---|---|---|---|---|
+| 2 Reacción de la fosfoglucomutasa | Glucose-6-phosphate (sustrato) | `6` | textbook | La glucosa 6-fosfato lleva el fosfato en el C6.<br>*Glucose 6-phosphate carries its phosphate on C6.* |
+| 2 Reacción de la fosfoglucomutasa | Glucose-1-phosphate (producto) | `1` | textbook | La fosfoglucomutasa deja el fosfato en el C1, el carbono anomérico.<br>*Phosphoglucomutase leaves the phosphate on C1, the anomeric carbon.* |
+| 3 Reacción de la UDP-glucosa pirofosforilasa | UDP-glucose (producto) | `1` | textbook | El UDP está unido al carbono anomérico (C1) de la glucosa.<br>*UDP is attached to the anomeric carbon (C1) of glucose.* |
+| 5 Reacción de la glucógeno sintasa | Glycogen (n+1 residues) (producto) | `1` | textbook | La glucosa añadida por la glucógeno sintasa se une por su C1 (enlace α-1,4 al 4-OH del extremo de la cadena) y su propio 4-OH es el nuevo extremo libre.<br>*The glucose added by glycogen synthase joins through its C1 (α-1,4 bond to the 4-OH of the chain end), and its own 4-OH is the new free end.* |
+| 7 Reacción de la enzima ramificadora | Glycogen (new α-1,6 branch point) (producto) | `6` | textbook | La rama se une al oxígeno del C6 de un residuo del interior de la cadena.<br>*The branch is attached to the C6 oxygen of a residue inside the chain.* |
+| 7 Reacción de la enzima ramificadora | Glycogen (new α-1,6 branch point) (producto) | `1` | textbook | El bloque transferido se une al punto de ramificación por su C1 (enlace α-1,6).<br>*The transferred block joins the branch point through its C1 (α-1,6 bond).* |
+
+## Glycogenolysis (`glycogenolysis`)
+
+> Cada número es la posición de ese carbono en su propio residuo de glucosa (C1–C6). En los fragmentos de cadena cada residuo se numera por separado, así que cada número aparece una vez por residuo dibujado.
+
+| Paso | Molécula | Etiqueta | Base | Afirmación / Claim |
+|---|---|---|---|---|
+| 2 Reacción de la glucógeno fosforilasa | Glucose-1-phosphate (producto) | `1` | textbook | La fosforólisis pone el fosfato en el C1 del residuo liberado del extremo de la cadena.<br>*Phosphorolysis puts the phosphate on C1 of the residue released from the chain end.* |
+| 4 Reacción de la enzima desramificante | Glucose (producto) | `1` | textbook | La glucosa libre que sale en el punto de ramificación es el residuo unido por α-1,6, por lo que sale por su C1.<br>*The free glucose released at the branch point is the residue that was α-1,6-linked, so it leaves from its C1.* |
+| 4 Reacción de la enzima desramificante | Branch-point residue with a free 6-OH (producto) | `6` | textbook | La hidrólisis del enlace α-1,6 deja un 6-OH libre en el residuo del punto de ramificación.<br>*Hydrolysing the α-1,6 bond leaves a free 6-OH on the branch-point residue.* |
+| 5 Reacción de la fosfoglucomutasa | Glucose-1-phosphate (sustrato) | `1` | textbook | La fosfoglucomutasa parte del fosfato en el C1.<br>*Phosphoglucomutase starts from the phosphate on C1.* |
+| 5 Reacción de la fosfoglucomutasa | Glucose-6-phosphate (producto) | `6` | textbook | y lo traslada al C6.<br>*and moves it to C6.* |
