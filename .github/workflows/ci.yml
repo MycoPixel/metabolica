@@ -21,7 +21,9 @@ jobs:
           python-version: "3.12"
       - run: pip install -r scripts/requirements.txt
       - run: npm run validate:balance
+      - run: npm run validate:traces
       - run: npm run test:balance
+      - run: npm run test:traces
       - run: npm run test
       - run: npm run lint
       - run: npm run build

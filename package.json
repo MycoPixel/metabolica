@@ -12,8 +12,10 @@
     "validate:balance": "python3 scripts/check-balance.py",
     "test:balance": "python3 -m unittest scripts/test_check_balance.py",
     "test": "vitest run",
-    "check": "npm run validate:data && npm run validate:balance && npm run test:balance && npm run test && npm run lint && npm run build",
-    "test:e2e": "playwright test"
+    "check": "npm run validate:data && npm run validate:balance && npm run validate:traces && npm run test:balance && npm run test:traces && npm run test && npm run lint && npm run build",
+    "test:e2e": "playwright test",
+    "validate:traces": "python3 scripts/check-canonical-traces.py --check-doc docs/canonical-carbon-traces.md",
+    "test:traces": "python3 -m unittest scripts/test_check_canonical_traces.py"
   },
   "dependencies": {
     "framer-motion": "^11.2.10",

@@ -1,12 +1,15 @@
 import { useMemo } from "react";
 import { PATHWAYS } from "../data/pathways";
 import { REFERENCES } from "../data/references";
+import traces from "../data/shared/canonicalTraces.json";
 import { useAppStore, type Lang } from "../store/useAppStore";
 import { t } from "../lib/i18n";
 import { lPathwayName } from "../lib/localize";
 
 // What the content rests on, and what has not been verified. Written to be read by a student or an
 // instructor deciding how far to trust the app, so it states limits plainly instead of vouching for it.
+
+const N_TRACES = traces.facts.length;
 
 const NOTES: Record<Lang, { title: string; text: string }[]> = {
   en: [
@@ -24,7 +27,7 @@ const NOTES: Record<Lang, { title: string; text: string }[]> = {
     },
     {
       title: "Carbon numbering",
-      text: "Worked out by hand for 13 of the 17 pathways. The build checks that each product carbon carries a label from a substrate and that the counts agree. It does not check that each individual number is chemically correct, so treat it as a teaching aid and report anything that looks wrong.",
+      text: `Worked out by hand for 13 of the 17 pathways. The build checks that each product carbon carries a label from a substrate and that the counts agree, and it also checks ${N_TRACES} specific facts about where carbons go (for example, that the methyl of pyruvate comes from glucose C1 and C6). Those facts were written by the same author as the labels, so a shared misunderstanding would not be caught: treat the numbering as a teaching aid and report anything that looks wrong.`,
     },
     {
       title: "Clinical notes and quiz questions",
@@ -50,7 +53,7 @@ const NOTES: Record<Lang, { title: string; text: string }[]> = {
     },
     {
       title: "Numeración de carbonos",
-      text: "Deducida a mano en 13 de las 17 vías. La compilación comprueba que cada carbono de un producto lleva una etiqueta de un sustrato y que las cuentas coinciden. No comprueba que cada número concreto sea químicamente correcto, así que úsala como ayuda didáctica e informa de cualquier cosa que parezca errónea.",
+      text: `Deducida a mano en 13 de las 17 vías. La compilación comprueba que cada carbono de un producto lleva una etiqueta de un sustrato y que las cuentas coinciden, y además comprueba ${N_TRACES} hechos concretos sobre adónde va cada carbono (por ejemplo, que el metilo del piruvato procede de los C1 y C6 de la glucosa). Esos hechos los escribió el mismo autor que las etiquetas, así que un malentendido compartido no se detectaría: usa la numeración como ayuda didáctica e informa de cualquier cosa que parezca errónea.`,
     },
     {
       title: "Notas clínicas y preguntas",
