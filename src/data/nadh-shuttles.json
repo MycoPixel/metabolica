@@ -56,7 +56,29 @@
       "ec": "1.1.1.37",
       "compartment": "cytosol",
       "dG0prime": -29.7,
-      "dG_source": "Lehninger 8e, Ch. 16 (reverse of the TCA step)"
+      "dG_source": "Lehninger 8e, Ch. 16 (reverse of the TCA step)",
+      "flow": {
+        "top": "Cytosol",
+        "top_es": "Citosol",
+        "bottom": "Matrix",
+        "bottom_es": "Matriz",
+        "carriers": [
+          {
+            "en": "NADH (cytosol)",
+            "es": "NADH (citosol)"
+          },
+          {
+            "en": "Oxaloacetate",
+            "es": "Oxalacetato"
+          },
+          {
+            "en": "Malate",
+            "es": "Malato"
+          }
+        ],
+        "note": "Cytosolic NADH reduces oxaloacetate to malate. The two electrons now travel inside a molecule that the inner membrane has a carrier for; NADH itself cannot cross.",
+        "note_es": "El NADH citosólico reduce el oxalacetato a malato. Los dos electrones viajan ahora dentro de una molécula para la que la membrana interna tiene transportador; el NADH en sí no puede cruzar."
+      }
     },
     {
       "id": 3,
@@ -98,7 +120,25 @@
         }
       ],
       "transport": true,
-      "compartment": "inner_membrane"
+      "compartment": "inner_membrane",
+      "flow": {
+        "top": "Cytosol",
+        "top_es": "Citosol",
+        "bottom": "Matrix",
+        "bottom_es": "Matriz",
+        "carriers": [
+          {
+            "en": "Malate (cytosol)",
+            "es": "Malato (citosol)"
+          },
+          {
+            "en": "Malate (matrix)",
+            "es": "Malato (matriz)"
+          }
+        ],
+        "note": "Malate enters the matrix in exchange for α-ketoglutarate. The exchange is electroneutral: no proton moves with it, and the electrons cross the membrane as part of malate.",
+        "note_es": "El malato entra a la matriz a cambio de α-cetoglutarato. El intercambio es electroneutro: no se mueve ningún protón con él y los electrones cruzan la membrana formando parte del malato."
+      }
     },
     {
       "id": 4,
@@ -130,7 +170,30 @@
       "ec": "1.1.1.37",
       "compartment": "matrix",
       "dG0prime": 29.7,
-      "dG_source": "Lehninger 8e, Ch. 16"
+      "dG_source": "Lehninger 8e, Ch. 16",
+      "flow": {
+        "top": "Intermembrane space",
+        "top_es": "Espacio intermembrana",
+        "bottom": "Matrix",
+        "bottom_es": "Matriz",
+        "carriers": [
+          {
+            "en": "Malate",
+            "es": "Malato"
+          },
+          {
+            "en": "NAD⁺ → NADH",
+            "es": "NAD⁺ → NADH"
+          },
+          {
+            "en": "Complex I",
+            "es": "Complejo I"
+          }
+        ],
+        "note": "Mitochondrial malate dehydrogenase gives the electrons back to NAD⁺ inside the matrix. That NADH is exactly like NADH from the TCA cycle: it enters at Complex I and the electron pair pumps the full 10 H⁺ (about 2.5 ATP).",
+        "note_es": "La malato deshidrogenasa mitocondrial devuelve los electrones al NAD⁺ dentro de la matriz. Ese NADH es igual al NADH del ciclo de Krebs: entra por el Complejo I y el par de electrones bombea los 10 H⁺ completos (unos 2,5 ATP).",
+        "pumped": 10
+      }
     },
     {
       "id": 5,
@@ -227,7 +290,17 @@
       "refs": [
         "lehninger-8e-19",
         "ommbid"
-      ]
+      ],
+      "flow": {
+        "top": "Cytosol",
+        "top_es": "Citosol",
+        "bottom": "Matrix",
+        "bottom_es": "Matriz",
+        "carriers": [],
+        "returned": 1,
+        "note": "Glutamate enters the matrix together with one proton and aspartate leaves, so each turn of the shuttle uses a little of the proton gradient (the carrier is electrogenic). This small cost is not counted in the usual 2.5 ATP per NADH.",
+        "note_es": "El glutamato entra a la matriz junto con un protón y el aspartato sale, así que cada vuelta de la lanzadera consume un poco del gradiente de protones (el transportador es electrogénico). Este pequeño costo no se cuenta en los 2,5 ATP por NADH habituales."
+      }
     },
     {
       "id": 7,
@@ -327,7 +400,29 @@
       "refs": [
         "lehninger-8e-19",
         "ommbid"
-      ]
+      ],
+      "flow": {
+        "top": "Cytosol",
+        "top_es": "Citosol",
+        "bottom": "Matrix",
+        "bottom_es": "Matriz",
+        "carriers": [
+          {
+            "en": "NADH (cytosol)",
+            "es": "NADH (citosol)"
+          },
+          {
+            "en": "DHAP",
+            "es": "DHAP"
+          },
+          {
+            "en": "Glycerol 3-P",
+            "es": "Glicerol 3-P"
+          }
+        ],
+        "note": "Cytosolic NADH reduces dihydroxyacetone phosphate to glycerol 3-phosphate; the electrons are now carried by a molecule that can reach the outer face of the inner membrane.",
+        "note_es": "El NADH citosólico reduce la dihidroxiacetona fosfato a glicerol 3-fosfato; los electrones los lleva ahora una molécula que puede llegar a la cara externa de la membrana interna."
+      }
     },
     {
       "id": 10,
@@ -364,7 +459,30 @@
           "name_es": "FAD",
           "vitamin": "B₂"
         }
-      ]
+      ],
+      "flow": {
+        "top": "Intermembrane space",
+        "top_es": "Espacio intermembrana",
+        "bottom": "Matrix",
+        "bottom_es": "Matriz",
+        "carriers": [
+          {
+            "en": "Glycerol 3-P",
+            "es": "Glicerol 3-P"
+          },
+          {
+            "en": "FAD",
+            "es": "FAD"
+          },
+          {
+            "en": "Ubiquinone (Q)",
+            "es": "Ubiquinona (Q)"
+          }
+        ],
+        "note": "The mitochondrial enzyme, on the outer face of the inner membrane, passes the electrons to FAD and then straight to ubiquinone. They skip Complex I, so they pump only 6 H⁺ (Complexes III and IV) and give about 1.5 ATP instead of 2.5.",
+        "note_es": "La enzima mitocondrial, en la cara externa de la membrana interna, pasa los electrones al FAD y de ahí directamente a la ubiquinona. Se saltan el Complejo I, así que bombean solo 6 H⁺ (Complejos III y IV) y dan unos 1,5 ATP en lugar de 2,5.",
+        "pumped": 6
+      }
     },
     {
       "id": 11,

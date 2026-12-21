@@ -19,6 +19,8 @@ interface AppState {
   quizMode: boolean;
   /** Draw tracing numbers next to carbons (only where the pathway data has carbonLabels). Off by default. */
   showCarbons: boolean;
+  /** Show the electron and proton flow panel on steps that carry `flow` data. Off by default. */
+  showFlow: boolean;
   /** Projector mode: larger type and structures, less chrome. Not persisted. */
   presentMode: boolean;
   /** True while the printable study sheet is mounted and waiting to be printed. */
@@ -42,6 +44,7 @@ interface AppState {
   prevStep: () => void;
   toggleQuizMode: () => void;
   toggleCarbons: () => void;
+  toggleFlow: () => void;
   togglePresentMode: () => void;
   setPresentMode: (on: boolean) => void;
   reveal: () => void;
@@ -55,6 +58,7 @@ export const useAppStore = create<AppState>((set) => ({
   stepIndex: 0,
   quizMode: false,
   showCarbons: false,
+  showFlow: false,
   presentMode: false,
   printing: false,
   setPrinting: (on) => set({ printing: on }),
@@ -110,6 +114,8 @@ export const useAppStore = create<AppState>((set) => ({
   toggleQuizMode: () => set((s) => ({ quizMode: !s.quizMode, revealed: false, guessResult: null })),
 
   toggleCarbons: () => set((s) => ({ showCarbons: !s.showCarbons })),
+
+  toggleFlow: () => set((s) => ({ showFlow: !s.showFlow })),
 
   togglePresentMode: () => set((s) => ({ presentMode: !s.presentMode })),
 

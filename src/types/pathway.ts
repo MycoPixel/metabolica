@@ -118,6 +118,12 @@ export interface PathwayStep {
    * as badges derived from the *_change fields.
    */
   cofactors?: { name: string; name_es: string; vitamin?: string }[];
+  /**
+   * Optional "electron and proton flow" view of this step (per pair of electrons): the electron carriers in
+   * order, which side of the membrane is "top" and "bottom", and how many protons are pumped from bottom to
+   * top, taken up from the bottom for the chemistry, or flow back from top to bottom.
+   */
+  flow?: StepFlow;
   /** Short clinical note: a disease, deficiency, toxin or drug that acts at this step. Always paired with `clinical_es`. */
   clinical?: string;
   clinical_es?: string;
@@ -175,4 +181,17 @@ export interface Pathway {
   refs?: string[];
   /** One-line legend shown when "Carbon numbering" is on, saying what the carbon labels refer to. Needed by any pathway whose molecules carry `carbonLabels`. */
   carbonNumbering?: { en: string; es: string };
+}
+
+export interface StepFlow {
+  top: string;
+  top_es: string;
+  bottom: string;
+  bottom_es: string;
+  carriers: { en: string; es: string }[];
+  pumped?: number;
+  consumed?: number;
+  returned?: number;
+  note: string;
+  note_es: string;
 }

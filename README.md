@@ -21,6 +21,13 @@ An interactive, mobile-first tool for learning metabolic pathways. Each pathway 
 - Lipolysis
 - Beta-Oxidation
 - Fatty Acid Synthesis
+- Glyoxylate Cycle (plants, bacteria, fungi)
+- Polyol (sorbitol) Pathway
+- Cholesterol Synthesis (acetyl-CoA to lanosterol; the remaining ~20 steps to cholesterol are described, not drawn)
+- Pyrimidine Synthesis (de novo, to UMP and CTP)
+- Purine Catabolism (AMP/GMP to uric acid)
+
+De novo purine synthesis (IMP) and amino-acid-specific pathways are not included yet. The five newest pathways have no carbon numbering and no ΔG°′ values (no source was checked for them).
 
 Adding another pathway is a data-only change — see [Adding a new pathway](#adding-a-new-pathway) below.
 
@@ -45,6 +52,7 @@ Adding another pathway is a data-only change — see [Adding a new pathway](#add
 - **Cross-pathway search** — a search bar on the home screen matches enzyme and molecule names across every pathway, in either English or Spanish regardless of the app's current display language, and jumps straight to the matching step
 - **Spaced review** (`#/review`) — a Leitner ladder over every reaction step: each session mixes due steps with new ones and asks "which enzyme catalyses this reaction?" followed by the step's other questions. A step moves up a box when every question on it is answered correctly (back after 1, 3, 7 and 21 days) and returns to the start on a wrong answer. Progress is kept in this browser's `localStorage` only (key `metabolica-progress-v1`); the home screen shows the number due and a mastered bar per pathway
 - **Pathway map** (`#/map`) — how the pathways feed each other (G6P, pyruvate, acetyl-CoA, oxaloacetate, NADPH, the Krebs bicycle…); select a pathway to list what it receives and hands on. Layout and links are data in `src/data/shared/connections.json`, checked by `validate:data`
+- **Electron and proton flow** — on the electron transport chain and the NADH shuttles, a button shows each step per pair of electrons: the carriers in order, how many H⁺ are pumped across, taken up for the chemistry, or flow back. It is data (`flow` on a step, checked by `validate:data`) and the button appears only where a step has it
 - **Printable study sheet** — "Print study sheet" in a pathway lays out every reaction with its structures, enzyme, EC, compartment, ΔG°′, regulation and clinical note on white, then opens the print dialog (print to PDF for a handout)
 - **Sources and data notes** (`#/sources`) — references by pathway, plain statements of what has and has not been checked, and the version, build date and commit
 - **Presentation mode, keyboard shortcuts and deep links** — ←/→ steps, Q quiz, C carbon numbering, P presentation, Esc exits; every screen and step has a shareable `#/…` URL
@@ -79,7 +87,9 @@ src/
     fatty-acid-synthesis.json, pentose-phosphate.json,
     glycogenesis.json, glycogenolysis.json,
     amino-acid-catabolism.json, ketogenesis.json,
-    ketolysis.json  # one file per pathway — the source of truth for the UI
+    ketolysis.json, glyoxylate-cycle.json, polyol-pathway.json,
+    cholesterol-synthesis.json, pyrimidine-synthesis.json,
+    purine-catabolism.json  # one file per pathway — the source of truth for the UI
     pathways.ts          # registry: imports every pathway JSON module
     regulation.ts         # cross-pathway hormone-regulation facts (not a pathway)
   types/

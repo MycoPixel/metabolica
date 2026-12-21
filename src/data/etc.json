@@ -66,7 +66,35 @@
           "name": "Fe–S clusters",
           "name_es": "Centros Fe–S"
         }
-      ]
+      ],
+      "flow": {
+        "top": "Intermembrane space",
+        "top_es": "Espacio intermembrana",
+        "bottom": "Matrix",
+        "bottom_es": "Matriz",
+        "carriers": [
+          {
+            "en": "NADH",
+            "es": "NADH"
+          },
+          {
+            "en": "FMN",
+            "es": "FMN"
+          },
+          {
+            "en": "Fe–S clusters",
+            "es": "Centros Fe–S"
+          },
+          {
+            "en": "Ubiquinone (Q)",
+            "es": "Ubiquinona (Q)"
+          }
+        ],
+        "pumped": 4,
+        "consumed": 2,
+        "note": "NADH hands two electrons to FMN, they hop along a row of iron–sulfur clusters and reduce ubiquinone to ubiquinol, which takes two protons from the matrix. The energy released pumps four H⁺ into the intermembrane space.",
+        "note_es": "El NADH cede dos electrones al FMN, que saltan por una serie de centros hierro–azufre y reducen la ubiquinona a ubiquinol, que toma dos protones de la matriz. La energía liberada bombea cuatro H⁺ al espacio intermembrana."
+      }
     },
     {
       "id": 3,
@@ -113,7 +141,34 @@
           "name": "Fe–S clusters",
           "name_es": "Centros Fe–S"
         }
-      ]
+      ],
+      "flow": {
+        "top": "Intermembrane space",
+        "top_es": "Espacio intermembrana",
+        "bottom": "Matrix",
+        "bottom_es": "Matriz",
+        "carriers": [
+          {
+            "en": "Succinate",
+            "es": "Succinato"
+          },
+          {
+            "en": "FAD",
+            "es": "FAD"
+          },
+          {
+            "en": "Fe–S clusters",
+            "es": "Centros Fe–S"
+          },
+          {
+            "en": "Ubiquinone (Q)",
+            "es": "Ubiquinona (Q)"
+          }
+        ],
+        "consumed": 2,
+        "note": "Electrons from succinate go through FAD and iron–sulfur clusters to ubiquinone, which takes two protons from the matrix. The reaction releases too little energy to pump protons, so FADH₂ enters the chain with a smaller yield than NADH.",
+        "note_es": "Los electrones del succinato pasan por el FAD y los centros hierro–azufre hasta la ubiquinona, que toma dos protones de la matriz. La reacción libera muy poca energía para bombear protones, por eso el FADH₂ entra a la cadena con un rendimiento menor que el NADH."
+      }
     },
     {
       "id": 4,
@@ -155,7 +210,35 @@
           "name": "Hemes b and c₁, Rieske Fe–S",
           "name_es": "Hemos b y c₁, Fe–S de Rieske"
         }
-      ]
+      ],
+      "flow": {
+        "top": "Intermembrane space",
+        "top_es": "Espacio intermembrana",
+        "bottom": "Matrix",
+        "bottom_es": "Matriz",
+        "carriers": [
+          {
+            "en": "Ubiquinol (QH₂)",
+            "es": "Ubiquinol (QH₂)"
+          },
+          {
+            "en": "Cyt b / Rieske Fe–S",
+            "es": "Cit b / Fe–S Rieske"
+          },
+          {
+            "en": "Cyt c₁",
+            "es": "Cit c₁"
+          },
+          {
+            "en": "Cyt c",
+            "es": "Cyt c"
+          }
+        ],
+        "pumped": 4,
+        "consumed": 2,
+        "note": "The Q cycle splits the two electrons of ubiquinol: one goes along the chain to cytochrome c, the other is recycled through cytochrome b to reduce a second ubiquinone. Per electron pair, four H⁺ are released into the intermembrane space and two are taken from the matrix.",
+        "note_es": "El ciclo Q separa los dos electrones del ubiquinol: uno sigue por la cadena hasta el citocromo c y el otro se recicla por el citocromo b para reducir una segunda ubiquinona. Por cada par de electrones se liberan cuatro H⁺ al espacio intermembrana y se toman dos de la matriz."
+      }
     },
     {
       "id": 5,
@@ -196,7 +279,39 @@
           "name": "Hemes a and a₃, Cu_A and Cu_B",
           "name_es": "Hemos a y a₃, Cu_A y Cu_B"
         }
-      ]
+      ],
+      "flow": {
+        "top": "Intermembrane space",
+        "top_es": "Espacio intermembrana",
+        "bottom": "Matrix",
+        "bottom_es": "Matriz",
+        "carriers": [
+          {
+            "en": "Cyt c",
+            "es": "Cit c"
+          },
+          {
+            "en": "Cu_A",
+            "es": "Cu_A"
+          },
+          {
+            "en": "Heme a",
+            "es": "Hemo a"
+          },
+          {
+            "en": "Heme a₃–Cu_B",
+            "es": "Hemo a₃–Cu_B"
+          },
+          {
+            "en": "O₂",
+            "es": "O₂"
+          }
+        ],
+        "pumped": 2,
+        "consumed": 2,
+        "note": "Cytochrome c passes its electrons through copper and heme centres to oxygen. For each electron pair, two protons are taken from the matrix to make water (half an O₂ is reduced) and two more are pumped into the intermembrane space.",
+        "note_es": "El citocromo c pasa sus electrones por centros de cobre y hemo hasta el oxígeno. Por cada par de electrones, se toman dos protones de la matriz para formar agua (se reduce medio O₂) y se bombean otros dos al espacio intermembrana."
+      }
     },
     {
       "id": 6,
@@ -230,7 +345,17 @@
       "refs": [
         "lehninger-8e-19",
         "ommbid"
-      ]
+      ],
+      "flow": {
+        "top": "Intermembrane space",
+        "top_es": "Espacio intermembrana",
+        "bottom": "Matrix",
+        "bottom_es": "Matriz",
+        "carriers": [],
+        "returned": 4,
+        "note": "No electrons move here: the proton gradient does the work. About four H⁺ flow back per ATP made (roughly three through the rotor and one to bring ADP and phosphate into the matrix; the exact number depends on the size of the c-ring). Counting 10 H⁺ pumped per NADH and 4 H⁺ per ATP gives the 2.5 ATP per NADH used in this app.",
+        "note_es": "Aquí no se mueven electrones: el gradiente de protones hace el trabajo. Regresan unos cuatro H⁺ por cada ATP formado (aproximadamente tres por el rotor y uno para introducir ADP y fosfato a la matriz; el número exacto depende del tamaño del anillo c). Con 10 H⁺ bombeados por NADH y 4 H⁺ por ATP se obtienen los 2,5 ATP por NADH que usa esta app."
+      }
     },
     {
       "id": 7,

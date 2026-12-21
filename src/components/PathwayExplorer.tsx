@@ -1,5 +1,5 @@
 import { AnimatePresence, motion } from "framer-motion";
-import { ChevronRight, ChevronLeft, Eye, EyeOff, CheckCircle2, XCircle, Plus, Zap, Hash, ExternalLink, Link2, Copy, Maximize2, Map as MapIcon, Printer } from "lucide-react";
+import { ChevronRight, ChevronLeft, Eye, EyeOff, CheckCircle2, XCircle, Plus, Zap, Hash, Waves, ExternalLink, Link2, Copy, Maximize2, Map as MapIcon, Printer } from "lucide-react";
 import { lazy, Suspense, useEffect, useMemo } from "react";
 import type { Pathway, PathwayStep } from "../types/pathway";
 import { useAppStore } from "../store/useAppStore";
@@ -20,6 +20,7 @@ import { enlaceCraftUrl, reactionSmiles } from "../lib/enlacecraft";
 import CopyButton from "./CopyButton";
 import StepMeta from "./StepMeta";
 import StepNotes from "./StepNotes";
+import FlowPanel from "./FlowPanel";
 import { REGULATION_FACTS } from "../data/regulation";
 import { ALLOSTERIC_FACTS } from "../data/allosteric";
 
@@ -86,6 +87,8 @@ export default function PathwayExplorer({ pathway, isDark }: { pathway: Pathway;
   const toggleQuizMode = useAppStore((s) => s.toggleQuizMode);
   const showCarbons = useAppStore((s) => s.showCarbons);
   const toggleCarbons = useAppStore((s) => s.toggleCarbons);
+  const showFlow = useAppStore((s) => s.showFlow);
+  const toggleFlow = useAppStore((s) => s.toggleFlow);
   const presentMode = useAppStore((s) => s.presentMode);
   const togglePresentMode = useAppStore((s) => s.togglePresentMode);
   const submitGuess = useAppStore((s) => s.submitGuess);
@@ -146,6 +149,9 @@ export default function PathwayExplorer({ pathway, isDark }: { pathway: Pathway;
     () => steps.some((s) => [...s.substrates, ...s.products].some((m) => m.carbonLabels?.length)),
     [steps]
   );
+
+  // The "Electron and proton flow" button only appears for pathways whose steps carry `flow` data.
+  const hasFlow = useMemo(() => steps.some((s) => s.flow), [steps]);
 
   // Degree-level extra questions (compartment, cofactor, allosteric control,
   // poisons/deficiencies). Only built while quiz mode is on.
@@ -278,6 +284,20 @@ export default function PathwayExplorer({ pathway, isDark }: { pathway: Pathway;
             >
               <Hash size={14} />
               {t(lang, "carbonNumbering")}
+            </button>
+          )}
+          {hasFlow && !step.specialContent && (
+            <button
+              onClick={toggleFlow}
+              aria-pressed={showFlow}
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full transition text-sm ${
+                showFlow
+                  ? "bg-substrate dark:bg-substrate-dark text-white"
+                  : "bg-parchment-alt dark:bg-chalkboard-alt text-parchment-soft dark:text-chalkboard-soft"
+              }`}
+            >
+              <Waves size={14} />
+              {t(lang, "flowMode")}
             </button>
           )}
           <button
@@ -542,6 +562,8 @@ export default function PathwayExplorer({ pathway, isDark }: { pathway: Pathway;
                     </div>
                   )}
                 </div>
+
+                {showFlow && step.flow && <FlowPanel flow={step.flow} lang={lang} />}
 
                 {showCarbons && hasCarbonLabels && pathway.carbonNumbering && (
                   <p className="text-[0.72rem] mb-4 -mt-3 text-parchment-soft dark:text-chalkboard-soft">

@@ -143,3 +143,14 @@ test("the sources screen states its build and caveats", async ({ page }) => {
   await expect(page.getByText(/Version \d+\.\d+\.\d+/)).toBeVisible();
   await expect(page.getByText("Free-energy values")).toBeVisible();
 });
+
+test("electron and proton flow shows the pumped protons of Complex I and is absent where there is no data", async ({ page }) => {
+  await open(page, "etc/2");
+  await page.getByRole("button", { name: "Electron and proton flow" }).click();
+  const panel = page.getByTestId("flow-panel");
+  await expect(panel).toBeVisible();
+  await expect(panel).toContainText("4 H");
+  await expect(panel).toContainText("NADH");
+  await open(page, "glycolysis/3");
+  await expect(page.getByRole("button", { name: "Electron and proton flow" })).toHaveCount(0);
+});

@@ -113,6 +113,15 @@ for (const [file, p] of pathways) {
     for (const c of s.cofactors ?? []) {
       if (!c.name || !c.name_es) err(at(s), "cofactor needs name and name_es");
     }
+    if (s.flow) {
+      const f = s.flow;
+      for (const k of ["top", "top_es", "bottom", "bottom_es", "note", "note_es"]) if (typeof f[k] !== "string" || !f[k]) err(at(s), `flow.${k} is missing`);
+      if (!Array.isArray(f.carriers)) err(at(s), "flow.carriers must be a list");
+      else for (const c of f.carriers) if (!c.en || !c.es) err(at(s), "flow carrier needs en and es");
+      for (const k of ["pumped", "consumed", "returned"]) if (f[k] !== undefined && !(Number.isInteger(f[k]) && f[k] > 0 && f[k] <= 12)) err(at(s), `flow.${k} must be a positive integer`);
+      if (f.note === f.note_es) err(at(s), "flow.note_es is identical to flow.note (untranslated?)");
+      if (!f.carriers?.length && !f.pumped && !f.consumed && !f.returned) err(at(s), "flow has neither carriers nor protons");
+    }
     if (Boolean(s.clinical) !== Boolean(s.clinical_es)) err(at(s), "clinical and clinical_es must come as a pair");
     if (s.clinical && s.clinical === s.clinical_es) err(at(s), "clinical_es is identical to clinical (untranslated?)");
     for (const k of ["dG0prime", "dG_cell"]) {
