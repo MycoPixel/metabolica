@@ -145,6 +145,32 @@ f("aa-oaa-beta-carboxyl", "amino-acid-catabolism", 3, "products", "Oxaloacetate"
 f("aa-oaa-ketone", "amino-acid-catabolism", 3, "products", "Oxaloacetate", KETONE, "D2", T, L8 + " ch. 18", "Aspartate's α-carbon becomes the ketone carbon of oxaloacetate.", "El carbono α del aspartato pasa a ser el carbono cetónico del oxalacetato.")
 f("aa-glutamine-amide", "amino-acid-catabolism", 5, "products", "Glutamine", "[CX3;$(C(=O)[NH2])]", "K5", T, L8 + " ch. 18", "Glutamine synthetase amidates the γ-carboxyl: the amide carbon is still K5.", "La glutamina sintetasa amida el γ-carboxilo: el carbono de la amida sigue siendo K5.")
 
+# ---- Lipolysis: G1-G3 glycerol carbons; a, b, c the carbonyl carbons of the fatty acids esterified at G1, G2, G3
+FA_ALL = ["a", "b", "c"]
+GLYC = ["G1", "G2", "G3"]
+f("lip-tg-central", "lipolysis", 2, "substrates", "Triacylglycerol", "[CX4;H1]", "G2", T, L8 + " ch. 17", "The central carbon of the triacylglycerol is glycerol C2.", "El carbono central del triacilglicerol es el C2 del glicerol.")
+f("lip-tg-central-ester", "lipolysis", 2, "substrates", "Triacylglycerol", "[CX3;$(C(=O)O[CX4;H1])]", "b", M, "mechanism: labelling convention of this pathway", "The fatty acid esterified at the central carbon is the one labelled b.", "El ácido graso esterificado en el carbono central es el marcado como b.")
+f("lip-atgl-dag-g2-free", "lipolysis", 2, "products", "Diacylglycerol", "[CX4;H1;$(C[OH])]", "G2", M, "mechanism: ATGL regioselectivity as drawn (review)", "As drawn, ATGL removes the ester at the central carbon, which is left as a free CH–OH (G2).", "Tal como se dibuja, la ATGL retira el éster del carbono central, que queda como CH–OH libre (G2).")
+f("lip-atgl-fa", "lipolysis", 2, "products", "Palmitate", CARBOXYL, "b", M, "mechanism: ATGL regioselectivity as drawn (review)", "The fatty acid released by ATGL carries its own carbonyl carbon (b).", "El ácido graso liberado por la ATGL se lleva su propio carbono carbonilo (b).")
+f("lip-atgl-fa-clean", "lipolysis", 2, "products", "Palmitate", None, None, T, L8 + " ch. 17", "Hydrolysis cuts the ester C–O bond: the released fatty acid has no glycerol carbon and no other fatty acid's carbonyl.", "La hidrólisis corta el enlace éster C–O: el ácido graso liberado no tiene carbonos del glicerol ni el carbonilo de otro ácido graso.", absent=GLYC + ["a", "c"])
+f("lip-hsl-fa", "lipolysis", 3, "products", "Palmitate", CARBOXYL, "c", M, "mechanism: HSL position as drawn (review)", "The fatty acid released by HSL carries its own carbonyl carbon (c).", "El ácido graso liberado por la HSL se lleva su propio carbono carbonilo (c).")
+f("lip-hsl-fa-clean", "lipolysis", 3, "products", "Palmitate", None, None, T, L8 + " ch. 17", "The fatty acid released by HSL has no glycerol carbon and no other fatty acid's carbonyl.", "El ácido graso liberado por la HSL no tiene carbonos del glicerol ni el carbonilo de otro ácido graso.", absent=GLYC + ["a", "b"])
+f("lip-mg-central", "lipolysis", 3, "products", "Monoacylglycerol", "[CX4;H1]", "G2", T, L8 + " ch. 17", "The central carbon of the monoacylglycerol is still glycerol C2.", "El carbono central del monoacilglicerol sigue siendo el C2 del glicerol.")
+f("lip-mgl-fa-clean", "lipolysis", 4, "products", "Palmitate", None, None, T, L8 + " ch. 17", "The last fatty acid leaves without any glycerol carbon or other fatty acid's carbonyl.", "El último ácido graso sale sin ningún carbono del glicerol ni el carbonilo de otro ácido graso.", absent=GLYC + ["b", "c"])
+f("lip-glycerol-central", "lipolysis", 4, "products", "Glycerol", "[CX4;H1]", "G2", T, L8 + " ch. 17", "The central carbon of free glycerol is C2.", "El carbono central del glicerol libre es el C2.")
+f("lip-glycerol-no-fa-carbon", "lipolysis", 4, "products", "Glycerol", None, None, T, L8 + " ch. 17", "Glycerol keeps its own three carbons and none from the fatty acids.", "El glicerol conserva sus tres carbonos y ninguno de los ácidos grasos.", absent=FA_ALL)
+
+# ---- Ketolysis: B1-B4 number the ketone body as butyrate (B1 carboxyl ... B4 methyl)
+f("kl-bhb-methyl", "ketolysis", 2, "substrates", "D-β-Hydroxybutyrate", "[CH3]", "B4", T, L8 + " ch. 17", "The methyl of β-hydroxybutyrate is C4 of the butyrate skeleton.", "El metilo del β-hidroxibutirato es el C4 del esqueleto de butirato.")
+f("kl-bhb-carboxyl", "ketolysis", 2, "substrates", "D-β-Hydroxybutyrate", CARBOXYL, "B1", T, L8 + " ch. 17", "The carboxyl of β-hydroxybutyrate is C1.", "El carboxilo del β-hidroxibutirato es el C1.")
+f("kl-bhb-carbinol", "ketolysis", 2, "substrates", "D-β-Hydroxybutyrate", "[CX4;H1;$(C[OH])]", "B3", T, L8 + " ch. 17", "The carbon bearing the hydroxyl is the β carbon, C3.", "El carbono que lleva el hidroxilo es el carbono β, C3.")
+f("kl-acac-ketone", "ketolysis", 2, "products", "Acetoacetate", "[CX3;$(C(=O)([CH3])[CH2])]", "B3", T, L8 + " ch. 17", "The dehydrogenase oxidises C3 to the ketone and leaves the skeleton untouched.", "La deshidrogenasa oxida el C3 hasta la cetona y deja intacto el esqueleto.")
+f("kl-scot-thioester", "ketolysis", 3, "products", "Acetoacetyl-CoA", THIOESTER, "B1", T, L8 + " ch. 17", "The CoA is transferred onto the carboxyl of acetoacetate, so the thioester carbon is C1.", "La CoA se transfiere al carboxilo del acetoacetato, así que el carbono tioéster es el C1.")
+f("kl-scot-no-succinate-carbon", "ketolysis", 3, "products", "Acetoacetyl-CoA", None, None, T, L8 + " ch. 17", "The transferase moves only CoA: no succinate carbon enters acetoacetyl-CoA.", "La transferasa mueve solo la CoA: ningún carbono del succinato entra al acetoacetil-CoA.", absent=["S1", "S2", "S3", "S4"])
+f("kl-scot-no-ketone-carbon", "ketolysis", 3, "products", "Succinate", None, None, T, L8 + " ch. 17", "No ketone-body carbon enters succinate.", "Ningún carbono del cuerpo cetónico entra al succinato.", absent=["B1", "B2", "B3", "B4"])
+f("kl-thiolase-methyl", "ketolysis", 4, "products", "Acetyl-CoA", "[CH3]", "B4/B2", T, L8 + " ch. 17", "Thiolase cuts between C2 and C3: each acetyl-CoA methyl is C4 or C2 (the two acetyl-CoA are identical).", "La tiolasa corta entre C2 y C3: cada metilo de acetil-CoA es el C4 o el C2 (los dos acetil-CoA son idénticos).")
+f("kl-thiolase-carbonyl", "ketolysis", 4, "products", "Acetyl-CoA", "[CX3]=O", "B3/B1", T, L8 + " ch. 17", "Each acetyl-CoA carbonyl is C3 or C1.", "Cada carbonilo de acetil-CoA es el C3 o el C1.")
+
 out = Path(__file__).resolve().parents[1] / "src/data/shared/canonicalTraces.json"
 ids = [x["id"] for x in FACTS]
 assert len(ids) == len(set(ids)), "duplicate ids"

@@ -4,7 +4,7 @@
 
 Tabla de revisión: qué carbono va adónde, según los libros de texto o el mecanismo de reacción, y que `npm run validate:traces` comprueba contra las etiquetas de `carbonLabels` de cada vía. / Review table: where each carbon goes according to textbooks or the reaction mechanism, checked by `npm run validate:traces` against the `carbonLabels` of each pathway.
 
-**91 hechos / facts** (85 *textbook*, 6 *mechanism*).
+**111 hechos / facts** (101 *textbook*, 10 *mechanism*).
 
 - **textbook**: un hecho que los libros de texto enuncian / a fact textbooks state (capítulo citado).
 - **mechanism**: deducido del mecanismo, no citado de una tabla; revisar primero / derived from the mechanism, not quoted from a table; review these first.
@@ -180,3 +180,37 @@ Los capítulos de Lehninger citados indican dónde se trata el tema; no se ha co
 | 3 Reacción de la aspartato transaminasa | Oxaloacetate (producto) | `D4` | textbook | El β-carboxilo del aspartato es el carboxilo sobre el CH₂ del oxalacetato.<br>*Aspartate's β-carboxyl is the carboxyl on the CH₂ of oxaloacetate.* |
 | 3 Reacción de la aspartato transaminasa | Oxaloacetate (producto) | `D2` | textbook | El carbono α del aspartato pasa a ser el carbono cetónico del oxalacetato.<br>*Aspartate's α-carbon becomes the ketone carbon of oxaloacetate.* |
 | 5 Reacción de la glutamina sintetasa | Glutamine (producto) | `K5` | textbook | La glutamina sintetasa amida el γ-carboxilo: el carbono de la amida sigue siendo K5.<br>*Glutamine synthetase amidates the γ-carboxyl: the amide carbon is still K5.* |
+
+## Lipolysis (`lipolysis`)
+
+> G1–G3 son los carbonos del glicerol (G1 y G3 los extremos CH₂, G2 el CH central). a, b y c marcan el carbono carbonilo del ácido graso esterificado en G1, G2 y G3; el resto de la cadena no se numera. Tal como se dibuja aquí, la ATGL corta el éster en G2 (b), la HSL retira luego el de G3 (c) y la MGL libera el último (a). El glicerol conserva sus tres carbonos (G1–G3) y va al hígado, mientras que cada ácido graso sale con su propio carbono carbonilo. Los dibujos no llevan estereoquímica, por lo que no se distingue sn-1 de sn-3.
+
+| Paso | Molécula | Etiqueta | Base | Afirmación / Claim |
+|---|---|---|---|---|
+| 2 Reacción de la lipasa de triglicéridos del adiposo | Triacylglycerol (sustrato) | `G2` | textbook | El carbono central del triacilglicerol es el C2 del glicerol.<br>*The central carbon of the triacylglycerol is glycerol C2.* |
+| 2 Reacción de la lipasa de triglicéridos del adiposo | Triacylglycerol (sustrato) | `b` | mechanism | El ácido graso esterificado en el carbono central es el marcado como b.<br>*The fatty acid esterified at the central carbon is the one labelled b.* |
+| 2 Reacción de la lipasa de triglicéridos del adiposo | Diacylglycerol (producto) | `G2` | mechanism | Tal como se dibuja, la ATGL retira el éster del carbono central, que queda como CH–OH libre (G2).<br>*As drawn, ATGL removes the ester at the central carbon, which is left as a free CH–OH (G2).* |
+| 2 Reacción de la lipasa de triglicéridos del adiposo | Palmitate (producto) | `b` | mechanism | El ácido graso liberado por la ATGL se lleva su propio carbono carbonilo (b).<br>*The fatty acid released by ATGL carries its own carbonyl carbon (b).* |
+| 2 Reacción de la lipasa de triglicéridos del adiposo | Palmitate (producto) | ninguna de G1, G2, G3, a, c | textbook | La hidrólisis corta el enlace éster C–O: el ácido graso liberado no tiene carbonos del glicerol ni el carbonilo de otro ácido graso.<br>*Hydrolysis cuts the ester C–O bond: the released fatty acid has no glycerol carbon and no other fatty acid's carbonyl.* |
+| 3 Reacción de la lipasa sensible a hormonas | Palmitate (producto) | `c` | mechanism | El ácido graso liberado por la HSL se lleva su propio carbono carbonilo (c).<br>*The fatty acid released by HSL carries its own carbonyl carbon (c).* |
+| 3 Reacción de la lipasa sensible a hormonas | Palmitate (producto) | ninguna de G1, G2, G3, a, b | textbook | El ácido graso liberado por la HSL no tiene carbonos del glicerol ni el carbonilo de otro ácido graso.<br>*The fatty acid released by HSL has no glycerol carbon and no other fatty acid's carbonyl.* |
+| 3 Reacción de la lipasa sensible a hormonas | Monoacylglycerol (producto) | `G2` | textbook | El carbono central del monoacilglicerol sigue siendo el C2 del glicerol.<br>*The central carbon of the monoacylglycerol is still glycerol C2.* |
+| 4 Reacción de la monoacilglicerol lipasa | Palmitate (producto) | ninguna de G1, G2, G3, b, c | textbook | El último ácido graso sale sin ningún carbono del glicerol ni el carbonilo de otro ácido graso.<br>*The last fatty acid leaves without any glycerol carbon or other fatty acid's carbonyl.* |
+| 4 Reacción de la monoacilglicerol lipasa | Glycerol (producto) | `G2` | textbook | El carbono central del glicerol libre es el C2.<br>*The central carbon of free glycerol is C2.* |
+| 4 Reacción de la monoacilglicerol lipasa | Glycerol (producto) | ninguna de a, b, c | textbook | El glicerol conserva sus tres carbonos y ninguno de los ácidos grasos.<br>*Glycerol keeps its own three carbons and none from the fatty acids.* |
+
+## Ketolysis (`ketolysis`)
+
+> B1–B4 numeran el cuerpo cetónico (B1 = carboxilo o carbono del tioéster, B2 = el CH₂ central, B3 = el carbono carbonilo o hidroxilo, B4 = el metilo). La oxidación y la transferencia de CoA no tocan el esqueleto carbonado; luego la tiolasa corta entre B2 y B3, de modo que un acetil-CoA lleva B3 y B4 (el extremo del metilo) y el otro B1 y B2. Son químicamente idénticos, por eso cada carbono del acetil-CoA se muestra como pareja (B4/B2 = metilo, B3/B1 = carbonilo). S1–S4 numeran el succinil-CoA (S1 = carboxilo, S4 = carbono del tioéster); el succinato es simétrico, así que no se distingue qué extremo era el tioéster.
+
+| Paso | Molécula | Etiqueta | Base | Afirmación / Claim |
+|---|---|---|---|---|
+| 2 Reacción de la D-β-hidroxibutirato deshidrogenasa | D-β-Hydroxybutyrate (sustrato) | `B4` | textbook | El metilo del β-hidroxibutirato es el C4 del esqueleto de butirato.<br>*The methyl of β-hydroxybutyrate is C4 of the butyrate skeleton.* |
+| 2 Reacción de la D-β-hidroxibutirato deshidrogenasa | D-β-Hydroxybutyrate (sustrato) | `B1` | textbook | El carboxilo del β-hidroxibutirato es el C1.<br>*The carboxyl of β-hydroxybutyrate is C1.* |
+| 2 Reacción de la D-β-hidroxibutirato deshidrogenasa | D-β-Hydroxybutyrate (sustrato) | `B3` | textbook | El carbono que lleva el hidroxilo es el carbono β, C3.<br>*The carbon bearing the hydroxyl is the β carbon, C3.* |
+| 2 Reacción de la D-β-hidroxibutirato deshidrogenasa | Acetoacetate (producto) | `B3` | textbook | La deshidrogenasa oxida el C3 hasta la cetona y deja intacto el esqueleto.<br>*The dehydrogenase oxidises C3 to the ketone and leaves the skeleton untouched.* |
+| 3 Reacción de la succinil-CoA:3-cetoácido CoA transferasa | Acetoacetyl-CoA (producto) | `B1` | textbook | La CoA se transfiere al carboxilo del acetoacetato, así que el carbono tioéster es el C1.<br>*The CoA is transferred onto the carboxyl of acetoacetate, so the thioester carbon is C1.* |
+| 3 Reacción de la succinil-CoA:3-cetoácido CoA transferasa | Acetoacetyl-CoA (producto) | ninguna de S1, S2, S3, S4 | textbook | La transferasa mueve solo la CoA: ningún carbono del succinato entra al acetoacetil-CoA.<br>*The transferase moves only CoA: no succinate carbon enters acetoacetyl-CoA.* |
+| 3 Reacción de la succinil-CoA:3-cetoácido CoA transferasa | Succinate (producto) | ninguna de B1, B2, B3, B4 | textbook | Ningún carbono del cuerpo cetónico entra al succinato.<br>*No ketone-body carbon enters succinate.* |
+| 4 Reacción de la tiolasa | Acetyl-CoA (producto) | `B4/B2` | textbook | La tiolasa corta entre C2 y C3: cada metilo de acetil-CoA es el C4 o el C2 (los dos acetil-CoA son idénticos).<br>*Thiolase cuts between C2 and C3: each acetyl-CoA methyl is C4 or C2 (the two acetyl-CoA are identical).* |
+| 4 Reacción de la tiolasa | Acetyl-CoA (producto) | `B3/B1` | textbook | Cada carbonilo de acetil-CoA es el C3 o el C1.<br>*Each acetyl-CoA carbonyl is C3 or C1.* |
