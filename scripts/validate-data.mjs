@@ -30,6 +30,7 @@ const FRACTIONAL_ATP_OK = new Set(["etc"]);
 const MULTIPLIER_CHANGE_OK = new Set([
   "glycolysis:7:Glyceraldehyde-3-phosphate", // G3P from aldolase + G3P from TPI → 2 total
   "gluconeogenesis:11:Glyceraldehyde-3-phosphate", // only one of the two G3P is isomerised to DHAP
+  "cholesterol-synthesis:11:Farnesyl diphosphate (FPP)", // the chain is drawn per FPP; squalene synthase joins two
 ]);
 
 // Allowed compartments and reference keys are read from the TS sources so the

@@ -19,7 +19,8 @@
     { "id": "amino-acid-catabolism", "x": 720, "y": 450 },
     { "id": "urea", "x": 900, "y": 450 },
     { "id": "glyoxylate-cycle", "x": 520, "y": 440 },
-    { "id": "polyol-pathway", "x": 430, "y": 272 }
+    { "id": "polyol-pathway", "x": 430, "y": 272 },
+    { "id": "cholesterol-synthesis", "x": 690, "y": 70 }
   ],
   "edges": [
     { "from": "glycogenolysis", "to": "glycolysis", "via": "Glucose 6-phosphate", "via_es": "Glucosa 6-fosfato" },
@@ -49,6 +50,8 @@
     { "from": "glyoxylate-cycle", "to": "tca", "via": "Succinate (and the shared reactions: citrate synthase, aconitase, malate dehydrogenase)", "via_es": "Succinato (y las reacciones compartidas: citrato sintasa, aconitasa, malato deshidrogenasa)" },
     { "from": "glyoxylate-cycle", "to": "gluconeogenesis", "via": "Oxaloacetate (via malate), the route from fat to sugar in seedlings", "via_es": "Oxalacetato (vía malato), la ruta de grasa a azúcar en las plántulas" },
     { "from": "glycolysis", "to": "polyol-pathway", "both": true, "via": "Glucose goes out as sorbitol; fructose comes back (as fructose 6-phosphate or fructose 1-phosphate)", "via_es": "La glucosa sale como sorbitol; la fructosa vuelve (como fructosa 6-fosfato o fructosa 1-fosfato)" },
+    { "from": "tca", "to": "cholesterol-synthesis", "via": "Citrate (carries acetyl-CoA out of the mitochondrion)", "via_es": "Citrato (saca el acetil-CoA de la mitocondria)" },
+    { "from": "fatty-acid-synthesis", "to": "cholesterol-synthesis", "both": true, "via": "Compete for the same cytosolic acetyl-CoA and NADPH", "via_es": "Compiten por el mismo acetil-CoA y NADPH citosólicos" },
     { "from": "urea", "to": "tca", "both": true, "via": "Fumarate and aspartate (the Krebs bicycle)", "via_es": "Fumarato y aspartato (la bicicleta de Krebs)" }
   ]
 }

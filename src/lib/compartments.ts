@@ -8,6 +8,7 @@ export const COMPARTMENTS: Record<Compartment, Record<Lang, string>> = {
   outer_membrane: { en: "Outer mitochondrial membrane", es: "Membrana mitocondrial externa" },
   intermembrane_space: { en: "Intermembrane space", es: "Espacio intermembrana" },
   er_lumen: { en: "ER lumen", es: "Lumen del RE" },
+  er_membrane: { en: "ER membrane", es: "Membrana del RE" },
   lipid_droplet: { en: "Lipid droplet surface", es: "Superficie de la gota lipídica" },
   peroxisome: { en: "Peroxisome", es: "Peroxisoma" },
 };

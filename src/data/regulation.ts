@@ -313,4 +313,30 @@ export const REGULATION_FACTS: RegulationFact[] = [
     mechanism: "Cortisol induces urea cycle enzymes during prolonged fasting, matching the rise in amino acid catabolism it also promotes — more nitrogen coming in means more capacity is needed to dispose of it.",
     mechanism_es: "El cortisol induce a las enzimas del ciclo de la urea durante el ayuno prolongado, en línea con el aumento del catabolismo de aminoácidos que también promueve — más nitrógeno entrante significa que se necesita más capacidad para eliminarlo.",
   },
+
+  // Cholesterol synthesis — HMG-CoA reductase
+  {
+    id: "cholesterol-hmgcr-insulin",
+    pathwayId: "cholesterol-synthesis",
+    enzyme: "HMG-CoA reductase",
+    enzyme_es: "HMG-CoA reductasa",
+    hormone: "insulin",
+    effect: "activates",
+    states: ["fed"],
+    stepIds: [4],
+    mechanism: "Insulin promotes dephosphorylation of HMG-CoA reductase (switching it on) and favours its expression, so the liver makes more cholesterol after a meal.",
+    mechanism_es: "La insulina favorece la desfosforilación de la HMG-CoA reductasa (la enciende) y su expresión, de modo que el hígado fabrica más colesterol después de una comida.",
+  },
+  {
+    id: "cholesterol-hmgcr-glucagon",
+    pathwayId: "cholesterol-synthesis",
+    enzyme: "HMG-CoA reductase",
+    enzyme_es: "HMG-CoA reductasa",
+    hormone: "glucagon",
+    effect: "inhibits",
+    states: ["fasting"],
+    stepIds: [4],
+    mechanism: "Glucagon raises cAMP and promotes the phosphorylation (inactivation) of HMG-CoA reductase, so cholesterol synthesis is reduced when the liver is working to release glucose and burn fat.",
+    mechanism_es: "El glucagón eleva el AMPc y favorece la fosforilación (inactivación) de la HMG-CoA reductasa, de modo que la síntesis de colesterol disminuye cuando el hígado trabaja para liberar glucosa y quemar grasa.",
+  },
 ];

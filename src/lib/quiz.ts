@@ -56,7 +56,7 @@ export function buildExtraQuestions(step: PathwayStep, pathway: Pathway, lang: L
   if (step.compartment) {
     const correct = COMPARTMENTS[step.compartment][lang];
     // Keep distractors plausible: the rarer compartments only appear when they are the answer.
-    const RARE = ["er_lumen", "lipid_droplet", "peroxisome"];
+    const RARE = ["er_lumen", "er_membrane", "lipid_droplet", "peroxisome"];
     const pool = COMPARTMENT_KEYS.filter((k) => k !== step.compartment && (RARE.includes(step.compartment!) || !RARE.includes(k))).map(
       (k) => COMPARTMENTS[k][lang]
     );

@@ -1,0 +1,518 @@
+{
+  "id": "cholesterol-synthesis",
+  "name": "Cholesterol Synthesis",
+  "subtitle": "Acetyl-CoA → Lanosterol",
+  "color": "#9A3412",
+  "active": true,
+  "name_es": "Síntesis de colesterol",
+  "subtitle_es": "Acetil-CoA → Lanosterol",
+  "refs": [
+    "lehninger-8e-21"
+  ],
+  "steps": [
+    {
+      "id": 1,
+      "name": "Acetyl-CoA to lanosterol, at a glance",
+      "enzyme": "",
+      "atp_change": 0,
+      "nadh_change": 0,
+      "fadh2_change": 0,
+      "specialContent": "note",
+      "description": "Every carbon of cholesterol comes from acetyl-CoA. The cell first builds **mevalonate** (reactions 1–3), turns it into the five-carbon isoprene unit **isopentenyl diphosphate** (4–6), joins isoprene units into the 15-carbon **farnesyl diphosphate** (7–9), fuses two of those into the 30-carbon **squalene** (10), and finally epoxidises and cyclises it to **lanosterol** (11–12). The committed, regulated step is HMG-CoA reductase (reaction 3), the target of the statins. Eighteen acetyl-CoA, 18 ATP, 14 NADPH and one O₂ are used per lanosterol, and six CO₂ are released (about 20 further reactions, not drawn here, convert lanosterol into cholesterol). The pathway sits in the cytosol and the endoplasmic reticulum membrane; the acetyl-CoA comes out of the mitochondrion as citrate and the NADPH mostly from the pentose phosphate pathway.",
+      "substrates": [],
+      "products": [],
+      "name_es": "De acetil-CoA a lanosterol, de un vistazo",
+      "enzyme_es": "",
+      "description_es": "Todos los carbonos del colesterol proceden del acetil-CoA. La célula construye primero **mevalonato** (reacciones 1–3), lo convierte en la unidad isoprenoide de cinco carbonos, el **difosfato de isopentenilo** (4–6), une unidades de isopreno hasta el **difosfato de farnesilo** de 15 carbonos (7–9), fusiona dos de ellos en el **escualeno** de 30 carbonos (10) y finalmente lo epoxida y cicla a **lanosterol** (11–12). El paso comprometido y regulado es la HMG-CoA reductasa (reacción 3), diana de las estatinas. Por cada lanosterol se usan 18 acetil-CoA, 18 ATP, 14 NADPH y un O₂, y se liberan seis CO₂ (unas 20 reacciones más, no dibujadas aquí, convierten el lanosterol en colesterol). La vía ocurre en el citosol y en la membrana del retículo endoplásmico; el acetil-CoA sale de la mitocondria como citrato y el NADPH procede sobre todo de la vía de las pentosas fosfato."
+    },
+    {
+      "id": 2,
+      "name": "Thiolase reaction",
+      "enzyme": "Acetyl-CoA acetyltransferase (cytosolic thiolase, ACAT2)",
+      "atp_change": 0,
+      "nadh_change": 0,
+      "fadh2_change": 0,
+      "description": "Two acetyl-CoA condense (Claisen condensation) to acetoacetyl-CoA, releasing one CoA. The same chemistry as the first step of ketogenesis, but here the cytosolic isoform makes a building block for sterols instead of a fuel.",
+      "substrates": [
+        {
+          "name": "Acetyl-CoA",
+          "smiles": "CC(=O)S*",
+          "groupLabel": "CoA",
+          "multiplier": 2,
+          "carbons": 2,
+          "approximateCarbons": true,
+          "name_es": "Acetil-CoA"
+        }
+      ],
+      "products": [
+        {
+          "name": "Acetoacetyl-CoA",
+          "smiles": "CC(=O)CC(=O)S*",
+          "groupLabel": "CoA",
+          "carbons": 4,
+          "approximateCarbons": true,
+          "name_es": "Acetoacetil-CoA"
+        }
+      ],
+      "name_es": "Reacción de la tiolasa",
+      "enzyme_es": "Acetil-CoA acetiltransferasa (tiolasa citosólica, ACAT2)",
+      "description_es": "Dos acetil-CoA se condensan (condensación de Claisen) en acetoacetil-CoA, liberando una CoA. Es la misma química que el primer paso de la cetogénesis, pero aquí la isoforma citosólica fabrica un bloque de construcción para esteroles y no un combustible.",
+      "ec": "2.3.1.9",
+      "compartment": "cytosol",
+      "refs": [
+        "lehninger-8e-21"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "HMG-CoA synthase reaction (cytosolic)",
+      "enzyme": "HMG-CoA synthase 1 (HMGCS1)",
+      "atp_change": 0,
+      "nadh_change": 0,
+      "fadh2_change": 0,
+      "description": "A third acetyl-CoA adds to the ketone of acetoacetyl-CoA, and the thioester of the acetyl group is hydrolysed, giving HMG-CoA. This is the cytosolic isoform; the mitochondrial isoform (HMGCS2) makes the same molecule for ketone bodies. The two pools are kept apart by compartment, so they have different fates.",
+      "substrates": [
+        {
+          "name": "Acetoacetyl-CoA",
+          "smiles": "CC(=O)CC(=O)S*",
+          "groupLabel": "CoA",
+          "carbons": 4,
+          "approximateCarbons": true,
+          "name_es": "Acetoacetil-CoA"
+        },
+        {
+          "name": "Acetyl-CoA",
+          "smiles": "CC(=O)S*",
+          "groupLabel": "CoA",
+          "carbons": 2,
+          "approximateCarbons": true,
+          "name_es": "Acetil-CoA"
+        }
+      ],
+      "products": [
+        {
+          "name": "HMG-CoA",
+          "smiles": "OC(=O)CC(C)(O)CC(=O)S*",
+          "groupLabel": "CoA",
+          "carbons": 6,
+          "approximateCarbons": true,
+          "name_es": "HMG-CoA"
+        }
+      ],
+      "name_es": "Reacción de la HMG-CoA sintasa (citosólica)",
+      "enzyme_es": "HMG-CoA sintasa 1 (HMGCS1)",
+      "description_es": "Un tercer acetil-CoA se une a la cetona del acetoacetil-CoA y se hidroliza el tioéster del grupo acetilo, dando HMG-CoA. Es la isoforma citosólica; la isoforma mitocondrial (HMGCS2) fabrica la misma molécula para los cuerpos cetónicos. Los dos conjuntos se mantienen separados por compartimento, así que tienen destinos distintos.",
+      "ec": "2.3.3.10",
+      "compartment": "cytosol",
+      "refs": [
+        "lehninger-8e-21"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "HMG-CoA reductase reaction",
+      "enzyme": "HMG-CoA reductase (HMGCR)",
+      "atp_change": 0,
+      "nadh_change": 0,
+      "fadh2_change": 0,
+      "nadph_change": -2,
+      "description": "The committed step. The thioester of HMG-CoA is reduced twice, with two NADPH, first to an aldehyde (mevaldehyde, which stays bound) and then to the primary alcohol of mevalonate, releasing CoA. HMGCR is an integral ER membrane protein whose catalytic domain faces the cytosol, and it is the most tightly regulated enzyme of the pathway: transcription (SREBP-2), sterol-triggered degradation, and phosphorylation by AMPK.",
+      "substrates": [
+        {
+          "name": "HMG-CoA",
+          "smiles": "OC(=O)CC(C)(O)CC(=O)S*",
+          "groupLabel": "CoA",
+          "carbons": 6,
+          "approximateCarbons": true,
+          "name_es": "HMG-CoA"
+        }
+      ],
+      "products": [
+        {
+          "name": "Mevalonate",
+          "smiles": "CC(O)(CCO)CC(=O)O",
+          "carbons": 6,
+          "name_es": "Mevalonato"
+        }
+      ],
+      "name_es": "Reacción de la HMG-CoA reductasa",
+      "enzyme_es": "HMG-CoA reductasa (HMGCR)",
+      "description_es": "El paso comprometido. El tioéster del HMG-CoA se reduce dos veces, con dos NADPH, primero a un aldehído (mevaldehído, que permanece unido) y luego al alcohol primario del mevalonato, liberando CoA. La HMGCR es una proteína integral de la membrana del RE cuyo dominio catalítico mira al citosol, y es la enzima más regulada de la vía: transcripción (SREBP-2), degradación desencadenada por esteroles y fosforilación por AMPK.",
+      "ec": "1.1.1.34",
+      "compartment": "er_membrane",
+      "clinical": "Statins (atorvastatin, simvastatin…) are competitive inhibitors of HMG-CoA reductase. Lower hepatic cholesterol synthesis makes liver cells raise LDL receptors and clear more LDL from blood.",
+      "clinical_es": "Las estatinas (atorvastatina, simvastatina…) son inhibidores competitivos de la HMG-CoA reductasa. La menor síntesis hepática de colesterol hace que el hígado aumente los receptores de LDL y retire más LDL de la sangre.",
+      "refs": [
+        "lehninger-8e-21",
+        "ommbid"
+      ]
+    },
+    {
+      "id": 5,
+      "name": "Mevalonate kinase reaction",
+      "enzyme": "Mevalonate kinase",
+      "atp_change": -1,
+      "nadh_change": 0,
+      "fadh2_change": 0,
+      "description": "ATP phosphorylates the 5-hydroxyl of mevalonate. Mevalonate is committed to isoprenoid synthesis from here on; the next two kinases also use ATP.",
+      "substrates": [
+        {
+          "name": "Mevalonate",
+          "smiles": "CC(O)(CCO)CC(=O)O",
+          "carbons": 6,
+          "name_es": "Mevalonato"
+        }
+      ],
+      "products": [
+        {
+          "name": "Mevalonate-5-phosphate",
+          "smiles": "CC(O)(CCOP(=O)(O)O)CC(=O)O",
+          "carbons": 6,
+          "name_es": "Mevalonato-5-fosfato"
+        }
+      ],
+      "name_es": "Reacción de la mevalonato quinasa",
+      "enzyme_es": "Mevalonato quinasa",
+      "description_es": "El ATP fosforila el 5-hidroxilo del mevalonato. A partir de aquí el mevalonato está comprometido con la síntesis de isoprenoides; las dos quinasas siguientes también usan ATP.",
+      "ec": "2.7.1.36",
+      "compartment": "cytosol",
+      "clinical": "Mevalonate kinase deficiency (MVK) causes a spectrum from mevalonic aciduria (severe) to hyper-IgD syndrome with periodic fever, because isoprenoid products and not only cholesterol are affected.",
+      "clinical_es": "El déficit de mevalonato quinasa (MVK) produce un espectro desde la aciduria mevalónica (grave) hasta el síndrome de hiper-IgD con fiebre periódica, porque se afectan los productos isoprenoides y no solo el colesterol.",
+      "refs": [
+        "lehninger-8e-21",
+        "ommbid"
+      ]
+    },
+    {
+      "id": 6,
+      "name": "Phosphomevalonate kinase reaction",
+      "enzyme": "Phosphomevalonate kinase",
+      "atp_change": -1,
+      "nadh_change": 0,
+      "fadh2_change": 0,
+      "description": "A second ATP adds a phosphate to the 5-phosphate, making mevalonate-5-diphosphate. The diphosphate is what later becomes the leaving group in every prenyl transfer.",
+      "substrates": [
+        {
+          "name": "Mevalonate-5-phosphate",
+          "smiles": "CC(O)(CCOP(=O)(O)O)CC(=O)O",
+          "carbons": 6,
+          "name_es": "Mevalonato-5-fosfato"
+        }
+      ],
+      "products": [
+        {
+          "name": "Mevalonate-5-diphosphate",
+          "smiles": "CC(O)(CCOP(=O)(O)OP(=O)(O)O)CC(=O)O",
+          "carbons": 6,
+          "name_es": "Mevalonato-5-difosfato"
+        }
+      ],
+      "name_es": "Reacción de la fosfomevalonato quinasa",
+      "enzyme_es": "Fosfomevalonato quinasa",
+      "description_es": "Un segundo ATP añade un fosfato al 5-fosfato, formando mevalonato-5-difosfato. El difosfato es el grupo saliente en todas las transferencias de prenilo posteriores.",
+      "ec": "2.7.4.2",
+      "compartment": "cytosol",
+      "refs": [
+        "lehninger-8e-21"
+      ]
+    },
+    {
+      "id": 7,
+      "name": "Mevalonate-5-diphosphate decarboxylase reaction",
+      "enzyme": "Diphosphomevalonate decarboxylase",
+      "atp_change": -1,
+      "nadh_change": 0,
+      "fadh2_change": 0,
+      "description": "ATP phosphorylates the 3-hydroxyl, and the resulting phosphate leaves together with the carboxyl group as CO₂, creating the double bond of isopentenyl diphosphate (IPP). The six-carbon mevalonate becomes the five-carbon isoprene unit, so 3 acetyl-CoA (6 C) give 1 IPP (5 C) and 1 CO₂. This is the third ATP spent per IPP.",
+      "substrates": [
+        {
+          "name": "Mevalonate-5-diphosphate",
+          "smiles": "CC(O)(CCOP(=O)(O)OP(=O)(O)O)CC(=O)O",
+          "carbons": 6,
+          "name_es": "Mevalonato-5-difosfato"
+        }
+      ],
+      "products": [
+        {
+          "name": "Isopentenyl diphosphate (IPP)",
+          "smiles": "C=C(C)CCOP(=O)(O)OP(=O)(O)O",
+          "carbons": 5,
+          "name_es": "Difosfato de isopentenilo (IPP)"
+        },
+        {
+          "name": "CO₂",
+          "smiles": "O=C=O",
+          "carbons": 1,
+          "name_es": "CO₂"
+        }
+      ],
+      "name_es": "Reacción de la mevalonato-5-difosfato descarboxilasa",
+      "enzyme_es": "Difosfomevalonato descarboxilasa",
+      "description_es": "El ATP fosforila el 3-hidroxilo y el fosfato resultante sale junto con el carboxilo como CO₂, creando el doble enlace del difosfato de isopentenilo (IPP). El mevalonato de seis carbonos se convierte en la unidad isoprenoide de cinco carbonos: 3 acetil-CoA (6 C) dan 1 IPP (5 C) y 1 CO₂. Es el tercer ATP gastado por IPP.",
+      "ec": "4.1.1.33",
+      "compartment": "cytosol",
+      "refs": [
+        "lehninger-8e-21"
+      ]
+    },
+    {
+      "id": 8,
+      "name": "IPP isomerase reaction",
+      "enzyme": "Isopentenyl-diphosphate isomerase",
+      "atp_change": 0,
+      "nadh_change": 0,
+      "fadh2_change": 0,
+      "description": "The double bond of IPP moves into conjugation with the carbon bearing the diphosphate, giving dimethylallyl diphosphate (DMAPP), the electrophile that starts every chain. Both isomers are needed: one DMAPP starter and, for each extension, one IPP.",
+      "substrates": [
+        {
+          "name": "Isopentenyl diphosphate (IPP)",
+          "smiles": "C=C(C)CCOP(=O)(O)OP(=O)(O)O",
+          "carbons": 5,
+          "name_es": "Difosfato de isopentenilo (IPP)"
+        }
+      ],
+      "products": [
+        {
+          "name": "Dimethylallyl diphosphate (DMAPP)",
+          "smiles": "CC(C)=CCOP(=O)(O)OP(=O)(O)O",
+          "carbons": 5,
+          "name_es": "Difosfato de dimetilalilo (DMAPP)"
+        }
+      ],
+      "name_es": "Reacción de la IPP isomerasa",
+      "enzyme_es": "Isopentenil-difosfato isomerasa",
+      "description_es": "El doble enlace del IPP pasa a conjugarse con el carbono que lleva el difosfato, dando difosfato de dimetilalilo (DMAPP), el electrófilo que inicia cada cadena. Se necesitan ambos isómeros: un DMAPP iniciador y, por cada extensión, un IPP.",
+      "ec": "5.3.3.2",
+      "compartment": "cytosol",
+      "refs": [
+        "lehninger-8e-21"
+      ]
+    },
+    {
+      "id": 9,
+      "name": "Geranyl diphosphate synthase reaction",
+      "enzyme": "Prenyltransferase (geranyl diphosphate synthase activity of FPP synthase)",
+      "atp_change": 0,
+      "nadh_change": 0,
+      "fadh2_change": 0,
+      "description": "The diphosphate leaves DMAPP as pyrophosphate and the allyl carbon is attacked by the double bond of IPP, so a 5-carbon and a 5-carbon unit join head to tail into the 10-carbon geranyl diphosphate (GPP). In the reaction drawn here, one molecule of each is used.",
+      "substrates": [
+        {
+          "name": "Dimethylallyl diphosphate (DMAPP)",
+          "smiles": "CC(C)=CCOP(=O)(O)OP(=O)(O)O",
+          "carbons": 5,
+          "name_es": "Difosfato de dimetilalilo (DMAPP)"
+        },
+        {
+          "name": "Isopentenyl diphosphate (IPP)",
+          "smiles": "C=C(C)CCOP(=O)(O)OP(=O)(O)O",
+          "carbons": 5,
+          "name_es": "Difosfato de isopentenilo (IPP)"
+        }
+      ],
+      "products": [
+        {
+          "name": "Geranyl diphosphate (GPP)",
+          "smiles": "CC(C)=CCCC(C)=CCOP(=O)(O)OP(=O)(O)O",
+          "carbons": 10,
+          "name_es": "Difosfato de geranilo (GPP)"
+        },
+        {
+          "name": "Pyrophosphate (PPi)",
+          "smiles": "OP(=O)(O)OP(=O)(O)O",
+          "carbons": 0,
+          "name_es": "Pirofosfato (PPi)"
+        }
+      ],
+      "name_es": "Reacción de la geranil difosfato sintasa",
+      "enzyme_es": "Prenil transferasa (actividad geranil difosfato sintasa de la FPP sintasa)",
+      "description_es": "El difosfato sale del DMAPP como pirofosfato y el carbono alílico es atacado por el doble enlace del IPP, de modo que una unidad de 5 carbonos y otra de 5 carbonos se unen cabeza con cola en el difosfato de geranilo (GPP) de 10 carbonos. En la reacción dibujada se usa una molécula de cada uno.",
+      "ec": "2.5.1.1",
+      "compartment": "cytosol",
+      "refs": [
+        "lehninger-8e-21"
+      ]
+    },
+    {
+      "id": 10,
+      "name": "Farnesyl diphosphate synthase reaction",
+      "enzyme": "Farnesyl diphosphate synthase (FDPS)",
+      "atp_change": 0,
+      "nadh_change": 0,
+      "fadh2_change": 0,
+      "description": "The same chemistry adds a second IPP to GPP, giving the 15-carbon farnesyl diphosphate (FPP) and another pyrophosphate. FPP is a branch point: it also feeds ubiquinone, dolichol and the prenyl groups attached to proteins.",
+      "substrates": [
+        {
+          "name": "Geranyl diphosphate (GPP)",
+          "smiles": "CC(C)=CCCC(C)=CCOP(=O)(O)OP(=O)(O)O",
+          "carbons": 10,
+          "name_es": "Difosfato de geranilo (GPP)"
+        },
+        {
+          "name": "Isopentenyl diphosphate (IPP)",
+          "smiles": "C=C(C)CCOP(=O)(O)OP(=O)(O)O",
+          "carbons": 5,
+          "name_es": "Difosfato de isopentenilo (IPP)"
+        }
+      ],
+      "products": [
+        {
+          "name": "Farnesyl diphosphate (FPP)",
+          "smiles": "CC(C)=CCCC(C)=CCCC(C)=CCOP(=O)(O)OP(=O)(O)O",
+          "carbons": 15,
+          "name_es": "Difosfato de farnesilo (FPP)"
+        },
+        {
+          "name": "Pyrophosphate (PPi)",
+          "smiles": "OP(=O)(O)OP(=O)(O)O",
+          "carbons": 0,
+          "name_es": "Pirofosfato (PPi)"
+        }
+      ],
+      "name_es": "Reacción de la farnesil difosfato sintasa",
+      "enzyme_es": "Farnesil difosfato sintasa (FDPS)",
+      "description_es": "La misma química añade un segundo IPP al GPP, dando el difosfato de farnesilo (FPP) de 15 carbonos y otro pirofosfato. El FPP es un punto de ramificación: también alimenta la ubiquinona, el dolicol y los grupos prenilo que se unen a las proteínas.",
+      "ec": "2.5.1.10",
+      "compartment": "cytosol",
+      "clinical": "Nitrogen-containing bisphosphonates (alendronate, zoledronate) inhibit farnesyl diphosphate synthase in osteoclasts, which blocks protein prenylation and is how they reduce bone resorption.",
+      "clinical_es": "Los bisfosfonatos nitrogenados (alendronato, zoledronato) inhiben la farnesil difosfato sintasa en los osteoclastos, lo que bloquea la prenilación de proteínas y es como reducen la resorción ósea.",
+      "refs": [
+        "lehninger-8e-21",
+        "ommbid"
+      ]
+    },
+    {
+      "id": 11,
+      "name": "Squalene synthase reaction",
+      "enzyme": "Squalene synthase (FDFT1)",
+      "atp_change": 0,
+      "nadh_change": 0,
+      "fadh2_change": 0,
+      "nadph_change": -1,
+      "description": "Two FPP join tail to tail, the only step in the pathway that is not head to tail. The first half-reaction makes presqualene diphosphate (not drawn) and the second reduces it with NADPH, releasing both diphosphates as pyrophosphate. Squalene is a 30-carbon, completely hydrocarbon chain and very hydrophobic, so it is carried to the next enzyme by a sterol carrier protein.",
+      "substrates": [
+        {
+          "name": "Farnesyl diphosphate (FPP)",
+          "smiles": "CC(C)=CCCC(C)=CCCC(C)=CCOP(=O)(O)OP(=O)(O)O",
+          "multiplier": 2,
+          "carbons": 15,
+          "name_es": "Difosfato de farnesilo (FPP)"
+        }
+      ],
+      "products": [
+        {
+          "name": "Squalene",
+          "smiles": "CC(C)=CCCC(C)=CCCC(C)=CCCC=C(C)CCC=C(C)CCC=C(C)C",
+          "carbons": 30,
+          "name_es": "Escualeno"
+        },
+        {
+          "name": "Pyrophosphate (PPi)",
+          "smiles": "OP(=O)(O)OP(=O)(O)O",
+          "multiplier": 2,
+          "carbons": 0,
+          "name_es": "Pirofosfato (PPi)"
+        }
+      ],
+      "name_es": "Reacción de la escualeno sintasa",
+      "enzyme_es": "Escualeno sintasa (FDFT1)",
+      "description_es": "Dos FPP se unen cola con cola, el único paso de la vía que no es cabeza con cola. La primera semirreacción forma difosfato de presqualeno (no dibujado) y la segunda lo reduce con NADPH, liberando ambos difosfatos como pirofosfato. El escualeno es una cadena de 30 carbonos totalmente hidrocarbonada y muy hidrófoba, por lo que una proteína transportadora de esteroles lo lleva hasta la enzima siguiente.",
+      "ec": "2.5.1.21",
+      "compartment": "er_membrane",
+      "refs": [
+        "lehninger-8e-21"
+      ]
+    },
+    {
+      "id": 12,
+      "name": "Squalene monooxygenase reaction",
+      "enzyme": "Squalene monooxygenase (squalene epoxidase, SQLE)",
+      "atp_change": 0,
+      "nadh_change": 0,
+      "fadh2_change": 0,
+      "nadph_change": -1,
+      "description": "A flavin enzyme uses NADPH and O₂ to put one oxygen atom across the C2–C3 double bond, giving 2,3-oxidosqualene; the other oxygen atom leaves as water. This is the first oxygen-requiring step and the origin of the 3-hydroxyl group of cholesterol. SQLE is a second rate-limiting control point and is degraded when cholesterol is high.",
+      "substrates": [
+        {
+          "name": "Squalene",
+          "smiles": "CC(C)=CCCC(C)=CCCC(C)=CCCC=C(C)CCC=C(C)CCC=C(C)C",
+          "carbons": 30,
+          "name_es": "Escualeno"
+        },
+        {
+          "name": "O₂",
+          "smiles": "O=O",
+          "carbons": 0,
+          "name_es": "O₂"
+        }
+      ],
+      "products": [
+        {
+          "name": "2,3-Oxidosqualene",
+          "smiles": "CC1(C)OC1CCC(C)=CCCC(C)=CCCC=C(C)CCC=C(C)CCC=C(C)C",
+          "carbons": 30,
+          "name_es": "2,3-Oxidoescualeno"
+        }
+      ],
+      "name_es": "Reacción de la escualeno monooxigenasa",
+      "enzyme_es": "Escualeno monooxigenasa (escualeno epoxidasa, SQLE)",
+      "description_es": "Una enzima con flavina usa NADPH y O₂ para colocar un átomo de oxígeno sobre el doble enlace C2–C3, dando 2,3-oxidoescualeno; el otro átomo de oxígeno sale como agua. Es el primer paso que necesita oxígeno y el origen del 3-hidroxilo del colesterol. La SQLE es un segundo punto limitante de control y se degrada cuando el colesterol es alto.",
+      "ec": "1.14.14.17",
+      "compartment": "er_membrane",
+      "clinical": "Terbinafine, an antifungal, inhibits the fungal squalene epoxidase and so blocks ergosterol synthesis; the mammalian enzyme is far less sensitive.",
+      "clinical_es": "La terbinafina, un antifúngico, inhibe la escualeno epoxidasa fúngica y bloquea así la síntesis de ergosterol; la enzima de mamíferos es mucho menos sensible.",
+      "refs": [
+        "lehninger-8e-21",
+        "ommbid"
+      ]
+    },
+    {
+      "id": 13,
+      "name": "Lanosterol synthase reaction",
+      "enzyme": "Lanosterol synthase (oxidosqualene cyclase, LSS)",
+      "atp_change": 0,
+      "nadh_change": 0,
+      "fadh2_change": 0,
+      "description": "One enzyme and no cofactor: protonation of the epoxide starts a cascade in which the chain folds and closes four rings, followed by a series of hydride and methyl shifts that end with loss of a proton, giving lanosterol. Each ring closure forms a new C–C bond, so lanosterol is an isomer of oxidosqualene. Ring sizes and the stereochemistry (seven stereocentres of lanosterol are set here) are the work of the enzyme's active-site fold; this drawing is flat and does not show them.",
+      "substrates": [
+        {
+          "name": "2,3-Oxidosqualene",
+          "smiles": "CC1(C)OC1CCC(C)=CCCC(C)=CCCC=C(C)CCC=C(C)CCC=C(C)C",
+          "carbons": 30,
+          "name_es": "2,3-Oxidoescualeno"
+        }
+      ],
+      "products": [
+        {
+          "name": "Lanosterol",
+          "smiles": "CC(CCC=C(C)C)C1CCC2(C1(CCC3=C2CCC4C3(CCC(C4(C)C)O)C)C)C",
+          "carbons": 30,
+          "name_es": "Lanosterol"
+        }
+      ],
+      "name_es": "Reacción de la lanosterol sintasa",
+      "enzyme_es": "Lanosterol sintasa (oxidoescualeno ciclasa, LSS)",
+      "description_es": "Una enzima y ningún cofactor: la protonación del epóxido inicia una cascada en la que la cadena se pliega y cierra cuatro anillos, seguida de una serie de desplazamientos de hidruro y de metilo que terminan con la pérdida de un protón, dando lanosterol. Cada cierre de anillo forma un nuevo enlace C–C, así que el lanosterol es un isómero del oxidoescualeno. El tamaño de los anillos y la estereoquímica (aquí se fijan siete centros estereogénicos) son obra del plegamiento del sitio activo de la enzima; este dibujo es plano y no los muestra.",
+      "ec": "5.4.99.7",
+      "compartment": "er_membrane",
+      "refs": [
+        "lehninger-8e-21"
+      ]
+    },
+    {
+      "id": 14,
+      "name": "From lanosterol to cholesterol",
+      "enzyme": "",
+      "atp_change": 0,
+      "nadh_change": 0,
+      "fadh2_change": 0,
+      "specialContent": "note",
+      "description": "Lanosterol still has 30 carbons; cholesterol has 27. About twenty further reactions in the ER, which are not drawn here, remove the methyl groups at C14 and the two at C4 (lost as formate and CO₂), move a double bond and reduce the side-chain double bond. Depending on whether the side chain is reduced early or late, the route passes through desmosterol (Bloch) or through 7-dehydrocholesterol (Kandutsch–Russell). The last step in the Kandutsch–Russell route is 7-dehydrocholesterol reductase; its deficiency causes Smith–Lemli–Opitz syndrome.",
+      "substrates": [],
+      "products": [],
+      "name_es": "De lanosterol a colesterol",
+      "enzyme_es": "",
+      "description_es": "El lanosterol todavía tiene 30 carbonos; el colesterol tiene 27. Unas veinte reacciones más en el RE, que no se dibujan aquí, eliminan los metilos del C14 y los dos del C4 (perdidos como formiato y CO₂), desplazan un doble enlace y reducen el doble enlace de la cadena lateral. Según se reduzca la cadena lateral pronto o tarde, la ruta pasa por el desmosterol (Bloch) o por el 7-deshidrocolesterol (Kandutsch–Russell). El último paso de la ruta de Kandutsch–Russell es la 7-deshidrocolesterol reductasa; su déficit causa el síndrome de Smith–Lemli–Opitz."
+    }
+  ]
+}

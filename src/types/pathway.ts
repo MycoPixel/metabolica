@@ -46,6 +46,7 @@ export type Compartment =
   | "outer_membrane"
   | "intermembrane_space"
   | "er_lumen"
+  | "er_membrane"
   | "lipid_droplet"
   | "peroxisome";
 
