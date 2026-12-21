@@ -10,6 +10,8 @@ import { lPathwayName } from "../lib/localize";
 // instructor deciding how far to trust the app, so it states limits plainly instead of vouching for it.
 
 const N_TRACES = traces.facts.length;
+const N_PATHWAYS = PATHWAYS.length;
+const N_NUMBERED = PATHWAYS.filter((p) => p.carbonNumbering).length;
 
 const NOTES: Record<Lang, { title: string; text: string }[]> = {
   en: [
@@ -27,7 +29,7 @@ const NOTES: Record<Lang, { title: string; text: string }[]> = {
     },
     {
       title: "Carbon numbering",
-      text: `Worked out by hand for 13 of the 17 pathways. The build checks that each product carbon carries a label from a substrate and that the counts agree, and it also checks ${N_TRACES} specific facts about where carbons go (for example, that the methyl of pyruvate comes from glucose C1 and C6). Those facts were written by the same author as the labels, so a shared misunderstanding would not be caught: treat the numbering as a teaching aid and report anything that looks wrong.`,
+      text: `Worked out by hand for ${N_NUMBERED} of the ${N_PATHWAYS} pathways. The build checks that each product carbon carries a label from a substrate and that the counts agree, and it also checks ${N_TRACES} specific facts about where carbons go (for example, that the methyl of pyruvate comes from glucose C1 and C6). Those facts were written by the same author as the labels, so a shared misunderstanding would not be caught: treat the numbering as a teaching aid and report anything that looks wrong.`,
     },
     {
       title: "Clinical notes and quiz questions",
@@ -53,7 +55,7 @@ const NOTES: Record<Lang, { title: string; text: string }[]> = {
     },
     {
       title: "Numeración de carbonos",
-      text: `Deducida a mano en 13 de las 17 vías. La compilación comprueba que cada carbono de un producto lleva una etiqueta de un sustrato y que las cuentas coinciden, y además comprueba ${N_TRACES} hechos concretos sobre adónde va cada carbono (por ejemplo, que el metilo del piruvato procede de los C1 y C6 de la glucosa). Esos hechos los escribió el mismo autor que las etiquetas, así que un malentendido compartido no se detectaría: usa la numeración como ayuda didáctica e informa de cualquier cosa que parezca errónea.`,
+      text: `Deducida a mano en ${N_NUMBERED} de las ${N_PATHWAYS} vías. La compilación comprueba que cada carbono de un producto lleva una etiqueta de un sustrato y que las cuentas coinciden, y además comprueba ${N_TRACES} hechos concretos sobre adónde va cada carbono (por ejemplo, que el metilo del piruvato procede de los C1 y C6 de la glucosa). Esos hechos los escribió el mismo autor que las etiquetas, así que un malentendido compartido no se detectaría: usa la numeración como ayuda didáctica e informa de cualquier cosa que parezca errónea.`,
     },
     {
       title: "Notas clínicas y preguntas",

@@ -1,0 +1,92 @@
+{
+  "id": "polyol-pathway",
+  "name": "Polyol Pathway",
+  "subtitle": "Glucose → Sorbitol → Fructose",
+  "color": "#CA8A04",
+  "active": true,
+  "name_es": "Vía de los poliolos",
+  "subtitle_es": "Glucosa → Sorbitol → Fructosa",
+  "steps": [
+    {
+      "id": 1,
+      "name": "Glucose to fructose through sorbitol, at a glance",
+      "enzyme": "",
+      "atp_change": 0,
+      "nadh_change": 0,
+      "fadh2_change": 0,
+      "specialContent": "note",
+      "description": "The polyol (sorbitol) pathway is a two-step side road that converts glucose into fructose. **Aldose reductase** reduces the aldehyde of glucose to sorbitol, spending NADPH; **sorbitol dehydrogenase** then oxidises sorbitol to fructose, making NADH. At normal glucose it carries little flux, because aldose reductase has a much higher Km for glucose than hexokinase, so hexokinase takes the glucose first. When blood glucose is high the flux grows. The pathway is physiologically useful in the seminal vesicles, which make the fructose that sperm use as fuel, and it is best known as a suspected contributor to diabetic complications.",
+      "substrates": [],
+      "products": [],
+      "name_es": "De glucosa a fructosa a través del sorbitol, de un vistazo",
+      "enzyme_es": "",
+      "description_es": "La vía de los poliolos (del sorbitol) es un camino lateral de dos pasos que convierte glucosa en fructosa. La **aldosa reductasa** reduce el aldehído de la glucosa a sorbitol, gastando NADPH; la **sorbitol deshidrogenasa** oxida luego el sorbitol a fructosa, formando NADH. Con glucosa normal lleva poco flujo, porque la aldosa reductasa tiene una Km por la glucosa mucho mayor que la hexoquinasa, así que esta se queda primero con la glucosa. Cuando la glucemia es alta el flujo aumenta. La vía es fisiológicamente útil en las vesículas seminales, que fabrican la fructosa que los espermatozoides usan como combustible, y es más conocida como un posible contribuyente a las complicaciones de la diabetes."
+    },
+    {
+      "id": 2,
+      "name": "Aldose reductase reaction",
+      "enzyme": "Aldose reductase",
+      "atp_change": 0,
+      "nadh_change": 0,
+      "fadh2_change": 0,
+      "nadph_change": -1,
+      "description": "Aldose reductase reduces the free aldehyde of glucose (the small open-chain fraction in equilibrium with the ring) to an alcohol, with NADPH as the reductant. It is a broad-specificity enzyme that also reduces other aldehydes, and it is not controlled by insulin.",
+      "substrates": [
+        {
+          "name": "Glucose (open-chain aldehyde)",
+          "smiles": "OCC(O)C(O)C(O)C(O)C=O",
+          "carbons": 6,
+          "name_es": "Glucosa (aldehído de cadena abierta)"
+        }
+      ],
+      "products": [
+        {
+          "name": "Sorbitol",
+          "smiles": "OCC(O)C(O)C(O)C(O)CO",
+          "carbons": 6,
+          "name_es": "Sorbitol"
+        }
+      ],
+      "name_es": "Reacción de la aldosa reductasa",
+      "enzyme_es": "Aldosa reductasa",
+      "description_es": "La aldosa reductasa reduce el aldehído libre de la glucosa (la pequeña fracción de cadena abierta en equilibrio con el anillo) a un alcohol, con NADPH como reductor. Es una enzima de especificidad amplia que reduce también otros aldehídos y no está controlada por la insulina.",
+      "ec": "1.1.1.21",
+      "compartment": "cytosol",
+      "clinical": "In tissues that take up glucose without insulin (lens, peripheral nerve, retina, kidney) high glucose drives this step. Sorbitol does not cross membranes easily, so it accumulates; proposed consequences are osmotic swelling (diabetic cataract) and NADPH depletion that weakens glutathione regeneration. Aldose reductase inhibitors have been developed against these complications, with limited clinical success.",
+      "clinical_es": "En los tejidos que captan glucosa sin insulina (cristalino, nervio periférico, retina, riñón) la glucosa alta impulsa este paso. El sorbitol cruza mal las membranas y se acumula; las consecuencias propuestas son hinchazón osmótica (catarata diabética) y agotamiento de NADPH, que debilita la regeneración del glutatión. Se han desarrollado inhibidores de la aldosa reductasa contra estas complicaciones, con éxito clínico limitado."
+    },
+    {
+      "id": 3,
+      "name": "Sorbitol dehydrogenase reaction",
+      "enzyme": "Sorbitol dehydrogenase",
+      "atp_change": 0,
+      "nadh_change": 1,
+      "fadh2_change": 0,
+      "description": "Sorbitol dehydrogenase oxidises carbon 2 of sorbitol to a ketone, giving fructose and reducing NAD⁺ to NADH. Tissues that have little of this enzyme (lens, nerve) cannot clear sorbitol, while liver and seminal vesicles can. The extra NADH raises the NADH/NAD⁺ ratio, which is another proposed route to cell damage when flux is high.",
+      "substrates": [
+        {
+          "name": "Sorbitol",
+          "smiles": "OCC(O)C(O)C(O)C(O)CO",
+          "carbons": 6,
+          "name_es": "Sorbitol"
+        }
+      ],
+      "products": [
+        {
+          "name": "Fructose",
+          "smiles": "OCC1(O)OC(CO)C(O)C1O",
+          "carbons": 6,
+          "name_es": "Fructosa"
+        }
+      ],
+      "name_es": "Reacción de la sorbitol deshidrogenasa",
+      "enzyme_es": "Sorbitol deshidrogenasa",
+      "description_es": "La sorbitol deshidrogenasa oxida el carbono 2 del sorbitol a cetona, dando fructosa y reduciendo NAD⁺ a NADH. Los tejidos con poca de esta enzima (cristalino, nervio) no pueden eliminar el sorbitol, mientras que el hígado y las vesículas seminales sí. El NADH extra eleva la relación NADH/NAD⁺, otra vía propuesta de daño celular cuando el flujo es alto.",
+      "ec": "1.1.1.14",
+      "compartment": "cytosol"
+    }
+  ],
+  "refs": [
+    "brownlee-2001"
+  ]
+}

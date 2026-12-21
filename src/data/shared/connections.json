@@ -17,7 +17,9 @@
     { "id": "ketogenesis", "x": 520, "y": 570 },
     { "id": "ketolysis", "x": 900, "y": 570 },
     { "id": "amino-acid-catabolism", "x": 720, "y": 450 },
-    { "id": "urea", "x": 900, "y": 450 }
+    { "id": "urea", "x": 900, "y": 450 },
+    { "id": "glyoxylate-cycle", "x": 520, "y": 440 },
+    { "id": "polyol-pathway", "x": 430, "y": 272 }
   ],
   "edges": [
     { "from": "glycogenolysis", "to": "glycolysis", "via": "Glucose 6-phosphate", "via_es": "Glucosa 6-fosfato" },
@@ -43,6 +45,10 @@
     { "from": "amino-acid-catabolism", "to": "tca", "via": "Carbon skeletons (α-ketoglutarate, succinyl-CoA, fumarate, oxaloacetate, acetyl-CoA)", "via_es": "Esqueletos carbonados (α-cetoglutarato, succinil-CoA, fumarato, oxalacetato, acetil-CoA)" },
     { "from": "amino-acid-catabolism", "to": "gluconeogenesis", "via": "Glucogenic amino acids (for example alanine via pyruvate)", "via_es": "Aminoácidos glucogénicos (por ejemplo alanina vía piruvato)" },
     { "from": "amino-acid-catabolism", "to": "urea", "via": "NH₄⁺ and aspartate", "via_es": "NH₄⁺ y aspartato" },
+    { "from": "beta-oxidation", "to": "glyoxylate-cycle", "via": "Acetyl-CoA (in plants and bacteria only)", "via_es": "Acetil-CoA (solo en plantas y bacterias)" },
+    { "from": "glyoxylate-cycle", "to": "tca", "via": "Succinate (and the shared reactions: citrate synthase, aconitase, malate dehydrogenase)", "via_es": "Succinato (y las reacciones compartidas: citrato sintasa, aconitasa, malato deshidrogenasa)" },
+    { "from": "glyoxylate-cycle", "to": "gluconeogenesis", "via": "Oxaloacetate (via malate), the route from fat to sugar in seedlings", "via_es": "Oxalacetato (vía malato), la ruta de grasa a azúcar en las plántulas" },
+    { "from": "glycolysis", "to": "polyol-pathway", "both": true, "via": "Glucose goes out as sorbitol; fructose comes back (as fructose 6-phosphate or fructose 1-phosphate)", "via_es": "La glucosa sale como sorbitol; la fructosa vuelve (como fructosa 6-fosfato o fructosa 1-fosfato)" },
     { "from": "urea", "to": "tca", "both": true, "via": "Fumarate and aspartate (the Krebs bicycle)", "via_es": "Fumarato y aspartato (la bicicleta de Krebs)" }
   ]
 }

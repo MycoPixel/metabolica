@@ -51,7 +51,14 @@
         }
       ],
       "transport": true,
-      "compartment": "inner_membrane"
+      "compartment": "inner_membrane",
+      "cofactors": [
+        {
+          "name": "Biotin",
+          "name_es": "Biotina",
+          "vitamin": "B₇"
+        }
+      ]
     },
     {
       "id": 3,
@@ -91,7 +98,14 @@
       "ec": "2.3.3.8",
       "compartment": "cytosol",
       "clinical": "ACLY is a target in cancer and lipid-lowering therapy: bempedoic acid is a prodrug activated in liver that inhibits it, lowering LDL cholesterol.",
-      "clinical_es": "La ACLY es una diana en cáncer y en terapia hipolipemiante: el ácido bempedoico es un profármaco activado en el hígado que la inhibe y reduce el colesterol LDL."
+      "clinical_es": "La ACLY es una diana en cáncer y en terapia hipolipemiante: el ácido bempedoico es un profármaco activado en el hígado que la inhibe y reduce el colesterol LDL.",
+      "cofactors": [
+        {
+          "name": "4′-Phosphopantetheine (ACP arm)",
+          "name_es": "4′-Fosfopanteteína (brazo de ACP)",
+          "vitamin": "B₅"
+        }
+      ]
     },
     {
       "id": 4,
@@ -146,9 +160,9 @@
       "compartment": "cytosol",
       "cofactors": [
         {
-          "name": "Biotin",
-          "name_es": "Biotina",
-          "vitamin": "B₇"
+          "name": "4′-Phosphopantetheine (ACP arm)",
+          "name_es": "4′-Fosfopanteteína (brazo de ACP)",
+          "vitamin": "B₅"
         }
       ]
     },

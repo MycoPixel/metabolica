@@ -16,6 +16,8 @@ import ketogenesis from "./ketogenesis.json";
 import ketolysis from "./ketolysis.json";
 import pdh from "./pyruvate-dehydrogenase.json";
 import nadhShuttles from "./nadh-shuttles.json";
+import glyoxylateCycle from "./glyoxylate-cycle.json";
+import polyolPathway from "./polyol-pathway.json";
 
 /**
  * PATHWAY REGISTRY
@@ -49,6 +51,8 @@ export const PATHWAYS: Pathway[] = [
   aminoAcidCatabolism as Pathway,
   ketogenesis as Pathway,
   ketolysis as Pathway,
+  glyoxylateCycle as Pathway,
+  polyolPathway as Pathway,
 ];
 
 export function getPathway(id: string): Pathway | undefined {

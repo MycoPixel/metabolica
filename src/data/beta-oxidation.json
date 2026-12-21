@@ -198,7 +198,14 @@
       "ec": "2.3.1.21",
       "compartment": "outer_membrane",
       "clinical": "CPT1A deficiency (liver isoform): fasting hypoketotic hypoglycaemia and liver dysfunction. Etomoxir blocks CPT1 and is used experimentally to inhibit fatty-acid oxidation.",
-      "clinical_es": "Déficit de CPT1A (isoforma hepática): hipoglucemia hipocetósica en ayuno y disfunción hepática. El etomoxir bloquea la CPT1 y se usa experimentalmente para inhibir la oxidación de ácidos grasos."
+      "clinical_es": "Déficit de CPT1A (isoforma hepática): hipoglucemia hipocetósica en ayuno y disfunción hepática. El etomoxir bloquea la CPT1 y se usa experimentalmente para inhibir la oxidación de ácidos grasos.",
+      "cofactors": [
+        {
+          "name": "FAD",
+          "name_es": "FAD",
+          "vitamin": "B₂"
+        }
+      ]
     },
     {
       "id": 4,

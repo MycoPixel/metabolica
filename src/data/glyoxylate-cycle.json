@@ -1,0 +1,233 @@
+{
+  "id": "glyoxylate-cycle",
+  "name": "Glyoxylate Cycle",
+  "subtitle": "2 Acetyl-CoA → Succinate",
+  "color": "#047857",
+  "active": true,
+  "name_es": "Ciclo del glioxilato",
+  "subtitle_es": "2 Acetil-CoA → Succinato",
+  "refs": [
+    "lehninger-8e-16"
+  ],
+  "steps": [
+    {
+      "id": 1,
+      "name": "Two acetyl-CoA to one succinate, at a glance",
+      "enzyme": "",
+      "atp_change": 0,
+      "nadh_change": 0,
+      "fadh2_change": 0,
+      "specialContent": "note",
+      "description": "Plants (germinating oil-rich seeds), many bacteria, fungi and protists can turn acetyl-CoA into **net** four-carbon units, which animals cannot. The glyoxylate cycle does it by sharing three reactions with the TCA cycle (citrate synthase, aconitase, malate dehydrogenase) and replacing the two decarboxylations with two new enzymes, **isocitrate lyase** and **malate synthase**, so no carbon leaves as CO₂. Net: 2 acetyl-CoA + NAD⁺ → succinate + 2 CoA + NADH. In seedlings it runs in glyoxysomes, a specialised kind of peroxisome; succinate then goes to the mitochondrion, becomes oxaloacetate and feeds gluconeogenesis, which is how a fat-rich seed makes the sugar it needs to grow. Animals lack both lyase and synthase.",
+      "substrates": [],
+      "products": [],
+      "name_es": "De dos acetil-CoA a un succinato, de un vistazo",
+      "enzyme_es": "",
+      "description_es": "Las plantas (semillas oleaginosas en germinación), muchas bacterias, hongos y protistas pueden convertir acetil-CoA en unidades de cuatro carbonos **netas**, algo que los animales no pueden. El ciclo del glioxilato lo logra compartiendo tres reacciones con el ciclo de Krebs (citrato sintasa, aconitasa, malato deshidrogenasa) y sustituyendo las dos descarboxilaciones por dos enzimas nuevas, la **isocitrato liasa** y la **malato sintasa**, de modo que ningún carbono sale como CO₂. Neto: 2 acetil-CoA + NAD⁺ → succinato + 2 CoA + NADH. En las plántulas ocurre en los glioxisomas, un tipo especializado de peroxisoma; el succinato pasa luego a la mitocondria, se convierte en oxalacetato y alimenta la gluconeogénesis, así es como una semilla rica en grasa fabrica el azúcar que necesita para crecer. Los animales carecen de liasa y de sintasa."
+    },
+    {
+      "id": 2,
+      "name": "Citrate synthase reaction",
+      "enzyme": "Citrate synthase (glyoxysomal isoform)",
+      "atp_change": 0,
+      "nadh_change": 0,
+      "fadh2_change": 0,
+      "description": "Same chemistry as the TCA cycle: the methyl carbon of acetyl-CoA attacks the ketone of oxaloacetate and the thioester is hydrolysed, giving citrate and free CoA. This is the first of the two acetyl-CoA entries of the cycle; the glyoxysome has its own isoform of the enzyme.",
+      "substrates": [
+        {
+          "name": "Oxaloacetate",
+          "smiles": "OC(=O)CC(=O)C(=O)O",
+          "carbons": 4,
+          "name_es": "Oxalacetato"
+        },
+        {
+          "name": "Acetyl-CoA",
+          "smiles": "CC(=O)S*",
+          "groupLabel": "CoA",
+          "carbons": 2,
+          "approximateCarbons": true,
+          "name_es": "Acetil-CoA"
+        }
+      ],
+      "products": [
+        {
+          "name": "Citrate",
+          "smiles": "OC(=O)CC(O)(C(=O)O)CC(=O)O",
+          "carbons": 6,
+          "name_es": "Citrato"
+        }
+      ],
+      "name_es": "Reacción de la citrato sintasa",
+      "enzyme_es": "Citrato sintasa (isoforma del glioxisoma)",
+      "description_es": "Misma química que en el ciclo de Krebs: el carbono metilo del acetil-CoA ataca la cetona del oxalacetato y se hidroliza el tioéster, dando citrato y CoA libre. Es la primera de las dos entradas de acetil-CoA del ciclo; el glioxisoma tiene su propia isoforma de la enzima.",
+      "ec": "2.3.3.1",
+      "compartment": "peroxisome",
+      "refs": [
+        "lehninger-8e-16"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "Aconitase reaction",
+      "enzyme": "Aconitase",
+      "atp_change": 0,
+      "nadh_change": 0,
+      "fadh2_change": 0,
+      "description": "Citrate is isomerised to isocitrate through cis-aconitate. In plant seedlings this step is generally placed in the cytosol: citrate leaves the glyoxysome and isocitrate comes back. In bacteria the whole cycle is in the cytosol.",
+      "substrates": [
+        {
+          "name": "Citrate",
+          "smiles": "OC(=O)CC(O)(C(=O)O)CC(=O)O",
+          "carbons": 6,
+          "name_es": "Citrato"
+        }
+      ],
+      "products": [
+        {
+          "name": "Isocitrate",
+          "smiles": "OC(=O)C(O)C(C(=O)O)CC(=O)O",
+          "carbons": 6,
+          "name_es": "Isocitrato"
+        }
+      ],
+      "name_es": "Reacción de la aconitasa",
+      "enzyme_es": "Aconitasa",
+      "description_es": "El citrato se isomeriza a isocitrato a través del cis-aconitato. En las plántulas este paso se sitúa en general en el citosol: el citrato sale del glioxisoma y el isocitrato vuelve. En las bacterias todo el ciclo ocurre en el citosol.",
+      "ec": "4.2.1.3",
+      "compartment": "cytosol",
+      "refs": [
+        "lehninger-8e-16"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "Isocitrate lyase reaction",
+      "enzyme": "Isocitrate lyase",
+      "atp_change": 0,
+      "nadh_change": 0,
+      "fadh2_change": 0,
+      "description": "The first of the two enzymes that define the cycle. Instead of oxidising isocitrate to α-ketoglutarate (and losing CO₂), isocitrate lyase cleaves it by a retro-aldol reaction into **succinate** (four carbons, leaves the cycle) and **glyoxylate** (two carbons, goes on). Nothing is oxidised and no NADH is made.",
+      "substrates": [
+        {
+          "name": "Isocitrate",
+          "smiles": "OC(=O)C(O)C(C(=O)O)CC(=O)O",
+          "carbons": 6,
+          "name_es": "Isocitrato"
+        }
+      ],
+      "products": [
+        {
+          "name": "Succinate",
+          "smiles": "OC(=O)CCC(=O)O",
+          "carbons": 4,
+          "name_es": "Succinato"
+        },
+        {
+          "name": "Glyoxylate",
+          "smiles": "O=CC(=O)O",
+          "carbons": 2,
+          "name_es": "Glioxilato"
+        }
+      ],
+      "name_es": "Reacción de la isocitrato liasa",
+      "enzyme_es": "Isocitrato liasa",
+      "description_es": "La primera de las dos enzimas que definen el ciclo. En lugar de oxidar el isocitrato a α-cetoglutarato (y perder CO₂), la isocitrato liasa lo rompe mediante una reacción retro-aldólica en **succinato** (cuatro carbonos, sale del ciclo) y **glioxilato** (dos carbonos, sigue). No se oxida nada ni se forma NADH.",
+      "ec": "4.1.3.1",
+      "compartment": "peroxisome",
+      "clinical": "Isocitrate lyase is needed by Mycobacterium tuberculosis to live on fatty acids during persistent infection, which makes it a drug target; the human genome has no equivalent enzyme.",
+      "clinical_es": "La isocitrato liasa es necesaria para que Mycobacterium tuberculosis viva de ácidos grasos durante la infección persistente, lo que la convierte en una diana farmacológica; el genoma humano no tiene una enzima equivalente.",
+      "refs": [
+        "lehninger-8e-16"
+      ]
+    },
+    {
+      "id": 5,
+      "name": "Malate synthase reaction",
+      "enzyme": "Malate synthase",
+      "atp_change": 0,
+      "nadh_change": 0,
+      "fadh2_change": 0,
+      "description": "The second defining enzyme: glyoxylate condenses with a **second** acetyl-CoA and the thioester is hydrolysed, giving malate and free CoA. This is why the cycle takes two acetyl-CoA per turn.",
+      "substrates": [
+        {
+          "name": "Glyoxylate",
+          "smiles": "O=CC(=O)O",
+          "carbons": 2,
+          "name_es": "Glioxilato"
+        },
+        {
+          "name": "Acetyl-CoA",
+          "smiles": "CC(=O)S*",
+          "groupLabel": "CoA",
+          "carbons": 2,
+          "approximateCarbons": true,
+          "name_es": "Acetil-CoA"
+        }
+      ],
+      "products": [
+        {
+          "name": "Malate",
+          "smiles": "OC(=O)C(O)CC(=O)O",
+          "carbons": 4,
+          "name_es": "Malato"
+        }
+      ],
+      "name_es": "Reacción de la malato sintasa",
+      "enzyme_es": "Malato sintasa",
+      "description_es": "La segunda enzima que define el ciclo: el glioxilato se condensa con un **segundo** acetil-CoA y se hidroliza el tioéster, dando malato y CoA libre. Por eso el ciclo consume dos acetil-CoA por vuelta.",
+      "ec": "2.3.3.9",
+      "compartment": "peroxisome",
+      "refs": [
+        "lehninger-8e-16"
+      ]
+    },
+    {
+      "id": 6,
+      "name": "Malate dehydrogenase reaction",
+      "enzyme": "Malate dehydrogenase",
+      "atp_change": 0,
+      "nadh_change": 1,
+      "fadh2_change": 0,
+      "description": "Malate is oxidised to oxaloacetate, which closes the cycle and reduces NAD⁺ to NADH. The glyoxysomal isoform is a different gene product from the mitochondrial one.",
+      "substrates": [
+        {
+          "name": "Malate",
+          "smiles": "OC(=O)C(O)CC(=O)O",
+          "carbons": 4,
+          "name_es": "Malato"
+        }
+      ],
+      "products": [
+        {
+          "name": "Oxaloacetate",
+          "smiles": "OC(=O)CC(=O)C(=O)O",
+          "carbons": 4,
+          "name_es": "Oxalacetato"
+        }
+      ],
+      "name_es": "Reacción de la malato deshidrogenasa",
+      "enzyme_es": "Malato deshidrogenasa",
+      "description_es": "El malato se oxida a oxalacetato, lo que cierra el ciclo y reduce NAD⁺ a NADH. La isoforma del glioxisoma es un producto génico distinto del mitocondrial.",
+      "ec": "1.1.1.37",
+      "compartment": "peroxisome",
+      "refs": [
+        "lehninger-8e-16"
+      ]
+    },
+    {
+      "id": 7,
+      "name": "Why animals cannot turn fat into sugar",
+      "enzyme": "",
+      "atp_change": 0,
+      "nadh_change": 0,
+      "fadh2_change": 0,
+      "specialContent": "note",
+      "description": "In an animal, the two carbons of acetyl-CoA enter the TCA cycle and leave as two CO₂ at isocitrate dehydrogenase and α-ketoglutarate dehydrogenase, so no oxaloacetate is gained. Without isocitrate lyase and malate synthase an animal cannot do the glyoxylate shortcut, and even-chain fatty acids give no net glucose. Glycerol, propionyl-CoA (from odd-chain fatty acids) and amino acids can still feed gluconeogenesis. In *E. coli* growing on acetate, a bifunctional kinase/phosphatase phosphorylates isocitrate dehydrogenase to inactivate it, so isocitrate is diverted into the glyoxylate cycle.",
+      "substrates": [],
+      "products": [],
+      "name_es": "Por qué los animales no pueden convertir grasa en azúcar",
+      "enzyme_es": "",
+      "description_es": "En un animal, los dos carbonos del acetil-CoA entran al ciclo de Krebs y salen como dos CO₂ en la isocitrato deshidrogenasa y la α-cetoglutarato deshidrogenasa, así que no se gana oxalacetato. Sin isocitrato liasa ni malato sintasa, un animal no puede tomar el atajo del glioxilato y los ácidos grasos de cadena par no dan glucosa neta. El glicerol, el propionil-CoA (de los ácidos grasos de cadena impar) y los aminoácidos sí pueden alimentar la gluconeogénesis. En *E. coli* que crece en acetato, una quinasa/fosfatasa bifuncional fosforila la isocitrato deshidrogenasa para inactivarla, de modo que el isocitrato se desvía hacia el ciclo del glioxilato."
+    }
+  ]
+}
