@@ -34,7 +34,8 @@ Adding another pathway is a data-only change — see [Adding a new pathway](#add
 ## Stack
 
 - React 18 + Vite + TypeScript
-- Tailwind CSS (custom "parchment" / "chalkboard" light-dark palettes)
+- Tailwind CSS with two palettes: slate/indigo (light) and navy/cyan (dark). The token names in `tailwind.config.js` are still `parchment` (light) and `chalkboard` (dark)
+- Inter for the interface (bundled through `@fontsource-variable/inter`, so it works offline) and IBM Plex Mono for labels (Google Fonts)
 - Zustand for app state (active pathway, step index, quiz mode, language)
 - Framer Motion for step transitions
 - **smiles-drawer** for rendering 2D molecular structures from SMILES strings
@@ -72,68 +73,41 @@ npm run dev
 Then open the printed local URL (typically `http://localhost:5173`).
 
 ```bash
-npm run build          # type-check + production build to /dist
-npm run preview        # preview the production build locally
-npm run validate:data  # structural checks on src/data (see "Data checks")
-npm run validate:balance # atom-balance check of every reaction (Python + RDKit, see "Atom balance")
-npm run test:balance    # tests for that checker
-npm run check          # validate:data + balance + tests + lint + build — what CI runs
+npm run build            # type-check + production build to /dist
+npm run preview          # preview the production build locally
+npm run lint             # ESLint
+npm run test             # unit tests (Vitest)
+npm run test:e2e         # Playwright smoke tests (build first, see "Tests")
+npm run validate:data    # structural checks on src/data (see "Data checks")
+npm run validate:balance # atom balance of every reaction (Python + RDKit, see "Atom balance")
+npm run validate:traces  # carbon-tracing facts (see "Carbon numbering")
+npm run test:balance     # tests for the balance checker
+npm run test:traces      # tests for the trace checker
+npm run check            # all of the above except test:e2e, preview and dev
 ```
+
+The Python checks need `pip install -r scripts/requirements.txt`. CI runs the steps in `check` and then `test:e2e`.
 
 ## Project structure
 
 ```
 src/
-  data/
-    glycolysis.json, tca.json, etc.json, urea.json, cori.json,
-    gluconeogenesis.json, lipolysis.json, beta-oxidation.json,
-    fatty-acid-synthesis.json, pentose-phosphate.json,
-    glycogenesis.json, glycogenolysis.json,
-    amino-acid-catabolism.json, ketogenesis.json,
-    ketolysis.json, glyoxylate-cycle.json, polyol-pathway.json,
-    cholesterol-synthesis.json, pyrimidine-synthesis.json,
-    purine-catabolism.json  # one file per pathway — the source of truth for the UI
-    pathways.ts          # registry: imports every pathway JSON module
-    regulation.ts         # cross-pathway hormone-regulation facts (not a pathway)
+  data/         # one JSON file per pathway (the source of truth), plus:
+    pathways.ts     # registry of pathway JSON modules
+    categories.ts   # home-screen groups
+    regulation.ts, allosteric.ts, quizExtra.ts, references.ts
+    shared/         # map connections, cofactor structures, carbon traces
+  components/   # screens and shared UI; one <Pathway>Overview.tsx per overview
+    lists/          # study-list editor, share and import
+  hooks/        # theme, hash routing, shortcuts, swipe, PWA updates
+  lib/          # i18n, search, quiz, review, progress, lists, routes (tests in __tests__/)
+  store/        # zustand stores: app state, progress, study lists
   types/
-    pathway.ts           # shared Pathway / PathwayStep / Molecule types
-    regulation.ts        # RegulationFact type
-  store/
-    useAppStore.ts       # zustand store: screen, step index, quiz state, language
-  hooks/
-    useTheme.ts           # system-preference detection + localStorage persistence
-    usePwaUpdate.ts        # wraps vite-plugin-pwa's registerSW for offline/update toasts
-  lib/
-    i18n.ts               # UI copy strings (English/Spanish)
-    localize.ts           # helpers that pick the right language field on data objects
-    regulationColors.ts    # shared hormone/state color map (RegulationScreen + RegulationChips)
-    search.ts               # cross-pathway, bilingual search index + matching
-    theme.ts
-  components/
-    TopBar.tsx
-    Home.tsx
-    PathwayCard.tsx
-    SearchBar.tsx          # controlled search input, home screen
-    SearchResults.tsx      # search results list, home screen
-    RegulationEntryBanner.tsx  # home-screen entry point into the regulation screen
-    RegulationScreen.tsx       # cross-pathway hormone view (state/hormone toggle)
-    RegulationChips.tsx        # small in-context "Regulation:" tag on individual steps
-    PathwayExplorer.tsx   # generic, data-driven explorer screen
-    MoleculeCard.tsx      # name + rendered structure + multiplier badge
-    MoleculeStructure.tsx # canvas 2D structure renderer (smiles-drawer)
-    EnergyPanel.tsx
-    Stat.tsx
-    Delta.tsx
-    RichText.tsx
-    PwaToast.tsx           # offline-ready / update-available prompt
-    <Pathway>Overview.tsx # one whole-pathway at-a-glance component per pathway
-    ElectronTransportDiagram.tsx
-  App.tsx
-  main.tsx
-  index.css
-scripts/
-  validate-data.mjs        # structural checks for src/data, run by CI
-.github/workflows/ci.yml   # npm ci → validate:data → lint → build
+scripts/        # data, atom-balance and carbon-trace checkers
+e2e/            # Playwright smoke tests
+docs/           # carbon-trace table for review
+public/         # app icons
+.github/workflows/ci.yml
 ```
 
 `dev-dist/` (the service worker `vite-plugin-pwa` generates in dev mode) and `vite.config.js` / `vite.config.d.ts` are generated files and are git-ignored; don't commit them. (If a stray `vite.config.js` sits next to `vite.config.ts`, Vite loads the `.js` and silently ignores the `.ts` — including the PWA plugin.)
@@ -194,9 +168,11 @@ The whole point of the data-driven architecture: adding a new pathway takes a fe
 
 3. (Optional, but used by every pathway so far) Add a `"<pathwayId>Overview"` value to the `specialContent` union in `src/types/pathway.ts`, build a `<PathwayName>Overview.tsx` component (copy `GlycolysisOverview.tsx` or `PentosePhosphateOverview.tsx` as a starting point), lazy-import it in `PathwayExplorer.tsx`, and add a matching branch to the `specialContent` switch there. Reference it from the first step of your pathway's JSON with `"specialContent": "<pathwayId>Overview"`.
 
-4. Run `npm run validate:data` (see below) before committing.
+4. Add the pathway id to a group in `src/data/categories.ts`. The home screen lists pathways by group, so one that is left out gets no card.
 
-`Home.tsx` and `PathwayExplorer.tsx` pick up new pathways automatically — the home screen renders a card for it, and clicking through opens the same step-by-step / quiz-mode / energy-tracker experience already built for every other pathway.
+5. Run `npm run check` before committing.
+
+Once it is in a group, the home screen renders a card for it, and clicking through opens the same step-by-step / quiz-mode / energy-tracker experience already built for every other pathway.
 
 ## Data checks
 
@@ -286,7 +262,7 @@ The app is a full PWA via `vite-plugin-pwa`:
 - **Offline after first visit** — Workbox precaches the built app shell (JS/CSS/HTML/icons), so the app opens and works with no network once it's been loaded once. Google Fonts are cached separately at runtime (stylesheet: stale-while-revalidate; font files: cache-first).
 - **Auto-updating** — `registerType: "autoUpdate"` installs new versions in the background with no interruption. `PwaToast.tsx` shows a small, dismissible prompt for the two moments worth surfacing: "ready to use offline" (first install) and "new version available — reload to get it" (since the open tab keeps running the old JS until it reloads, even after the new service worker has taken over).
 
-Icons live in `public/` (`icon-192.png`, `icon-512.png`, `maskable-icon-512.png`, `apple-touch-icon.png`, `favicon.ico`) — simple placeholder art in the app's brand teal. Swap these for real branding whenever you like; nothing else needs to change, since `vite.config.ts` just references these filenames.
+Icons live in `public/`: `icon.svg` (the source, also used in the top bar: three metro-style lines meeting at a central station) and the PNG/ICO sizes exported from it (`favicon*`, `icon-192.png`, `icon-512.png`, `maskable-icon-512.png`, `apple-touch-icon.png`). If you change the SVG, export those again.
 
 PWA features only activate in a production build — `npm run dev` doesn't register a service worker by default. To test installability and offline behavior locally:
 
