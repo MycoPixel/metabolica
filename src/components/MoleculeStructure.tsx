@@ -15,22 +15,22 @@ interface Props {
   forceSvg?: boolean;
 }
 
-// Atom colors tuned to match the parchment / chalkboard palettes so
+// Atom colors tuned to match the light / dark palettes so
 // structures feel native to the UI rather than pasted in from elsewhere.
 const THEMES = {
   light: {
-    C: "#1B1A17",
+    C: "#111827",
     O: "#B4552E",
     N: "#5B4B8A",
-    P: "#0D6E63",
+    P: "#4F46E5",
     S: "#B45309",
     BACKGROUND: "transparent",
   },
   dark: {
-    C: "#EDEAE1",
+    C: "#F1F5FF",
     O: "#E08A5B",
     N: "#B7A6F0",
-    P: "#3FCFB6",
+    P: "#22D3EE",
     S: "#F0B84B",
     BACKGROUND: "transparent",
   },
@@ -41,7 +41,7 @@ const THEMES = {
 const LONE_ATOM_PATTERN = /^[A-Za-z]{1,2}$/;
 
 const LABEL_COLOR = { light: "#1D4ED8", dark: "#8CB4FF" };
-const LABEL_HALO = { light: "#FBF8F1", dark: "#1B1A17" };
+const LABEL_HALO = { light: "#FFFFFF", dark: "#151C33" };
 
 interface LayoutVertex {
   id: number;

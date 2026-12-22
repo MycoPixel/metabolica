@@ -5,31 +5,32 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        display: ["'Iowan Old Style'", "Georgia", "serif"],
+        sans: ["'Inter Variable'", "system-ui", "sans-serif"],
+        display: ["'Inter Variable'", "system-ui", "sans-serif"],
         mono: ["'IBM Plex Mono'", "ui-monospace", "SFMono-Regular", "monospace"],
       },
       colors: {
         parchment: {
-          bg: "#F6F3EC",
+          bg: "#F4F6FB",
           surface: "#FFFFFF",
-          alt: "#EFEAE0",
-          border: "#E1DACB",
-          ink: "#1B1A17",
-          soft: "#5B5750",
+          alt: "#E9ECF5",
+          border: "#D9DEEA",
+          ink: "#111827",
+          soft: "#4B5563",
         },
         chalkboard: {
-          bg: "#0E1210",
-          surface: "#161C19",
-          alt: "#1E2622",
-          border: "#2B342F",
-          ink: "#EDEAE1",
-          soft: "#9AA39C",
+          bg: "#0B1020",
+          surface: "#151C33",
+          alt: "#1E2745",
+          border: "#2B3658",
+          ink: "#F1F5FF",
+          soft: "#A5B0CC",
         },
         atp: { DEFAULT: "#B4552E", dark: "#E08A5B" },
         nadh: { DEFAULT: "#5B4B8A", dark: "#B7A6F0" },
         nadph: { DEFAULT: "#9C3D6E", dark: "#E296BC" },
         fadh2: { DEFAULT: "#B45309", dark: "#F0B84B" },
-        substrate: { DEFAULT: "#0D6E63", dark: "#3FCFB6" },
+        substrate: { DEFAULT: "#4F46E5", dark: "#22D3EE" },
       },
       keyframes: {
         fadein: {

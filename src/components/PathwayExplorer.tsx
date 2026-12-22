@@ -48,8 +48,8 @@ function SpecialContentFallback() {
 }
 
 const COLOR = {
-  substrateLight: "#0D6E63",
-  substrateDark: "#3FCFB6",
+  substrateLight: "#4F46E5",
+  substrateDark: "#22D3EE",
   atpLight: "#B4552E",
   atpDark: "#E08A5B",
 };
@@ -311,7 +311,7 @@ export default function PathwayExplorer({ pathway, isDark }: { pathway: Pathway;
               aria-label={t(lang, "carbonNumbering")}
               className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full transition text-sm ${
                 showCarbons
-                  ? "bg-substrate dark:bg-substrate-dark text-white"
+                  ? "bg-substrate dark:bg-substrate-dark text-white dark:text-chalkboard-bg"
                   : "bg-parchment-alt dark:bg-chalkboard-alt text-parchment-soft dark:text-chalkboard-soft"
               }`}
             >
@@ -327,7 +327,7 @@ export default function PathwayExplorer({ pathway, isDark }: { pathway: Pathway;
               aria-label={t(lang, "flowMode")}
               className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full transition text-sm ${
                 showFlow
-                  ? "bg-substrate dark:bg-substrate-dark text-white"
+                  ? "bg-substrate dark:bg-substrate-dark text-white dark:text-chalkboard-bg"
                   : "bg-parchment-alt dark:bg-chalkboard-alt text-parchment-soft dark:text-chalkboard-soft"
               }`}
             >
@@ -691,7 +691,7 @@ export default function PathwayExplorer({ pathway, isDark }: { pathway: Pathway;
           <button
             onClick={() => nextStep(steps.length - 1)}
             disabled={stepIndex === steps.length - 1}
-            className="flex-1 flex items-center justify-center gap-1.5 py-3 rounded-xl font-medium transition disabled:opacity-35 bg-substrate dark:bg-substrate-dark text-white"
+            className="flex-1 flex items-center justify-center gap-1.5 py-3 rounded-xl font-medium transition disabled:opacity-35 bg-substrate dark:bg-substrate-dark text-white dark:text-chalkboard-bg"
           >
             {t(lang, "next")} <ChevronRight size={18} />
           </button>

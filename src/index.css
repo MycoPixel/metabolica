@@ -28,11 +28,11 @@ html {
 
 /* Visible keyboard focus everywhere (mouse clicks do not trigger it). */
 :focus-visible {
-  outline: 2px solid #0d6e63;
+  outline: 2px solid #4f46e5;
   outline-offset: 2px;
 }
 .dark :focus-visible {
-  outline-color: #3fcfb6;
+  outline-color: #22d3ee;
 }
 
 /* Presentation mode: everything is sized in rem, so scaling the root enlarges text and controls together. */

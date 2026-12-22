@@ -48,8 +48,8 @@ export default defineConfig({
         scope: "/",
         display: "standalone",
         orientation: "portrait-primary",
-        background_color: "#F6F3EC",
-        theme_color: "#0D6E63",
+        background_color: "#F4F6FB",
+        theme_color: "#4F46E5",
         icons: [
           { src: "icon-192.png", sizes: "192x192", type: "image/png", purpose: "any" },
           { src: "icon-512.png", sizes: "512x512", type: "image/png", purpose: "any" },
@@ -59,7 +59,7 @@ export default defineConfig({
       workbox: {
         // Precache the built app shell (JS/CSS/HTML/icons) so the app opens
         // instantly and works offline once it's been visited once.
-        globPatterns: ["**/*.{js,css,html,ico,png,svg,webmanifest}"],
+        globPatterns: ["**/*.{js,css,html,ico,png,svg,webmanifest}", "**/inter-{latin,latin-ext,greek}-*.woff2"],
         runtimeCaching: [
           {
             // Google Fonts stylesheet: network-first so font updates are
