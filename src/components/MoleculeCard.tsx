@@ -2,6 +2,8 @@ import type { Molecule } from "../types/pathway";
 import type { Lang } from "../store/useAppStore";
 import { lMoleculeName } from "../lib/localize";
 import MoleculeStructure from "./MoleculeStructure";
+import MoleculeZoom from "./MoleculeZoom";
+import { useState } from "react";
 import { useAppStore } from "../store/useAppStore";
 import { t } from "../lib/i18n";
 
@@ -17,6 +19,7 @@ interface Props {
 export default function MoleculeCard({ molecule, color, isDark, lang, size }: Props) {
   const showCarbons = useAppStore((s) => s.showCarbons);
   const presentMode = useAppStore((s) => s.presentMode);
+  const [zoomed, setZoomed] = useState(false);
   const name = lMoleculeName(molecule, lang);
   const boxSize = size ?? (presentMode ? 240 : 176);
   // The drawer enlarges a molecule to fill its box, which turns CO₂ or water into giant letters:
@@ -28,7 +31,14 @@ export default function MoleculeCard({ molecule, color, isDark, lang, size }: Pr
       className="flex flex-col items-center gap-2 rounded-xl border px-3 py-3"
       style={{ borderColor: `${color}44`, background: `${color}0d` }}
     >
-      <div className="relative flex items-center justify-center" style={{ width: boxSize, height: boxSize }}>
+      <button
+        type="button"
+        onClick={() => setZoomed(true)}
+        aria-label={`${t(lang, "enlarge")}: ${name}`}
+        title={t(lang, "enlarge")}
+        className="relative flex items-center justify-center rounded-lg cursor-zoom-in"
+        style={{ width: boxSize, height: boxSize }}
+      >
         <MoleculeStructure
           key={drawingSize}
           smiles={molecule.smiles}
@@ -46,12 +56,24 @@ export default function MoleculeCard({ molecule, color, isDark, lang, size }: Pr
             ×{molecule.multiplier}
           </span>
         )}
-      </div>
+      </button>
+      {zoomed && (
+        <MoleculeZoom
+          molecule={molecule}
+          name={name}
+          color={color}
+          isDark={isDark}
+          lang={lang}
+          carbonLabels={showCarbons ? molecule.carbonLabels : undefined}
+          tiny={tiny}
+          onClose={() => setZoomed(false)}
+        />
+      )}
       <div
         className="text-sm font-medium text-center leading-tight [overflow-wrap:anywhere]"
         style={{ color, maxWidth: size ?? 170 }}
       >
-        {lMoleculeName(molecule, lang)}
+        {name}
         {typeof molecule.carbons === "number" && (
           <>
             {" "}

@@ -1,6 +1,9 @@
 import { useMemo, useState } from "react";
-import { PATHWAYS } from "../data/pathways";
-import { Brain, Map as MapIcon } from "lucide-react";
+import { PATHWAYS, getPathway } from "../data/pathways";
+import { CATEGORIES } from "../data/categories";
+import { Brain, Map as MapIcon, Play } from "lucide-react";
+import { readLastVisit } from "../lib/lastVisit";
+import { lPathwayName, lStepName } from "../lib/localize";
 import { useAppStore } from "../store/useAppStore";
 import { useProgressStore } from "../store/useProgressStore";
 import { dueKeys, pathwayStats } from "../lib/progress";
@@ -22,6 +25,15 @@ export default function Home() {
   const lang = useAppStore((s) => s.lang);
   const records = useProgressStore((s) => s.records);
   const [query, setQuery] = useState("");
+  const openPathwayAtStep = useAppStore((s) => s.openPathwayAtStep);
+
+  const last = useMemo(() => {
+    const visit = readLastVisit();
+    const pathway = visit && getPathway(visit.pathwayId);
+    const index = pathway?.steps?.findIndex((s) => s.id === visit?.stepId) ?? -1;
+    const step = pathway?.steps?.[index];
+    return pathway && step ? { pathway, step, index } : null;
+  }, []);
 
   const isSearching = query.trim().length >= 2;
   const results = useMemo(() => searchSteps(query), [query]);
@@ -42,7 +54,7 @@ export default function Home() {
       <p className="uppercase mb-2 text-[0.72rem] tracking-[0.12em] font-mono text-parchment-soft dark:text-chalkboard-soft">
         {t(lang, "tagline")}
       </p>
-      <h1 className="font-display text-3xl leading-tight mb-8 max-w-md text-parchment-ink dark:text-chalkboard-ink">
+      <h1 className="font-display text-3xl leading-tight mb-5 sm:mb-8 max-w-md text-parchment-ink dark:text-chalkboard-ink">
         {t(lang, "heroTitle")}
       </h1>
 
@@ -52,8 +64,18 @@ export default function Home() {
         <SearchResults results={results} lang={lang} />
       ) : (
         <>
+          {last && (
+            <div className="mb-2 sm:mb-6">
+              <EntryBanner
+                icon={<Play size={18} />}
+                title={t(lang, "continueTitle")}
+                subtitle={`${lPathwayName(last.pathway, lang)} · ${lStepName(last.step, lang)}`}
+                onOpen={() => openPathwayAtStep(last.pathway.id, last.index)}
+              />
+            </div>
+          )}
           <RegulationEntryBanner onOpen={openRegulation} lang={lang} />
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-4 mb-6">
             <EntryBanner
               icon={<Brain size={18} />}
               title={t(lang, "reviewTitle")}
@@ -63,11 +85,23 @@ export default function Home() {
             <EntryBanner icon={<MapIcon size={18} />} title={t(lang, "mapTitle")} subtitle={t(lang, "mapSubtitle")} onOpen={() => openMap()} />
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 gap-4">
-            {PATHWAYS.map((p) => (
-              <PathwayCard key={p.id} pathway={p} onOpen={() => openPathway(p.id)} lang={lang} stats={review.byPathway.get(p.id)} />
-            ))}
-          </div>
+          {CATEGORIES.map((category) => (
+            <section key={category.id} aria-labelledby={`group-${category.id}`} className="mb-8 last-of-type:mb-0">
+              <h2
+                id={`group-${category.id}`}
+                className="mb-3 font-display text-lg font-bold text-parchment-ink dark:text-chalkboard-ink"
+              >
+                {lang === "es" ? category.name_es : category.name}
+              </h2>
+              <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 gap-3 sm:gap-4">
+                {PATHWAYS.filter((p) => category.pathwayIds.includes(p.id))
+                  .sort((a, b) => category.pathwayIds.indexOf(a.id) - category.pathwayIds.indexOf(b.id))
+                  .map((p) => (
+                    <PathwayCard key={p.id} pathway={p} onOpen={() => openPathway(p.id)} lang={lang} stats={review.byPathway.get(p.id)} />
+                  ))}
+              </div>
+            </section>
+          ))}
 
           <p className="mt-8 text-xs text-parchment-soft dark:text-chalkboard-soft">
             <button onClick={openSources} className="underline">

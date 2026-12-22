@@ -1,11 +1,14 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { ChevronRight, ChevronLeft, Eye, EyeOff, CheckCircle2, XCircle, PanelLeftClose, PanelLeftOpen, Zap, Hash, Waves, ExternalLink, Link2, Copy, Maximize2, Map as MapIcon, Printer } from "lucide-react";
-import { lazy, Suspense, useEffect, useMemo } from "react";
+import { lazy, Suspense, useEffect, useMemo, useRef } from "react";
 import type { Pathway, PathwayStep } from "../types/pathway";
 import { useAppStore } from "../store/useAppStore";
 import { t } from "../lib/i18n";
 import { lStepName, lEnzyme, lDescription, lMoleculeName, lPathwayName } from "../lib/localize";
 import ReactionRow from "./ReactionRow";
+import MoreMenu from "./MoreMenu";
+import { useSwipe } from "../hooks/useSwipe";
+import { saveLastVisit } from "../lib/lastVisit";
 import { getCofactorBadges } from "../lib/cofactors";
 import Delta from "./Delta";
 import EnergyPanel from "./EnergyPanel";
@@ -101,6 +104,19 @@ export default function PathwayExplorer({ pathway, isDark }: { pathway: Pathway;
   const lang = useAppStore((s) => s.lang);
 
   const step = steps[stepIndex];
+
+  // On a new step bring its start back into view: the buttons that change it are at the bottom.
+  const center = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = center.current;
+    if (el && el.getBoundingClientRect().top < 0) el.scrollIntoView({ block: "start" });
+  }, [pathway.id, stepIndex]);
+
+  useEffect(() => {
+    if (step) saveLastVisit({ pathwayId: pathway.id, stepId: step.id });
+  }, [pathway.id, step]);
+
+  const swipe = useSwipe(prevStep, () => nextStep(steps.length - 1));
 
   // A new step (or leaving quiz mode) starts a fresh sitting for the spaced-review record.
   useEffect(() => {
@@ -233,7 +249,7 @@ export default function PathwayExplorer({ pathway, isDark }: { pathway: Pathway;
       </div>
 
       {/* CENTER */}
-      <div className="min-w-0">
+      <div ref={center} className="min-w-0 scroll-mt-[5.5rem]" {...swipe}>
         {/* progress */}
         <div className="flex items-center gap-3 mb-5">
           <button
@@ -287,11 +303,12 @@ export default function PathwayExplorer({ pathway, isDark }: { pathway: Pathway;
             </AnimatePresence>
           </div>
 
-          <div className="flex flex-1 basis-[22rem] items-center gap-2 flex-wrap justify-end">
+          <div className="flex items-center gap-2 flex-wrap justify-end ml-auto">
           {hasCarbonLabels && !step.specialContent && (
             <button
               onClick={toggleCarbons}
               aria-pressed={showCarbons}
+              aria-label={t(lang, "carbonNumbering")}
               className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full transition text-sm ${
                 showCarbons
                   ? "bg-substrate dark:bg-substrate-dark text-white"
@@ -299,13 +316,15 @@ export default function PathwayExplorer({ pathway, isDark }: { pathway: Pathway;
               }`}
             >
               <Hash size={14} />
-              {t(lang, "carbonNumbering")}
+              <span className="sm:hidden">{t(lang, "carbonShort")}</span>
+              <span className="hidden sm:inline">{t(lang, "carbonNumbering")}</span>
             </button>
           )}
           {hasFlow && !step.specialContent && (
             <button
               onClick={toggleFlow}
               aria-pressed={showFlow}
+              aria-label={t(lang, "flowMode")}
               className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full transition text-sm ${
                 showFlow
                   ? "bg-substrate dark:bg-substrate-dark text-white"
@@ -313,7 +332,8 @@ export default function PathwayExplorer({ pathway, isDark }: { pathway: Pathway;
               }`}
             >
               <Waves size={14} />
-              {t(lang, "flowMode")}
+              <span className="sm:hidden">{t(lang, "flowShort")}</span>
+              <span className="hidden sm:inline">{t(lang, "flowMode")}</span>
             </button>
           )}
           <button
@@ -328,33 +348,24 @@ export default function PathwayExplorer({ pathway, isDark }: { pathway: Pathway;
             {quizMode ? <Eye size={14} /> : <EyeOff size={14} />}
             {quizMode ? t(lang, "quizMode") : t(lang, "studyMode")}
           </button>
-          <button
-            onClick={togglePresentMode}
-            aria-pressed={presentMode}
-            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full transition text-sm ${
-              presentMode
-                ? "bg-substrate dark:bg-substrate-dark text-white"
-                : "bg-parchment-alt dark:bg-chalkboard-alt text-parchment-soft dark:text-chalkboard-soft"
-            }`}
-          >
-            <Maximize2 size={14} />
-            {t(lang, "presentMode")}
-          </button>
-          <button
-            onClick={() => setPrinting(true)}
-            disabled={printing}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-full transition text-sm bg-parchment-alt dark:bg-chalkboard-alt text-parchment-soft dark:text-chalkboard-soft"
-          >
-            <Printer size={14} />
-            {printing ? t(lang, "sheetPreparing") : t(lang, "sheetPrint")}
-          </button>
-          <button
-            onClick={() => openMap(pathway.id)}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-full transition text-sm bg-parchment-alt dark:bg-chalkboard-alt text-parchment-soft dark:text-chalkboard-soft"
-          >
-            <MapIcon size={14} />
-            {t(lang, "mapTitle")}
-          </button>
+          <MoreMenu
+            label={t(lang, "moreOptions")}
+            items={[
+              {
+                label: t(lang, "presentMode"),
+                icon: <Maximize2 size={15} />,
+                onSelect: togglePresentMode,
+                pressed: presentMode,
+              },
+              {
+                label: printing ? t(lang, "sheetPreparing") : t(lang, "sheetPrint"),
+                icon: <Printer size={15} />,
+                onSelect: () => setPrinting(true),
+                disabled: printing,
+              },
+              { label: t(lang, "mapTitle"), icon: <MapIcon size={15} />, onSelect: () => openMap(pathway.id) },
+            ]}
+          />
           </div>
         </div>
 
@@ -668,8 +679,8 @@ export default function PathwayExplorer({ pathway, isDark }: { pathway: Pathway;
           </motion.div>
         </AnimatePresence>
 
-        {/* nav buttons */}
-        <div className="flex gap-3">
+        {/* nav buttons: stay at the bottom of the screen while the step is longer than it */}
+        <div className="sticky bottom-0 z-10 flex gap-3 -mx-1 px-1 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] bg-parchment-bg/95 dark:bg-chalkboard-bg/95 backdrop-blur">
           <button
             onClick={prevStep}
             disabled={stepIndex === 0}
@@ -686,7 +697,7 @@ export default function PathwayExplorer({ pathway, isDark }: { pathway: Pathway;
           </button>
         </div>
 
-        <p className="hidden lg:block mt-3 text-center text-[0.7rem] font-mono text-parchment-soft dark:text-chalkboard-soft">
+        <p className="hidden lg:block mt-1 text-center text-[0.7rem] font-mono text-parchment-soft dark:text-chalkboard-soft">
           {t(lang, "shortcutsHint")}
         </p>
 

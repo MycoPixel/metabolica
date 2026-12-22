@@ -20,12 +20,12 @@ export default function PathwayCard({ pathway, onOpen, lang, stats }: Props) {
     <button
       onClick={active ? onOpen : undefined}
       disabled={!active}
-      className="text-left rounded-2xl p-5 transition-all border
+      className="text-left rounded-2xl p-3 sm:p-5 transition-all border flex gap-3 sm:block
                  bg-parchment-surface border-parchment-border
                  dark:bg-chalkboard-surface dark:border-chalkboard-border"
       style={{ opacity: active ? 1 : 0.55, cursor: active ? "pointer" : "not-allowed" }}
     >
-      <div className="flex items-center justify-between mb-6">
+      <div className="flex shrink-0 items-start justify-between sm:items-center sm:mb-6">
         <div
           className="w-9 h-9 rounded-full flex items-center justify-center"
           style={{ background: `${color}22` }}
@@ -35,7 +35,7 @@ export default function PathwayCard({ pathway, onOpen, lang, stats }: Props) {
 
         {active ? (
           <span
-            className="text-[0.65rem] uppercase tracking-wider px-2 py-1 rounded-full font-mono
+            className="hidden sm:inline text-[0.65rem] uppercase tracking-wider px-2 py-1 rounded-full font-mono
                        text-substrate bg-substrate/10 dark:text-substrate-dark dark:bg-substrate-dark/10"
           >
             {t(lang, "ready")}
@@ -47,6 +47,7 @@ export default function PathwayCard({ pathway, onOpen, lang, stats }: Props) {
         )}
       </div>
 
+      <div className="min-w-0 flex-1">
       <div className="font-display text-lg font-bold text-parchment-ink dark:text-chalkboard-ink">
         {lPathwayName(pathway, lang)}
       </div>
@@ -70,6 +71,7 @@ export default function PathwayCard({ pathway, onOpen, lang, stats }: Props) {
           </div>
         </div>
       )}
+      </div>
     </button>
   );
 }

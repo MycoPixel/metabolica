@@ -13,6 +13,8 @@ export function useShortcuts(enabled: boolean, lastStepIndex: number) {
     if (!enabled) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.ctrlKey || e.metaKey || e.altKey || isTyping(e.target)) return;
+      // While a dialog (the enlarged molecule) is open the keys belong to it.
+      if (document.querySelector("dialog[open]")) return;
       const s = useAppStore.getState();
       switch (e.key) {
         case "ArrowRight":

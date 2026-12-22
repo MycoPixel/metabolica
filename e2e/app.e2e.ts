@@ -131,6 +131,7 @@ test("the study sheet draws every structure before printing", async ({ page }) =
       };
     };
   });
+  await page.getByRole("button", { name: "More options" }).click();
   await page.getByRole("button", { name: "Print study sheet" }).click();
   await page.waitForFunction(() => (window as unknown as { __printed?: unknown }).__printed !== undefined);
   const printed = await page.evaluate(() => (window as unknown as { __printed: { figures: number; drawn: number } }).__printed);
@@ -170,4 +171,54 @@ test("wide screens draw the reaction on one line and the step list can be hidden
   await expect(page.locator("#step-list")).toBeVisible();
   await page.setViewportSize({ width: 390, height: 800 });
   await expect(page.getByTestId("reaction-row")).toHaveAttribute("data-layout", "wrap");
+});
+
+test("moving on from the bottom of a step brings the new reaction into view", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 800 });
+  await open(page, "glycolysis/6");
+  await expect(page.getByTestId("reaction-row")).toBeVisible();
+  const next = page.getByRole("button", { name: "Next" });
+  await expect(next).toBeInViewport(); // fixed at the bottom before any scrolling
+  await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+  await next.click();
+  await expect(page.getByRole("heading", { level: 2 })).toHaveText("Triose phosphate isomerase");
+  await expect(page.getByTestId("reaction-row")).toBeInViewport();
+});
+
+test("the home screen offers to continue at the last step visited", async ({ page }) => {
+  await open(page, "glycolysis/5");
+  await expect(page.getByTestId("reaction-row")).toBeVisible();
+  await page.goto("/#/");
+  await page.getByRole("button", { name: /Continue where you left off/ }).click();
+  await expect(page).toHaveURL(/#\/glycolysis\/5$/);
+});
+
+test("a molecule can be enlarged, and its keys stay in the dialog", async ({ page }) => {
+  await open(page, "glycolysis/3");
+  await page.getByRole("button", { name: /^Enlarge: / }).first().click();
+  const dialog = page.getByRole("dialog");
+  await expect(dialog.locator("svg[data-drawn]")).toBeVisible();
+  await page.keyboard.press("ArrowRight");
+  await expect(page).toHaveURL(/#\/glycolysis\/3$/);
+  await page.keyboard.press("Escape");
+  await expect(dialog).toHaveCount(0);
+});
+
+test.describe("touch screens", () => {
+  test.use({ hasTouch: true, viewport: { width: 390, height: 800 } });
+
+  test("a horizontal swipe moves between steps", async ({ page }) => {
+    await open(page, "glycolysis/5");
+    await expect(page.getByTestId("reaction-row")).toBeVisible();
+    const session = await page.context().newCDPSession(page);
+    const swipe = async (from: number, to: number) => {
+      await session.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [{ x: from, y: 450 }] });
+      await session.send("Input.dispatchTouchEvent", { type: "touchMove", touchPoints: [{ x: to, y: 455 }] });
+      await session.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+    };
+    await swipe(320, 80);
+    await expect(page).toHaveURL(/#\/glycolysis\/6$/);
+    await swipe(80, 320);
+    await expect(page).toHaveURL(/#\/glycolysis\/5$/);
+  });
 });

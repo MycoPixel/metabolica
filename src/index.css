@@ -13,6 +13,19 @@ body {
   transition: background-color 0.4s ease, color 0.4s ease;
 }
 
+/* Keeps focused elements clear of the step buttons fixed at the bottom. */
+html {
+  scroll-padding-bottom: 5rem;
+}
+
+/* On touch screens a horizontal swipe changes step, so it must not also make the browser go back. */
+@media (pointer: coarse) {
+  html,
+  body {
+    overscroll-behavior-x: none;
+  }
+}
+
 /* Visible keyboard focus everywhere (mouse clicks do not trigger it). */
 :focus-visible {
   outline: 2px solid #0d6e63;
