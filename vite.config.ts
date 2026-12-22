@@ -26,7 +26,7 @@ export default defineConfig({
     VitePWA({
       registerType: "autoUpdate",
       injectRegister: false,
-      includeAssets: ["favicon.ico", "apple-touch-icon.png"],
+      includeAssets: ["favicon.ico", "apple-touch-icon.png", "icon.svg"],
       // Without this, the plugin only activates for `vite build` — dev mode
       // never registers a service worker, and the `virtual:pwa-register`
       // module `usePwaUpdate.ts` imports simply doesn't exist, which is

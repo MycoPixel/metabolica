@@ -1,4 +1,4 @@
-import { ArrowLeft, FlaskConical, Minimize2, Moon, Sun } from "lucide-react";
+import { ArrowLeft, Minimize2, Moon, Sun } from "lucide-react";
 import { useAppStore } from "../store/useAppStore";
 import { t } from "../lib/i18n";
 
@@ -33,7 +33,7 @@ export default function TopBar({ isDark, toggleTheme }: Props) {
             <ArrowLeft size={20} />
           </button>
         )}
-        <FlaskConical size={22} className="text-substrate dark:text-substrate-dark" />
+        <img src={`${import.meta.env.BASE_URL}icon.svg`} alt="" width={26} height={26} />
         <span className="font-display text-lg font-bold tracking-tight text-parchment-ink dark:text-chalkboard-ink">
           Metabolica
         </span>
