@@ -1,4 +1,4 @@
-import { Droplet, Lock } from "lucide-react";
+import { Lock } from "lucide-react";
 import type { Pathway } from "../types/pathway";
 import type { Lang } from "../store/useAppStore";
 import { t, tf } from "../lib/i18n";
@@ -20,40 +20,23 @@ export default function PathwayCard({ pathway, onOpen, lang, stats }: Props) {
     <button
       onClick={active ? onOpen : undefined}
       disabled={!active}
-      className="text-left rounded-2xl p-3 sm:p-5 transition-all border flex gap-3 sm:block
+      className="text-left rounded-2xl p-3 sm:p-5 transition-all border border-l-4 block
                  bg-parchment-surface border-parchment-border
                  dark:bg-chalkboard-surface dark:border-chalkboard-border"
-      style={{ opacity: active ? 1 : 0.55, cursor: active ? "pointer" : "not-allowed" }}
+      style={{ borderLeftColor: color, opacity: active ? 1 : 0.55, cursor: active ? "pointer" : "not-allowed" }}
     >
-      <div className="flex shrink-0 items-start justify-between sm:items-center sm:mb-6">
-        <div
-          className="w-9 h-9 rounded-full flex items-center justify-center"
-          style={{ background: `${color}22` }}
-        >
-          <Droplet size={16} style={{ color }} />
-        </div>
-
-        {active ? (
-          <span
-            className="hidden sm:inline text-[0.65rem] uppercase tracking-wider px-2 py-1 rounded-full font-mono
-                       text-substrate bg-substrate/10 dark:text-substrate-dark dark:bg-substrate-dark/10"
-          >
-            {t(lang, "ready")}
-          </span>
-        ) : (
-          <span className="flex items-center gap-1 text-[0.65rem] font-mono text-parchment-soft dark:text-chalkboard-soft">
-            <Lock size={11} /> {t(lang, "comingSoon")}
-          </span>
-        )}
-      </div>
-
-      <div className="min-w-0 flex-1">
+      <div className="min-w-0">
       <div className="font-display text-lg font-bold text-parchment-ink dark:text-chalkboard-ink">
         {lPathwayName(pathway, lang)}
       </div>
       <div className="text-sm mt-1 text-parchment-soft dark:text-chalkboard-soft">
         {lPathwaySubtitle(pathway, lang)}
       </div>
+      {!active && (
+        <div className="mt-2 flex items-center gap-1 text-[0.65rem] font-mono text-parchment-soft dark:text-chalkboard-soft">
+          <Lock size={11} /> {t(lang, "comingSoon")}
+        </div>
+      )}
       {stats && stats.seen > 0 && stats.total > 0 && (
         <div className="mt-3">
           <div

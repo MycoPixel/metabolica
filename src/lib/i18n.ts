@@ -4,7 +4,6 @@ export const UI = {
   en: {
     tagline: "Metabolic pathways · interactive study modules",
     heroTitle: "Trace a molecule through its pathway, one reaction at a time.",
-    ready: "Ready",
     comingSoon: "Coming soon",
     reactionSequence: "Reaction sequence",
     hideSteps: "Hide step list",
@@ -146,7 +145,6 @@ export const UI = {
   es: {
     tagline: "Vías metabólicas · módulos de estudio interactivos",
     heroTitle: "Sigue una molécula a través de su vía, una reacción a la vez.",
-    ready: "Disponible",
     comingSoon: "Próximamente",
     reactionSequence: "Secuencia de reacciones",
     hideSteps: "Ocultar la lista de pasos",
