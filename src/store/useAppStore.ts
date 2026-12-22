@@ -4,12 +4,21 @@ export type Screen = "home" | "pathway" | "regulation" | "review" | "map" | "sou
 export type Lang = "en" | "es";
 
 const LANG_KEY = "metabolica-lang";
+const SIDEBAR_KEY = "metabolica-sidebar";
 
 function getInitialLang(): Lang {
   if (typeof window === "undefined") return "en";
   const stored = window.localStorage.getItem(LANG_KEY);
   if (stored === "en" || stored === "es") return stored;
   return navigator.language?.toLowerCase().startsWith("es") ? "es" : "en";
+}
+
+function getInitialSidebar(): boolean {
+  try {
+    return window.localStorage.getItem(SIDEBAR_KEY) !== "closed";
+  } catch {
+    return true;
+  }
 }
 
 interface AppState {
@@ -23,6 +32,9 @@ interface AppState {
   showFlow: boolean;
   /** Projector mode: larger type and structures, less chrome. Not persisted. */
   presentMode: boolean;
+  /** Step list beside the reaction on wide screens; remembered between visits. */
+  sidebarOpen: boolean;
+  toggleSidebar: () => void;
   /** True while the printable study sheet is mounted and waiting to be printed. */
   printing: boolean;
   setPrinting: (on: boolean) => void;
@@ -60,6 +72,16 @@ export const useAppStore = create<AppState>((set) => ({
   showCarbons: false,
   showFlow: false,
   presentMode: false,
+  sidebarOpen: getInitialSidebar(),
+  toggleSidebar: () =>
+    set((s) => {
+      try {
+        window.localStorage.setItem(SIDEBAR_KEY, s.sidebarOpen ? "closed" : "open");
+      } catch {
+        // Storage can be unavailable (private windows); the choice then lasts for this visit.
+      }
+      return { sidebarOpen: !s.sidebarOpen };
+    }),
   printing: false,
   setPrinting: (on) => set({ printing: on }),
   mapHighlight: null,

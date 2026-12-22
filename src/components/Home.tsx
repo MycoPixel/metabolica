@@ -38,7 +38,7 @@ export default function Home() {
   }, [records]);
 
   return (
-    <div className="px-4 sm:px-8 py-8 max-w-4xl mx-auto">
+    <div className="px-4 sm:px-8 py-8 max-w-4xl xl:max-w-6xl 2xl:max-w-7xl mx-auto">
       <p className="uppercase mb-2 text-[0.72rem] tracking-[0.12em] font-mono text-parchment-soft dark:text-chalkboard-soft">
         {t(lang, "tagline")}
       </p>
@@ -63,7 +63,7 @@ export default function Home() {
             <EntryBanner icon={<MapIcon size={18} />} title={t(lang, "mapTitle")} subtitle={t(lang, "mapSubtitle")} onOpen={() => openMap()} />
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 gap-4">
             {PATHWAYS.map((p) => (
               <PathwayCard key={p.id} pathway={p} onOpen={() => openPathway(p.id)} lang={lang} stats={review.byPathway.get(p.id)} />
             ))}

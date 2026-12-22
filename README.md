@@ -55,6 +55,7 @@ Adding another pathway is a data-only change — see [Adding a new pathway](#add
 - **Electron and proton flow** — on the electron transport chain and the NADH shuttles, a button shows each step per pair of electrons: the carriers in order, how many H⁺ are pumped across, taken up for the chemistry, or flow back. It is data (`flow` on a step, checked by `validate:data`) and the button appears only where a step has it
 - **Printable study sheet** — "Print study sheet" in a pathway lays out every reaction with its structures, enzyme, EC, compartment, ΔG°′, regulation and clinical note on white, then opens the print dialog (print to PDF for a handout)
 - **Sources and data notes** (`#/sources`) — references by pathway, plain statements of what has and has not been checked, and the version, build date and commit
+- **Large-screen layout** — the reaction is drawn on one line, with cofactors above and below the arrow and molecules sized to the space; the step list can be hidden (remembered between visits). Narrow screens stack reactants, arrow and products
 - **Presentation mode, keyboard shortcuts and deep links** — ←/→ steps, Q quiz, C carbon numbering, P presentation, Esc exits; every screen and step has a shareable `#/…` URL
 - **Light/dark theme** — system-preference detection with localStorage persistence
 - **English/Spanish i18n** — auto-detected from the browser, toggleable, persisted

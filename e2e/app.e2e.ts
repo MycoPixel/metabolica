@@ -154,3 +154,20 @@ test("electron and proton flow shows the pumped protons of Complex I and is abse
   await open(page, "glycolysis/3");
   await expect(page.getByRole("button", { name: "Electron and proton flow" })).toHaveCount(0);
 });
+
+test("wide screens draw the reaction on one line and the step list can be hidden", async ({ page }) => {
+  await page.setViewportSize({ width: 1600, height: 900 });
+  await open(page, "glycolysis/5");
+  const row = page.getByTestId("reaction-row");
+  await expect(row).toHaveAttribute("data-layout", "line");
+  const list = page.locator("#step-list");
+  await expect(list).toBeVisible();
+  await page.getByRole("button", { name: "Hide step list" }).click();
+  await expect(list).toBeHidden();
+  await page.reload();
+  await expect(page.locator("#step-list")).toBeHidden();
+  await page.getByRole("button", { name: "Show step list" }).click();
+  await expect(page.locator("#step-list")).toBeVisible();
+  await page.setViewportSize({ width: 390, height: 800 });
+  await expect(page.getByTestId("reaction-row")).toHaveAttribute("data-layout", "wrap");
+});

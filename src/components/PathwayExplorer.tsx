@@ -1,12 +1,11 @@
 import { AnimatePresence, motion } from "framer-motion";
-import { ChevronRight, ChevronLeft, Eye, EyeOff, CheckCircle2, XCircle, Plus, Zap, Hash, Waves, ExternalLink, Link2, Copy, Maximize2, Map as MapIcon, Printer } from "lucide-react";
+import { ChevronRight, ChevronLeft, Eye, EyeOff, CheckCircle2, XCircle, PanelLeftClose, PanelLeftOpen, Zap, Hash, Waves, ExternalLink, Link2, Copy, Maximize2, Map as MapIcon, Printer } from "lucide-react";
 import { lazy, Suspense, useEffect, useMemo } from "react";
 import type { Pathway, PathwayStep } from "../types/pathway";
 import { useAppStore } from "../store/useAppStore";
 import { t } from "../lib/i18n";
 import { lStepName, lEnzyme, lDescription, lMoleculeName, lPathwayName } from "../lib/localize";
-import MoleculeCard from "./MoleculeCard";
-import CofactorBadgeChip from "./CofactorBadgeChip";
+import ReactionRow from "./ReactionRow";
 import { getCofactorBadges } from "../lib/cofactors";
 import Delta from "./Delta";
 import EnergyPanel from "./EnergyPanel";
@@ -91,6 +90,8 @@ export default function PathwayExplorer({ pathway, isDark }: { pathway: Pathway;
   const toggleFlow = useAppStore((s) => s.toggleFlow);
   const presentMode = useAppStore((s) => s.presentMode);
   const togglePresentMode = useAppStore((s) => s.togglePresentMode);
+  const sidebarOpen = useAppStore((s) => s.sidebarOpen);
+  const toggleSidebar = useAppStore((s) => s.toggleSidebar);
   const submitGuess = useAppStore((s) => s.submitGuess);
   const openMap = useAppStore((s) => s.openMap);
   const printing = useAppStore((s) => s.printing);
@@ -194,14 +195,19 @@ export default function PathwayExplorer({ pathway, isDark }: { pathway: Pathway;
 
   const hasApproximateCarbons = [...step.substrates, ...step.products].some((m) => m.approximateCarbons);
 
+  // Columns on wide screens: step list (can be hidden), reaction, energy tracker (some pathways have none).
+  const columns = sidebarOpen
+    ? pathway.hideEnergyTracker
+      ? "lg:grid-cols-[220px_minmax(0,1fr)] xl:grid-cols-[240px_minmax(0,1fr)]"
+      : "lg:grid-cols-[220px_minmax(0,1fr)_250px] xl:grid-cols-[240px_minmax(0,1fr)_300px]"
+    : pathway.hideEnergyTracker
+      ? ""
+      : "lg:grid-cols-[minmax(0,1fr)_250px] xl:grid-cols-[minmax(0,1fr)_300px]";
+
   return (
-    <div
-      className={`max-w-6xl mx-auto px-4 sm:px-8 py-6 lg:grid lg:gap-6 ${
-        pathway.hideEnergyTracker ? "lg:grid-cols-[220px_1fr]" : "lg:grid-cols-[220px_1fr_300px]"
-      }`}
-    >
+    <div className={`max-w-[1800px] mx-auto px-4 sm:px-8 py-6 lg:grid lg:gap-6 ${columns}`}>
       {/* DESKTOP: left step list */}
-      <div className="hidden lg:block">
+      <div id="step-list" className={sidebarOpen ? "hidden lg:block" : "hidden"}>
         <div className="text-[0.68rem] uppercase tracking-wider font-mono mb-3 text-parchment-soft dark:text-chalkboard-soft">
           {t(lang, "reactionSequence")}
         </div>
@@ -227,9 +233,19 @@ export default function PathwayExplorer({ pathway, isDark }: { pathway: Pathway;
       </div>
 
       {/* CENTER */}
-      <div>
+      <div className="min-w-0">
         {/* progress */}
         <div className="flex items-center gap-3 mb-5">
+          <button
+            onClick={toggleSidebar}
+            aria-expanded={sidebarOpen}
+            aria-controls="step-list"
+            aria-label={t(lang, sidebarOpen ? "hideSteps" : "showSteps")}
+            title={t(lang, sidebarOpen ? "hideSteps" : "showSteps")}
+            className="hidden lg:flex items-center justify-center w-8 h-8 shrink-0 rounded-lg bg-parchment-alt dark:bg-chalkboard-alt text-parchment-soft dark:text-chalkboard-soft"
+          >
+            {sidebarOpen ? <PanelLeftClose size={17} /> : <PanelLeftOpen size={17} />}
+          </button>
           <div
             role="progressbar"
             aria-label={t(lang, "progressLabel")}
@@ -252,8 +268,8 @@ export default function PathwayExplorer({ pathway, isDark }: { pathway: Pathway;
         </div>
 
         {/* header row */}
-        <div className="flex items-center justify-between mb-4">
-          <div>
+        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3 mb-4">
+          <div className="max-w-full">
             <div className="text-[0.68rem] uppercase tracking-wider font-mono text-substrate dark:text-substrate-dark">
               {lPathwayName(pathway, lang)}
             </div>
@@ -271,7 +287,7 @@ export default function PathwayExplorer({ pathway, isDark }: { pathway: Pathway;
             </AnimatePresence>
           </div>
 
-          <div className="flex items-center gap-2 flex-wrap justify-end">
+          <div className="flex flex-1 basis-[22rem] items-center gap-2 flex-wrap justify-end">
           {hasCarbonLabels && !step.specialContent && (
             <button
               onClick={toggleCarbons}
@@ -350,7 +366,9 @@ export default function PathwayExplorer({ pathway, isDark }: { pathway: Pathway;
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -6 }}
             transition={{ duration: 0.3 }}
-            className="rounded-2xl p-5 mb-4 border bg-parchment-surface border-parchment-border dark:bg-chalkboard-surface dark:border-chalkboard-border"
+            className={`rounded-2xl p-5 mb-4 border bg-parchment-surface border-parchment-border dark:bg-chalkboard-surface dark:border-chalkboard-border ${
+              step.specialContent ? "[&>*]:mx-auto [&>*]:max-w-5xl" : ""
+            }`}
           >
             {step.specialContent === "diagram" ? (
               <>
@@ -502,173 +520,149 @@ export default function PathwayExplorer({ pathway, isDark }: { pathway: Pathway;
               </p>
             ) : (
               <>
-                {/* molecule flow */}
-                <div className="flex items-center gap-3 flex-wrap mb-5">
-                  <div className="flex items-center gap-2 flex-wrap">
-                    {step.substrates.map((m, i) => (
-                      <div key={m.name} className="flex items-center gap-2">
-                        {i > 0 && <Plus size={14} className="text-parchment-soft dark:text-chalkboard-soft" />}
-                        <MoleculeCard molecule={m} color={substrateColor} isDark={isDark} lang={lang} />
+                <ReactionRow
+                  substrates={step.substrates}
+                  products={step.products}
+                  substrateBadges={cofactorBadges.substrateBadges}
+                  productBadges={cofactorBadges.productBadges}
+                  substrateColor={substrateColor}
+                  productColor={atpColor}
+                  isDark={isDark}
+                  lang={lang}
+                  quiz={
+                    quizMode && !revealed && productOptions.length > 0 ? (
+                      <div className="flex flex-col gap-2">
+                        <span className="text-xs text-parchment-soft dark:text-chalkboard-soft">
+                          {t(lang, "guessProduct")}
+                        </span>
+                        <div className="flex flex-wrap gap-2">
+                          {productOptions.map((opt) => (
+                            <button
+                              key={opt.key}
+                              onClick={() => {
+                                submitGuess(opt.correct);
+                                if (step) recordAnswer(pathway.id, step.id, opt.correct);
+                              }}
+                              className="text-xs px-2.5 py-1.5 rounded-full border bg-parchment-surface border-parchment-border dark:bg-chalkboard-surface dark:border-chalkboard-border text-parchment-ink dark:text-chalkboard-ink"
+                            >
+                              {opt.label}
+                            </button>
+                          ))}
+                        </div>
                       </div>
-                    ))}
-                    {cofactorBadges.substrateBadges.map((b, i) => (
-                      <div key={`cof-sub-${b.label}`} className="flex items-center gap-2">
-                        {(step.substrates.length > 0 || i > 0) && (
-                          <Plus size={14} className="text-parchment-soft dark:text-chalkboard-soft" />
-                        )}
-                        <CofactorBadgeChip badge={b} isDark={isDark} />
-                      </div>
-                    ))}
+                    ) : undefined
+                  }
+                />
+
+                {/* Text and panels keep a readable width even when the reaction uses the whole card. */}
+                <div className="mx-auto max-w-4xl">
+                  {showFlow && step.flow && <FlowPanel flow={step.flow} lang={lang} />}
+
+                  {showCarbons && hasCarbonLabels && pathway.carbonNumbering && (
+                    <p className="text-[0.72rem] mb-4 -mt-3 text-parchment-soft dark:text-chalkboard-soft">
+                      <Hash size={11} className="inline -mt-0.5 mr-1 text-substrate dark:text-substrate-dark" />
+                      {lang === "es" ? pathway.carbonNumbering.es : pathway.carbonNumbering.en}
+                    </p>
+                  )}
+
+                  {hasApproximateCarbons && (
+                    <p className="text-[0.72rem] italic mb-5 -mt-3 text-parchment-soft dark:text-chalkboard-soft">
+                      {t(lang, "approxCarbonNote")}
+                    </p>
+                  )}
+
+                  {/* enzyme — always shown, not part of the quiz */}
+                  <div className="flex items-center gap-2 mb-4 px-3 py-2 rounded-xl bg-parchment-alt dark:bg-chalkboard-alt">
+                    <Zap size={15} className="text-nadh dark:text-nadh-dark" />
+                    <span className="text-sm font-semibold text-parchment-ink dark:text-chalkboard-ink">
+                      {lEnzyme(step, lang)}
+                    </span>
                   </div>
 
-                  <ChevronRight size={20} className="text-parchment-soft dark:text-chalkboard-soft shrink-0" />
+                  {(() => {
+                    const details = (
+                      <>
+                        <StepMeta step={step} lang={lang} />
+                        <RegulationChips facts={stepRegulationFacts} lang={lang} />
+                        <AllostericChips facts={stepAllostericFacts} lang={lang} />
+                      </>
+                    );
+                    if (!quizMode) return details;
+                    if (extraQuestions.length > 0)
+                      return (
+                        <ExtraQuiz
+                          key={`${pathway.id}:${step.id}:${lang}`}
+                          questions={extraQuestions}
+                          lang={lang}
+                          onAnswer={(_, correct) => recordAnswer(pathway.id, step.id, correct)}
+                        >
+                          {details}
+                        </ExtraQuiz>
+                      );
+                    return revealed ? details : null;
+                  })()}
 
-                  {quizMode && !revealed && productOptions.length > 0 ? (
-                    <div className="flex flex-col gap-2">
-                      <span className="text-xs text-parchment-soft dark:text-chalkboard-soft">
-                        {t(lang, "guessProduct")}
-                      </span>
-                      <div className="flex flex-wrap gap-2">
-                        {productOptions.map((opt) => (
-                          <button
-                            key={opt.key}
-                            onClick={() => {
-                              submitGuess(opt.correct);
-                              if (step) recordAnswer(pathway.id, step.id, opt.correct);
-                            }}
-                            className="text-xs px-2.5 py-1.5 rounded-full border bg-parchment-surface border-parchment-border dark:bg-chalkboard-surface dark:border-chalkboard-border text-parchment-ink dark:text-chalkboard-ink"
-                          >
-                            {opt.label}
-                          </button>
-                        ))}
-                      </div>
+                  {revealed && guessResult && (
+                    <div
+                      role="status"
+                      className={`flex items-center gap-1.5 mb-4 text-sm ${
+                        guessResult === "correct" ? "text-substrate dark:text-substrate-dark" : "text-atp dark:text-atp-dark"
+                      }`}
+                    >
+                      {guessResult === "correct" ? <CheckCircle2 size={15} /> : <XCircle size={15} />}
+                      {guessResult === "correct" ? t(lang, "correct") : t(lang, "incorrect")}
                     </div>
-                  ) : (
-                    <div className="flex items-center gap-2 flex-wrap">
-                      {step.products.map((m, i) => (
-                        <div key={m.name} className="flex items-center gap-2">
-                          {i > 0 && <Plus size={14} className="text-parchment-soft dark:text-chalkboard-soft" />}
-                          <MoleculeCard molecule={m} color={atpColor} isDark={isDark} lang={lang} />
-                        </div>
-                      ))}
-                      {cofactorBadges.productBadges.map((b, i) => (
-                        <div key={`cof-prod-${b.label}`} className="flex items-center gap-2">
-                          {(step.products.length > 0 || i > 0) && (
-                            <Plus size={14} className="text-parchment-soft dark:text-chalkboard-soft" />
-                          )}
-                          <CofactorBadgeChip badge={b} isDark={isDark} />
-                        </div>
-                      ))}
+                  )}
+
+                  {(!quizMode || revealed) && (
+                    <p className="text-sm leading-relaxed text-parchment-soft dark:text-chalkboard-soft">
+                      <RichText text={lDescription(step, lang)} />
+                    </p>
+                  )}
+
+                  {(!quizMode || revealed) && <StepNotes step={step} pathway={pathway} lang={lang} />}
+
+                  {(!quizMode || revealed) && (
+                    <div className="flex flex-wrap gap-2 mt-3">
+                      {enlaceCraftHref && (
+                        <a
+                          href={enlaceCraftHref}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-sm bg-parchment-alt dark:bg-chalkboard-alt text-parchment-soft dark:text-chalkboard-soft hover:text-parchment-ink dark:hover:text-chalkboard-ink transition"
+                        >
+                          <ExternalLink size={14} />
+                          {t(lang, "openInEnlaceCraft")}
+                        </a>
+                      )}
+                      <CopyButton
+                        icon={<Link2 size={14} />}
+                        label={t(lang, "copyLink")}
+                        copiedLabel={t(lang, "copied")}
+                        getText={() => window.location.href}
+                      />
+                      {smilesText && (
+                        <CopyButton
+                          icon={<Copy size={14} />}
+                          label={t(lang, "copySmiles")}
+                          copiedLabel={t(lang, "copied")}
+                          getText={() => smilesText}
+                        />
+                      )}
+                    </div>
+                  )}
+
+                  {!pathway.hideEnergyTracker && (
+                    <div className="flex gap-4 mt-4 pt-4 border-t border-parchment-border dark:border-chalkboard-border">
+                      <Delta label="ATP" value={step.atp_change} colorClass="text-atp dark:text-atp-dark" />
+                      <Delta label="NADH" value={step.nadh_change} colorClass="text-nadh dark:text-nadh-dark" />
+                      <Delta label="FADH₂" value={step.fadh2_change} colorClass="text-fadh2 dark:text-fadh2-dark" />
+                      {!!step.nadph_change && (
+                        <Delta label="NADPH" value={step.nadph_change} colorClass="text-nadph dark:text-nadph-dark" />
+                      )}
                     </div>
                   )}
                 </div>
-
-                {showFlow && step.flow && <FlowPanel flow={step.flow} lang={lang} />}
-
-                {showCarbons && hasCarbonLabels && pathway.carbonNumbering && (
-                  <p className="text-[0.72rem] mb-4 -mt-3 text-parchment-soft dark:text-chalkboard-soft">
-                    <Hash size={11} className="inline -mt-0.5 mr-1 text-substrate dark:text-substrate-dark" />
-                    {lang === "es" ? pathway.carbonNumbering.es : pathway.carbonNumbering.en}
-                  </p>
-                )}
-
-                {hasApproximateCarbons && (
-                  <p className="text-[0.72rem] italic mb-5 -mt-3 text-parchment-soft dark:text-chalkboard-soft">
-                    {t(lang, "approxCarbonNote")}
-                  </p>
-                )}
-
-                {/* enzyme — always shown, not part of the quiz */}
-                <div className="flex items-center gap-2 mb-4 px-3 py-2 rounded-xl bg-parchment-alt dark:bg-chalkboard-alt">
-                  <Zap size={15} className="text-nadh dark:text-nadh-dark" />
-                  <span className="text-sm font-semibold text-parchment-ink dark:text-chalkboard-ink">
-                    {lEnzyme(step, lang)}
-                  </span>
-                </div>
-
-                {(() => {
-                  const details = (
-                    <>
-                      <StepMeta step={step} lang={lang} />
-                      <RegulationChips facts={stepRegulationFacts} lang={lang} />
-                      <AllostericChips facts={stepAllostericFacts} lang={lang} />
-                    </>
-                  );
-                  if (!quizMode) return details;
-                  if (extraQuestions.length > 0)
-                    return (
-                      <ExtraQuiz
-                        key={`${pathway.id}:${step.id}:${lang}`}
-                        questions={extraQuestions}
-                        lang={lang}
-                        onAnswer={(_, correct) => recordAnswer(pathway.id, step.id, correct)}
-                      >
-                        {details}
-                      </ExtraQuiz>
-                    );
-                  return revealed ? details : null;
-                })()}
-
-                {revealed && guessResult && (
-                  <div
-                    role="status"
-                    className={`flex items-center gap-1.5 mb-4 text-sm ${
-                      guessResult === "correct" ? "text-substrate dark:text-substrate-dark" : "text-atp dark:text-atp-dark"
-                    }`}
-                  >
-                    {guessResult === "correct" ? <CheckCircle2 size={15} /> : <XCircle size={15} />}
-                    {guessResult === "correct" ? t(lang, "correct") : t(lang, "incorrect")}
-                  </div>
-                )}
-
-                {(!quizMode || revealed) && (
-                  <p className="text-sm leading-relaxed text-parchment-soft dark:text-chalkboard-soft">
-                    <RichText text={lDescription(step, lang)} />
-                  </p>
-                )}
-
-                {(!quizMode || revealed) && <StepNotes step={step} pathway={pathway} lang={lang} />}
-
-                {(!quizMode || revealed) && (
-                  <div className="flex flex-wrap gap-2 mt-3">
-                    {enlaceCraftHref && (
-                      <a
-                        href={enlaceCraftHref}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-sm bg-parchment-alt dark:bg-chalkboard-alt text-parchment-soft dark:text-chalkboard-soft hover:text-parchment-ink dark:hover:text-chalkboard-ink transition"
-                      >
-                        <ExternalLink size={14} />
-                        {t(lang, "openInEnlaceCraft")}
-                      </a>
-                    )}
-                    <CopyButton
-                      icon={<Link2 size={14} />}
-                      label={t(lang, "copyLink")}
-                      copiedLabel={t(lang, "copied")}
-                      getText={() => window.location.href}
-                    />
-                    {smilesText && (
-                      <CopyButton
-                        icon={<Copy size={14} />}
-                        label={t(lang, "copySmiles")}
-                        copiedLabel={t(lang, "copied")}
-                        getText={() => smilesText}
-                      />
-                    )}
-                  </div>
-                )}
-
-                {!pathway.hideEnergyTracker && (
-                  <div className="flex gap-4 mt-4 pt-4 border-t border-parchment-border dark:border-chalkboard-border">
-                    <Delta label="ATP" value={step.atp_change} colorClass="text-atp dark:text-atp-dark" />
-                    <Delta label="NADH" value={step.nadh_change} colorClass="text-nadh dark:text-nadh-dark" />
-                    <Delta label="FADH₂" value={step.fadh2_change} colorClass="text-fadh2 dark:text-fadh2-dark" />
-                    {!!step.nadph_change && (
-                      <Delta label="NADPH" value={step.nadph_change} colorClass="text-nadph dark:text-nadph-dark" />
-                    )}
-                  </div>
-                )}
               </>
             )}
           </motion.div>

@@ -79,7 +79,7 @@ export default function MapScreen() {
     );
 
   return (
-    <div className="px-4 sm:px-8 py-8 max-w-4xl mx-auto">
+    <div className="px-4 sm:px-8 py-8 max-w-4xl xl:max-w-5xl mx-auto">
       <h1 className="font-display text-2xl mb-1 text-parchment-ink dark:text-chalkboard-ink">{t(lang, "mapTitle")}</h1>
       <p className="text-sm mb-4 text-parchment-soft dark:text-chalkboard-soft">{t(lang, "mapIntro")}</p>
 

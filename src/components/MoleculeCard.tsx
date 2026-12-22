@@ -10,22 +10,30 @@ interface Props {
   color: string;
   isDark: boolean;
   lang: Lang;
+  /** Drawing size chosen by the one-line reaction row; the default size otherwise. */
+  size?: number;
 }
 
-export default function MoleculeCard({ molecule, color, isDark, lang }: Props) {
+export default function MoleculeCard({ molecule, color, isDark, lang, size }: Props) {
   const showCarbons = useAppStore((s) => s.showCarbons);
   const presentMode = useAppStore((s) => s.presentMode);
   const name = lMoleculeName(molecule, lang);
+  const boxSize = size ?? (presentMode ? 240 : 176);
+  // The drawer enlarges a molecule to fill its box, which turns CO₂ or water into giant letters:
+  // draw the very small ones smaller, inside a box of the same size.
+  const tiny = (molecule.smiles.match(/Cl|Br|[BCNOPSFIbcnops]/g)?.length ?? 0) <= 3;
+  const drawingSize = tiny ? Math.round(boxSize * 0.65) : boxSize;
   return (
     <div
       className="flex flex-col items-center gap-2 rounded-xl border px-3 py-3"
       style={{ borderColor: `${color}44`, background: `${color}0d` }}
     >
-      <div className="relative">
+      <div className="relative flex items-center justify-center" style={{ width: boxSize, height: boxSize }}>
         <MoleculeStructure
+          key={drawingSize}
           smiles={molecule.smiles}
           isDark={isDark}
-          size={presentMode ? 240 : 176}
+          size={drawingSize}
           ariaLabel={`${t(lang, "structureOf")} ${name}`}
           groupLabel={molecule.groupLabel}
           carbonLabels={showCarbons ? molecule.carbonLabels : undefined}
@@ -39,7 +47,10 @@ export default function MoleculeCard({ molecule, color, isDark, lang }: Props) {
           </span>
         )}
       </div>
-      <div className="text-sm font-medium text-center leading-tight max-w-[170px]" style={{ color }}>
+      <div
+        className="text-sm font-medium text-center leading-tight [overflow-wrap:anywhere]"
+        style={{ color, maxWidth: size ?? 170 }}
+      >
         {lMoleculeName(molecule, lang)}
         {typeof molecule.carbons === "number" && (
           <>
