@@ -12,6 +12,8 @@ import EntryBanner from "./EntryBanner";
 import { t } from "../lib/i18n";
 import { searchSteps } from "../lib/search";
 import PathwayCard from "./PathwayCard";
+import ListBar from "./lists/ListBar";
+import { useActiveList } from "../store/useListsStore";
 import RegulationEntryBanner from "./RegulationEntryBanner";
 import SearchBar from "./SearchBar";
 import SearchResults from "./SearchResults";
@@ -26,6 +28,7 @@ export default function Home() {
   const records = useProgressStore((s) => s.records);
   const [query, setQuery] = useState("");
   const openPathwayAtStep = useAppStore((s) => s.openPathwayAtStep);
+  const list = useActiveList();
 
   const last = useMemo(() => {
     const visit = readLastVisit();
@@ -40,14 +43,14 @@ export default function Home() {
 
   const review = useMemo(() => {
     const now = Date.now();
-    const keys = allReviewableKeys();
+    const keys = allReviewableKeys(list?.pathways);
     const valid = new Set(keys);
     return {
       due: dueKeys(records, now).filter((k) => valid.has(k)).length,
       fresh: keys.filter((k) => !records[k]).length,
       byPathway: new Map(PATHWAYS.map((p) => [p.id, pathwayStats(records, p.id, reviewableStepIds(p), now)])),
     };
-  }, [records]);
+  }, [records, list]);
 
   return (
     <div className="px-4 sm:px-8 py-8 max-w-4xl xl:max-w-6xl 2xl:max-w-7xl mx-auto">
@@ -85,7 +88,14 @@ export default function Home() {
             <EntryBanner icon={<MapIcon size={18} />} title={t(lang, "mapTitle")} subtitle={t(lang, "mapSubtitle")} onOpen={() => openMap()} />
           </div>
 
-          {CATEGORIES.map((category) => (
+          <ListBar lang={lang} />
+
+          {CATEGORIES.map((category) => ({
+            ...category,
+            pathwayIds: category.pathwayIds.filter((id) => !list || list.pathways.includes(id)),
+          }))
+            .filter((category) => category.pathwayIds.length > 0)
+            .map((category) => (
             <section key={category.id} aria-labelledby={`group-${category.id}`} className="mb-8 last-of-type:mb-0">
               <h2
                 id={`group-${category.id}`}
@@ -101,7 +111,7 @@ export default function Home() {
                   ))}
               </div>
             </section>
-          ))}
+            ))}
 
           <p className="mt-8 text-xs text-parchment-soft dark:text-chalkboard-soft">
             <button onClick={openSources} className="underline">

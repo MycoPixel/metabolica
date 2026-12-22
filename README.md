@@ -56,6 +56,7 @@ Adding another pathway is a data-only change — see [Adding a new pathway](#add
 - **Printable study sheet** — "Print study sheet" in a pathway lays out every reaction with its structures, enzyme, EC, compartment, ΔG°′, regulation and clinical note on white, then opens the print dialog (print to PDF for a handout)
 - **Sources and data notes** (`#/sources`) — references by pathway, plain statements of what has and has not been checked, and the version, build date and commit
 - **Large-screen layout** — the reaction is drawn on one line, with cofactors above and below the arrow and molecules sized to the space; the step list can be hidden (remembered between visits). Narrow screens stack reactants, arrow and products
+- **Study lists** — a student or teacher picks the pathways a course needs; the home screen and the spaced review then show only those. A list is shared as a link or a small file, previewed before it is added, and stored only in the browser
 - **Easy to move around** — previous / next stay at the bottom of the screen, a swipe changes step on touch screens, tapping a molecule enlarges it, and the home screen groups the pathways and offers to continue where you left off
 - **Presentation mode, keyboard shortcuts and deep links** — ←/→ steps, Q quiz, C carbon numbering, P presentation, Esc exits; every screen and step has a shareable `#/…` URL
 - **Light/dark theme** — system-preference detection with localStorage persistence

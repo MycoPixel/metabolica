@@ -8,8 +8,11 @@ export const isReviewable = (s: PathwayStep) => !s.specialContent && !s.transpor
 
 export const reviewableStepIds = (p: Pathway): number[] => (p.steps ?? []).filter(isReviewable).map((s) => s.id);
 
-export const allReviewableKeys = (): string[] =>
-  PATHWAYS.filter((p) => p.active).flatMap((p) => reviewableStepIds(p).map((id) => stepKey(p.id, id)));
+/** Every step that can be reviewed, or only those of the given pathways (the student's list). */
+export const allReviewableKeys = (only?: readonly string[]): string[] =>
+  PATHWAYS.filter((p) => p.active && (!only || only.includes(p.id))).flatMap((p) =>
+    reviewableStepIds(p).map((id) => stepKey(p.id, id))
+  );
 
 export function lookupStep(key: string): { pathway: Pathway; step: PathwayStep } | null {
   const parsed = parseKey(key);

@@ -222,3 +222,53 @@ test.describe("touch screens", () => {
     await expect(page).toHaveURL(/#\/glycolysis\/5$/);
   });
 });
+
+test("a study list filters home and review, and can be passed to another student", async ({ page, browser }) => {
+  const errors = watchErrors(page);
+  await open(page, "");
+  await page.getByRole("button", { name: "New list" }).click();
+  await page.getByLabel("List name").fill("Biochemistry I");
+  await page.getByRole("checkbox", { name: "Glycolysis" }).check();
+  await page.getByRole("checkbox", { name: "TCA Cycle" }).check();
+  await page.getByRole("button", { name: "Save" }).click();
+
+  const main = page.locator("main");
+  await expect(main.getByText("Urea Cycle")).toHaveCount(0);
+  await expect(page.getByRole("heading", { name: "Lipids" })).toHaveCount(0);
+  await page.reload();
+  await expect(page.getByRole("button", { name: /Biochemistry I/ })).toHaveAttribute("aria-pressed", "true");
+
+  await page.getByRole("button", { name: "Share" }).click();
+  const downloading = page.waitForEvent("download");
+  await page.getByRole("button", { name: "Download file" }).click();
+  const file = await (await downloading).path();
+  const text = readFileSync(file, "utf8");
+  await page.keyboard.press("Escape");
+
+  await page.goto("/#/review");
+  await expect(page.getByText("Reviewing only the list “Biochemistry I”.")).toBeVisible();
+
+  // Another student, with nothing saved: once from the file, once from a link.
+  for (const how of ["file", "link"] as const) {
+    const context = await browser.newContext();
+    const other = await context.newPage();
+    if (how === "file") {
+      await open(other, "");
+      await other.getByRole("button", { name: "Import list" }).click();
+      await other.getByLabel("Choose a list file").setInputFiles(file);
+    } else {
+      await open(other, `list/${Buffer.from(JSON.stringify(JSON.parse(text))).toString("base64url")}`);
+    }
+    await other.getByRole("button", { name: "Add list" }).click();
+    await expect(other.getByRole("button", { name: /Biochemistry I/ })).toHaveAttribute("aria-pressed", "true");
+    await expect(other.locator("main").getByText("Urea Cycle")).toHaveCount(0);
+    await expect(other).toHaveURL(/\/(#\/)?$/);
+    await context.close();
+  }
+  expect(errors).toEqual([]);
+});
+
+test("a damaged list link is refused", async ({ page }) => {
+  await open(page, "list/not-a-list");
+  await expect(page.getByRole("alert")).toContainText("not a Metabolica list");
+});

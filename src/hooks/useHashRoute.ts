@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { useAppStore } from "../store/useAppStore";
 import { getPathway } from "../data/pathways";
+import { useListsStore } from "../store/useListsStore";
 import { formatRoute, parseRoute, type Route } from "../lib/route";
 
 const stepIdsOf = (id: string) => getPathway(id)?.steps?.map((s) => s.id) ?? null;
@@ -28,6 +29,16 @@ function applyRoute(route: Route) {
   }
 }
 
+/** A link that carries a study list (#/list/…): keep it for the home screen to offer, and go home. */
+function takeSharedList(): boolean {
+  const code = /^#\/list\/(.+)$/.exec(window.location.hash)?.[1];
+  if (!code) return false;
+  useListsStore.getState().setIncoming(code);
+  useAppStore.getState().goHome();
+  writeHash("#/", true);
+  return true;
+}
+
 function writeHash(hash: string, replace: boolean) {
   const url = `${window.location.pathname}${window.location.search}${hash === "#/" ? "" : hash}`;
   window.history[replace ? "replaceState" : "pushState"](null, "", url);
@@ -40,11 +51,14 @@ function writeHash(hash: string, replace: boolean) {
  */
 export function useHashRoute() {
   useEffect(() => {
-    const fromHash = parseRoute(window.location.hash, stepIdsOf);
-    applyRoute(fromHash);
-    writeHash(formatRoute(fromHash), true);
+    if (!takeSharedList()) {
+      const fromHash = parseRoute(window.location.hash, stepIdsOf);
+      applyRoute(fromHash);
+      writeHash(formatRoute(fromHash), true);
+    }
 
     const onHashChange = () => {
+      if (takeSharedList()) return;
       const wanted = parseRoute(window.location.hash, stepIdsOf);
       if (formatRoute(wanted) !== formatRoute(routeOfState())) applyRoute(wanted);
     };

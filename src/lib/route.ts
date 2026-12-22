@@ -6,6 +6,7 @@
 //   #/review                spaced-repetition review
 //   #/map                   map of how the pathways connect
 //   #/sources               references, data notes and build info
+//   #/list/<code>           a shared study list (read by useHashRoute, then shown on home)
 //   #/<pathway-id>          a pathway, first card
 //   #/<pathway-id>/<n>      a pathway, step with id n
 //

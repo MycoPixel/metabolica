@@ -8,6 +8,7 @@ import { buildEnzymeQuestion, buildExtraQuestions, type QuizQuestion } from "../
 import { t, tf } from "../lib/i18n";
 import { lPathwayName, lStepName } from "../lib/localize";
 import ExtraQuiz from "./ExtraQuiz";
+import { useActiveList, useListsStore } from "../store/useListsStore";
 
 interface Card {
   key: string;
@@ -24,7 +25,9 @@ export default function ReviewScreen() {
   const endSitting = useProgressStore((s) => s.endSitting);
   const reset = useProgressStore((s) => s.reset);
 
-  const all = useMemo(allReviewableKeys, []);
+  const list = useActiveList();
+  const selectList = useListsStore((s) => s.select);
+  const all = useMemo(() => allReviewableKeys(list?.pathways), [list]);
   const [deck, setDeck] = useState<string[] | null>(null);
   const [index, setIndex] = useState(0);
   const [results, setResults] = useState<Record<string, boolean>>({});
@@ -82,6 +85,14 @@ export default function ReviewScreen() {
 
       {deck === null && (
         <>
+          {list && (
+            <p className="text-sm mb-3 text-parchment-ink dark:text-chalkboard-ink">
+              {tf(lang, "reviewOnlyList", { name: list.name })}{" "}
+              <button type="button" onClick={() => selectList(null)} className="underline text-parchment-soft dark:text-chalkboard-soft">
+                {t(lang, "reviewAllInstead")}
+              </button>
+            </p>
+          )}
           <dl className="grid grid-cols-3 gap-3 mb-6">
             {(
               [
